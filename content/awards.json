@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "cost-2017",
+      "approved": true,
+      "year": 2017,
+      "category": "coauthor-phd",
+      "title": {
+        "en": "First place — Student Poster Competition, COST Action FP1407",
+        "pt": "1º lugar — Competição de pôsteres estudantis, COST Action FP1407",
+        "fr": "1er prix — Concours de posters étudiants, COST Action FP1407",
+        "zh": "COST Action FP1407 学生海报竞赛一等奖"
+      },
+      "original_title": "First place in the 2017 Student Poster Competition at COST Action FP1407 3rd Conference - Wood modification research and applications.",
+      "organization": "Society of Wood Science and Technology",
+      "student": "Bo-Jhih Lin"
+    },
+    {
+      "id": "abcm-2024",
+      "approved": true,
+      "year": 2024,
+      "category": "student-work",
+      "title": {
+        "en": "Honorable Mention — ABCM–Springer Award 2024",
+        "pt": "Menção Honrosa — Prêmio ABCM–Springer 2024",
+        "fr": "Mention honorable — Prix ABCM–Springer 2024",
+        "zh": "2024 年 ABCM–Springer 奖荣誉提名"
+      },
+      "original_title": "Menção Honrosa do Prêmio ABCM-Springer  2024",
+      "organization": "Associação Brasileira de Engenharia Mecânica",
+      "student": "Pedro Paulo de Oliveira Rodrigues"
+    },
+    {
+      "id": "bbc-2025",
+      "approved": true,
+      "year": 2025,
+      "category": "student-work",
+      "title": {
+        "en": "Third place — Poster Presentation, Biomass and Bioenergy Conference 2025",
+        "pt": "3º lugar — Apresentação de pôster, Biomass and Bioenergy Conference 2025",
+        "fr": "3e prix — Présentation de poster, Biomass and Bioenergy Conference 2025",
+        "zh": "2025 年 Biomass and Bioenergy Conference 海报展示三等奖"
+      },
+      "original_title": "3rd place winner in the Poster Presentation category at the Biomass and Bioenergy Conference 2025",
+      "organization": "BBC Brazil",
+      "student": "Alisson Lara de Carvalho"
+    },
+    {
+      "id": "abcm-diversity-2025",
+      "approved": true,
+      "year": 2026,
+      "category": "student-work",
+      "title": {
+        "en": "ABCM Diversity Award 2025 — Master’s, Women category",
+        "pt": "Prêmio ABCM Diversidade 2025 — Mestrado, categoria Mulheres",
+        "fr": "Prix ABCM Diversité 2025 — Master, catégorie Femmes",
+        "zh": "2025 年 ABCM 多样性奖 — 硕士女性组"
+      },
+      "original_title": "Prêmio ABCM Diversidade 2025 - Categoria Mestrado — Mulheres",
+      "organization": "Associação Brasileira de Engenharia e Ciências Mecânicas",
+      "student": "Mayara Gabi Moreira"
+    },
+    {
+      "id": "eubce-2026",
+      "approved": true,
+      "year": 2026,
+      "category": "student-work",
+      "title": {
+        "en": "Poster Award — 34th European Biomass Conference and Exhibition",
+        "pt": "Prêmio de pôster — 34th European Biomass Conference and Exhibition",
+        "fr": "Prix du poster — 34th European Biomass Conference and Exhibition",
+        "zh": "第 34 届欧洲生物质大会暨展览会海报奖"
+      },
+      "original_title": "Poster Award - 34th European Biomass Conference and Exhibition",
+      "organization": "ETA Florence",
+      "student": "Giulia Cruz Lamas"
+    },
+    {
+      "id": "prix-alumni-2026",
+      "approved": true,
+      "year": 2026,
+      "category": "individual",
+      "title": {
+        "en": "Prix Alumni — FLE Award, Scientific Talent Serving the Environment",
+        "pt": "Prix Alumni — Prêmio FLE, Talentos Científicos a Serviço do Meio Ambiente",
+        "fr": "Prix Alumni — Prix FLE, Talents scientifiques au service de l’environnement",
+        "zh": "Prix Alumni — FLE 奖：服务环境的科学人才"
+      },
+      "original_title": "Prix Alumni - Prêmio \"FLE\", Talentos Científicos a Serviço do Meio Ambiente",
+      "organization": "Embaixada da França com parceria Campus France e Alliance Française",
+      "student": null
+    },
+    {
+      "id": "abcm-springer-2025",
+      "approved": true,
+      "year": 2026,
+      "category": "student-work",
+      "title": {
+        "en": "Honorable Mention — ABCM/Springer Nature Award 2025, Master’s Dissertation",
+        "pt": "Menção Honrosa — Prêmio ABCM/Springer Nature 2025, Dissertação de Mestrado",
+        "fr": "Mention honorable — Prix ABCM/Springer Nature 2025, Mémoire de master",
+        "zh": "2025 年 ABCM/Springer Nature 奖硕士论文荣誉提名"
+      },
+      "original_title": "Prêmio ABCM/Springer Nature 2025, Menção Honrosa — Dissertação de Mestrado",
+      "organization": "Associação Brasileira de Engenharia e Ciências Mecânicas",
+      "student": "Mayara Gabi Moreira"
+    },
+    {
+      "id": "sfb-10",
+      "approved": true,
+      "year": 2026,
+      "category": "student-work",
+      "title": {
+        "en": "First place — SFB Award in Forest Economics and Market Studies, 10th edition",
+        "pt": "1º lugar — Prêmio SFB em Estudos de Economia e Mercado Florestal, X Edição",
+        "fr": "1er prix — Prix SFB en études d’économie et de marché forestiers, 10e édition",
+        "zh": "第十届 SFB 森林经济与市场研究奖一等奖"
+      },
+      "original_title": "1° Lugar  - Prêmio SFB em Estudos de Economia e Mercado Florestal X Edição",
+      "organization": "Serviço Florestal Brasileiro",
+      "student": "Giulia Cruz Lamas"
+    }
+  ]
+}

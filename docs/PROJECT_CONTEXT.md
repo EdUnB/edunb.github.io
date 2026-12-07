@@ -356,3 +356,13 @@ O GitHub disparou também seu workflow nativo pages-build-deployment para main/(
 ### Publicação autorizada — 24/11/2026
 
 O titular autorizou expressamente a publicação após confirmar que não há arquivos integrais de artigos hospedados. Ativada a variável PAGES_DEPLOY_ENABLED=true e iniciado workflow_dispatch em main: https://github.com/EdUnB/edunb.github.io/actions/runs/45449877328. Site acessível em https://edunb.github.io/ com HTTP 200, página acadêmica e alternância EN/PT/FR/ZH verificadas no navegador. Os 87 testes locais e build --check passaram novamente. O deploy serve exclusivamente dist/, não a raiz do repositório. As restrições anteriores de hospedagem suspensa são históricas; novas alterações com deploy continuam exigindo aprovação. O repositório-fonte permanece público, sem XMLs e sem cópias integrais dos artigos.
+
+
+### Prêmios e Reconhecimentos — prévia local (07/12/2026)
+
+Seção solicitada e atribuições confirmadas pelo titular, com oito registros extraídos do XML antigo somente como metadados públicos. Catálogo independente content/awards.json, renderização site/awards.js, validação no build e bundle gerado data/awards.js. Menu Atividades inclui a seção antes da atuação editorial. Interface EN/PT/FR/ZH, cartões com detalhes nativos acessíveis e ano do Lattes preservado independentemente da edição do prêmio.
+
+Atribuições: Prix Alumni/FLE 2026 individual de Edgar; COST FP1407 2017 com Bo-Jhih Lin, Edgar como coautor durante seu doutorado; ABCM–Springer 2024 com Pedro Paulo de Oliveira Rodrigues; BBC 2025 com Alisson Lara de Carvalho; ABCM Diversidade 2025 e Menção Honrosa ABCM/Springer Nature 2025 (ambos registrados em 2026) com Mayara Gabi Moreira; EUBCE 2026 e SFB X Edição (2026) com Giulia Cruz Lamas. Nos seis últimos, descrito trabalho desenvolvido com estudante; orientação/coorientação não presumida. Títulos dos trabalhos premiados e links oficiais ainda não foram confirmados e não foram inventados. Não foram criadas associações automáticas com dissertações ou artigos.
+
+
+Publicação da seção autorizada em 07/12/2026. Rede de orientações permanece local, fora deste envio. Release isolado com 90 testes; CV preservado.

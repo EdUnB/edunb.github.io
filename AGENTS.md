@@ -20,3 +20,5 @@
 - Repositório oficial: `EdUnB/edunb.github.io`. Publicação permanece bloqueada enquanto `PAGES_DEPLOY_ENABLED` estiver ausente ou diferente de `true`; não ativar a variável nem GitHub Pages sem autorização específica. O primeiro envio público também exige revisão dos arquivos e aprovação, mesmo com deploy bloqueado. Preserve a distinção entre a configuração remota vazia, o Git local e o site efetivamente publicado.
 
 - Antes de enviar alterações, confirme que a origem do GitHub Pages permanece em GitHub Actions e que `PAGES_DEPLOY_ENABLED` não está ativada sem autorização. A trava do workflow próprio não impede publicação nativa por branch; no primeiro envio houve publicação temporária, retirada do ar e documentada no CHANGELOG.
+
+- Mantenha prêmios em `content/awards.json`, distinguindo reconhecimento individual, trabalho com estudante e coautoria durante o doutorado. Preserve estudantes e atribuições confirmadas pelo titular e o ano registrado no Lattes; não transforme a edição do prêmio em ano de concessão automaticamente. Novos XMLs não podem substituir essas correções editoriais sem revisão.

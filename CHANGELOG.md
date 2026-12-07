@@ -1,5 +1,15 @@
 # Histórico de versões
 
+
+## Prêmios e Reconhecimentos — publicação autorizada (07/12/2026)
+
+- Incluídos oito reconhecimentos com nomes dos estudantes e atribuições confirmados pelo titular. Prix Alumni individual e prêmio de 2017 distinguido como coautoria durante o doutorado.
+- Catálogo content/awards.json, validação no build, cartões com detalhes acessíveis e entrada no menu Atividades; quatro idiomas e identidade visual preservados.
+- Anos do Lattes mantidos. Sem títulos de trabalhos, funções de orientação ou links não confirmados.
+- 90 testes do release isolado e build --check aprovados; auditoria ampliada para a nova seção. Publicação autorizada em 07/12/2026 e sem alteração do CV resumido.
+
+
+
 ## Publicação autorizada no GitHub Pages (24/11/2026)
 
 - Publicação expressamente autorizada pelo titular em https://edunb.github.io/.

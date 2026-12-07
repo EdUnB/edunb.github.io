@@ -471,6 +471,18 @@ async function main() {
     assert.equal(await evaluate("document.querySelector('[data-short-cv]').getAttribute('href')"),'cv/'+language+'.html');
   }
   console.log('PASS CV follows EN/PT/FR/ZH, opens five approved articles and prints localized content');
+  assert.equal(await evaluate("document.querySelectorAll('.award-card').length"),8);
+  assert.equal(await evaluate("document.querySelectorAll('.award-card[data-category=individual]').length"),1);
+  assert.equal(await evaluate("document.querySelector('.award-card[data-category=individual] .award-credit strong').textContent"),'Edgar A. Silveira');
+  for(const language of ['en','pt','fr','zh']){
+    await click('[data-lang='+language+']');
+    assert.equal(await evaluate("document.querySelector('#awards-title').textContent === window.SITE_TRANSLATIONS[siteLanguage()].awTitle"),true);
+    assert.equal(await evaluate("document.querySelector('.award-card h3').textContent === [...window.SITE_AWARDS.items].sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id))[0].title[siteLanguage()]"),true);
+  }
+  await evaluate("document.querySelector('.award-card summary').focus()");
+  await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('.award-card details').open"),true);
+  console.log('PASS awards: eight confirmed records, individual/student attribution, four languages and keyboard details');
   for(const language of ['en','pt','fr','zh']) {
     await click('[data-lang='+language+']');
     await click('[data-map=france]');

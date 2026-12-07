@@ -321,9 +321,31 @@ def validate():
     validate_supervisions(supervisions, publications, projects)
     editorial = load('editorial.json')
     validate_editorial(editorial)
+    validate_awards(load('awards.json'))
     CV.prepare(load('cv.json'), profile, publications, supervisions, editorial, translations)
     validate_scopus(load('scopus.json'))
     return profile,publications,collaborations,projects,translations,supervisions,editorial
+
+def validate_awards(catalog):
+    if not isinstance(catalog,dict) or set(catalog)!={'items'} or not isinstance(catalog['items'],list):
+        fail('awards: expected items list')
+    ids=set()
+    for item in catalog['items']:
+        if set(item)!={'id','approved','year','category','title','original_title','organization','student'}:
+            fail('awards: unexpected fields')
+        if item['id'] in ids:fail('awards: duplicate ID')
+        ids.add(item['id'])
+        require_string(item['id'],'awards.id')
+        if item['approved'] is not True:fail('awards: unapproved record')
+        if type(item['year']) is not int or not 1900<=item['year']<=date.today().year:fail('awards: invalid year')
+        if item['category'] not in {'individual','student-work','coauthor-phd'}:fail('awards: invalid category')
+        if set(item['title'])!={'en','pt','fr','zh'}:fail('awards: four translations required')
+        validate_localized(item['title'],'awards.title')
+        for key in ('original_title','organization'):require_string(item[key],'awards.'+key)
+        if item['category']=='individual':
+            if item['student'] is not None:fail('awards: individual award cannot name a student')
+        else:require_string(item['student'],'awards.student')
+    return catalog
 
 def bundle(name,data):
     return f'/* GENERATED — edit content/*.json instead. */\nwindow.{name} = '+json.dumps(data,ensure_ascii=False,indent=2)+';\n'
@@ -342,6 +364,7 @@ def build():
     (DIST/'data'/'supervisions.js').write_text(bundle('SITE_SUPERVISIONS',supervisions),'utf-8')
     (DIST/'data'/'editorial.js').write_text(bundle('SITE_EDITORIAL',editorial),'utf-8')
     (DIST/'data'/'scopus.js').write_text(bundle('SITE_SCOPUS',validate_scopus(load('scopus.json'))),'utf-8')
+    (DIST/'data'/'awards.js').write_text(bundle('SITE_AWARDS',validate_awards(load('awards.json'))),'utf-8')
     html_file=DIST/'index.html'; html=html_file.read_text('utf-8')
     html=html.replace('{{FRANCE_MAP}}',(SITE/'assets'/'france-map.svg').read_text('utf-8'))
     cv_link=''

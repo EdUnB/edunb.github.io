@@ -357,7 +357,18 @@
     "pubShowLess": "Show less",
     "projectExploreTheme": "Explore this research theme",
     "projectQuestion": "Scientific question",
-    "projectFocus": "Research focus"
+    "projectFocus": "Research focus",
+    "awTitle": "Awards & Recognition",
+    "awOverline": "SCIENTIFIC RECOGNITION",
+    "awIntro": "Individual recognition and awards for work developed with students, with attribution to the researchers involved.",
+    "awIndividual": "Individual recognition",
+    "awStudentWork": "Work developed with a student",
+    "awCoauthor": "Coauthor during doctoral studies",
+    "awStudent": "Recognized student",
+    "awRecipient": "Recipient",
+    "awDetails": "View details",
+    "awOriginal": "Title recorded in Lattes",
+    "awYearNote": "Years follow the Lattes record; an award edition may refer to the previous year."
   },
   "pt": {
     "skip": "Ir para o conteúdo",
@@ -717,7 +728,18 @@
     "pubShowLess": "Mostrar menos",
     "projectExploreTheme": "Conhecer este tema de pesquisa",
     "projectQuestion": "Questão científica",
-    "projectFocus": "Foco da pesquisa"
+    "projectFocus": "Foco da pesquisa",
+    "awTitle": "Prêmios e Reconhecimentos",
+    "awOverline": "RECONHECIMENTO CIENTÍFICO",
+    "awIntro": "Reconhecimentos individuais e premiações de trabalhos desenvolvidos com estudantes, com crédito aos pesquisadores envolvidos.",
+    "awIndividual": "Reconhecimento individual",
+    "awStudentWork": "Trabalho desenvolvido com estudante",
+    "awCoauthor": "Coautor durante o doutorado",
+    "awStudent": "Estudante premiado(a)",
+    "awRecipient": "Premiado",
+    "awDetails": "Ver detalhes",
+    "awOriginal": "Denominação registrada no Lattes",
+    "awYearNote": "Os anos seguem o registro no Lattes; a edição do prêmio pode se referir ao ano anterior."
   },
   "fr": {
     "skip": "Aller au contenu",
@@ -1077,7 +1099,18 @@
     "pubShowLess": "Afficher moins",
     "projectExploreTheme": "Explorer ce thème de recherche",
     "projectQuestion": "Question scientifique",
-    "projectFocus": "Axes de recherche"
+    "projectFocus": "Axes de recherche",
+    "awTitle": "Prix et distinctions",
+    "awOverline": "RECONNAISSANCE SCIENTIFIQUE",
+    "awIntro": "Distinctions individuelles et prix de travaux menés avec des étudiants, avec attribution aux chercheurs concernés.",
+    "awIndividual": "Distinction individuelle",
+    "awStudentWork": "Travail mené avec un étudiant",
+    "awCoauthor": "Coauteur pendant le doctorat",
+    "awStudent": "Étudiant distingué",
+    "awRecipient": "Lauréat",
+    "awDetails": "Voir les détails",
+    "awOriginal": "Intitulé enregistré dans Lattes",
+    "awYearNote": "Les années suivent Lattes ; l’édition du prix peut correspondre à l’année précédente."
   },
   "zh": {
     "skip": "跳转到正文",
@@ -1437,6 +1470,17 @@
     "pubShowLess": "收起",
     "projectExploreTheme": "了解这一研究主题",
     "projectQuestion": "科学问题",
-    "projectFocus": "研究重点"
+    "projectFocus": "研究重点",
+    "awTitle": "奖项与荣誉",
+    "awOverline": "科研认可",
+    "awIntro": "个人荣誉及与学生共同开展研究所获奖项，并注明相关研究者。",
+    "awIndividual": "个人荣誉",
+    "awStudentWork": "与学生共同开展的研究",
+    "awCoauthor": "博士在读期间作为共同作者",
+    "awStudent": "获奖学生",
+    "awRecipient": "获奖者",
+    "awDetails": "查看详情",
+    "awOriginal": "Lattes 登记名称",
+    "awYearNote": "年份按 Lattes 记录列出；奖项届次可能对应上一年。"
   }
 }
