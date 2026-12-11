@@ -23,12 +23,12 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="{{DISPLAY_NAME}} — homepage" data-i18n-aria-label="ariaHome">
-        <span class="brand-monogram">E<span class="brand-dot">.</span>A<span class="brand-dot">.</span>S</span>
-        <span class="brand-name">EDGAR A. SILVEIRA<span class="brand-sub" data-i18n="brandSub">RESEARCH PORTFOLIO</span></span>
+        <span class="brand-name">Edgar Amaral Silveira<span class="brand-sub" data-i18n="brandSub">Professor · Research Portfolio</span></span>
       </a>
       <nav class="nav" id="primary-nav" aria-label="Primary navigation" data-i18n-aria-label="ariaNav">
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#research" data-i18n="navResearch">Research</a>
+        <a href="#tools" data-i18n="navTools">Tools</a>
         <a href="#projects" data-i18n="navProjects">Projects</a>
         <details class="nav-activities">
           <summary><span data-i18n="navActivities">Academic Activities</span></summary>
@@ -171,6 +171,24 @@
           <div><strong id="supervision-completed-count"></strong><span data-i18n="supCompletedCount">Completed graduate supervisions listed</span></div>
           <div><strong id="supervision-ongoing-count"></strong><span data-i18n="supOngoingCount">Ongoing graduate supervisions listed</span></div>
         </div>
+        <section class="alumni-network" aria-labelledby="alumni-title">
+          <h3 id="alumni-title" data-i18n="alumniTitle">Researcher network</h3>
+          <p data-i18n="alumniIntro"></p>
+          <div class="alumni-toolbar">
+            <label><span data-i18n="supLevel">Degree</span><select id="alumni-level"></select></label>
+            <button type="button" id="alumni-motion"></button>
+            <button type="button" id="alumni-reset" data-i18n="alumniReset">Reset selection</button>
+          </div>
+          <p id="alumni-help" data-i18n="alumniHelp"></p>
+          <div class="alumni-layout">
+            <div class="alumni-stage" aria-describedby="alumni-help">
+              <svg class="alumni-edges" aria-hidden="true"></svg>
+              <div class="alumni-nodes"></div>
+            </div>
+            <div class="alumni-detail" id="alumni-detail" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <p class="alumni-note" data-i18n="alumniNote"></p>
+        </section>
         <fieldset class="supervision-filters">
           <legend data-i18n="supFilters">Filter graduate supervisions</legend>
           <label><span data-i18n="supLevel">Degree</span><select id="supervision-level"></select></label>
@@ -298,6 +316,17 @@
       </div>
     </section>
 
+    <section id="tools" class="section tools-section" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section-intro"><div>
+          <p class="overline" data-i18n="toolsOverline">RESEARCH IN USE</p>
+          <h2 class="section-heading" id="tools-title" data-i18n="toolsTitle">Scientific Tools</h2>
+          <p data-i18n="toolsIntro"></p>
+        </div></div>
+        <ul class="tools-grid" id="tools-list"></ul>
+      </div>
+    </section>
+
     <section id="awards" class="section awards-section" aria-labelledby="awards-title">
       <div class="container">
         <div class="section-intro"><div>
@@ -350,9 +379,13 @@
   <script src="project-cards.js" defer></script>
   <script src="data/supervisions.js" defer></script>
   <script src="supervisions.js" defer></script>
+  <script src="data/supervision-network.js" defer></script>
+  <script src="supervision-network.js" defer></script>
   <script src="data/editorial.js" defer></script>
   <script src="editorial.js" defer></script>
   <script src="data/awards.js" defer></script>
   <script src="awards.js" defer></script>
+  <script src="data/tools.js" defer></script>
+  <script src="tools.js" defer></script>
 </body>
 </html>

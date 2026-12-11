@@ -21,4 +21,8 @@
 
 - Antes de enviar alterações, confirme que a origem do GitHub Pages permanece em GitHub Actions e que `PAGES_DEPLOY_ENABLED` não está ativada sem autorização. A trava do workflow próprio não impede publicação nativa por branch; no primeiro envio houve publicação temporária, retirada do ar e documentada no CHANGELOG.
 
+- A rede de orientações usa somente trabalhos concluídos e aprovados. Mantenha o vocabulário em `content/supervision_network.json` e sua derivação em `scripts/supervision_network.py`; conexões são afinidades explícitas dos títulos, nunca evidência de coautoria. Preserve títulos originais e só exponha destinos institucionais verificados. Não inclua orientações em andamento ou vínculos inferidos nessa rede.
+
 - Mantenha prêmios em `content/awards.json`, distinguindo reconhecimento individual, trabalho com estudante e coautoria durante o doutorado. Preserve estudantes e atribuições confirmadas pelo titular e o ano registrado no Lattes; não transforme a edição do prêmio em ano de concessão automaticamente. Novos XMLs não podem substituir essas correções editoriais sem revisão.
+
+- Mantenha ferramentas científicas em `content/tools.json`, com motores e repositórios separados do site. Inclua somente logos e metadados autorizados, URLs HTTPS e associações de autores, laboratório, universidade, programa e publicações confirmadas. Preserve distinções entre piloto, experimental e versão disponibilizada; não confunda verificação da interface com validação científica. `public: false` omite do bundle, mas não protege dados no repositório público. Não copie código de motores, credenciais ou dados dos aplicativos para o site.

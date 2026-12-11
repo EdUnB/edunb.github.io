@@ -1,0 +1,91 @@
+{
+  "items": [
+    {
+      "id": "biopot-gas",
+      "name": "BioPot-Gas",
+      "public": true,
+      "status": "pilot",
+      "logo": "assets/tools/biopot.png",
+      "access_url": "https://biopot-gas.onrender.com/",
+      "summary": {
+        "en": "Explore the theoretical biogas and biomethane potential of organic substrates.",
+        "pt": "Explore o potencial teórico de biogás e biometano de substratos orgânicos.",
+        "fr": "Explorez le potentiel théorique de biogaz et de biométhane de substrats organiques.",
+        "zh": "探索有机底物的理论沼气与生物甲烷潜力。"
+      },
+      "method": {
+        "en": "Build substrate scenarios, calculate theoretical gas potential and explore energy indicators through a web interface.",
+        "pt": "Monte cenários de substratos, calcule o potencial teórico de gases e explore indicadores energéticos pela interface web.",
+        "fr": "Construisez des scénarios de substrats, calculez le potentiel théorique de gaz et explorez les indicateurs énergétiques dans une interface web.",
+        "zh": "通过网页界面构建底物情景、计算理论产气潜力并探索能源指标。"
+      },
+      "limitations": {
+        "en": "Theoretical potential is not a guarantee of actual digester performance. Interpret results in light of substrate characteristics and experimental conditions.",
+        "pt": "Potencial teórico não garante o desempenho real de um biodigestor. Interprete os resultados considerando as características dos substratos e as condições experimentais.",
+        "fr": "Le potentiel théorique ne garantit pas les performances réelles d’un digesteur. Interprétez les résultats selon les substrats et les conditions expérimentales.",
+        "zh": "理论潜力不保证消化器的实际性能。解读结果时须考虑底物特性与实验条件。"
+      },
+      "authors": [],
+      "institutions": [],
+      "publications": []
+    },
+    {
+      "id": "feedclass",
+      "name": "FeedClass",
+      "public": true,
+      "status": "experimental",
+      "logo": "assets/tools/feedclass.png",
+      "access_url": "https://feedclass.onrender.com/",
+      "summary": {
+        "en": "Explore feedstock classification with the Analytic Hierarchy Process (AHP).",
+        "pt": "Explore a classificação de matérias-primas pelo método de Análise Hierárquica de Processos (AHP).",
+        "fr": "Explorez la classification des matières premières par la méthode d’analyse hiérarchique (AHP).",
+        "zh": "使用层次分析法（AHP）探索原料分类。"
+      },
+      "method": {
+        "en": "Compare criteria and explore how weighting choices influence an exploratory feedstock classification.",
+        "pt": "Compare critérios e explore como as escolhas de pesos influenciam uma classificação exploratória de matérias-primas.",
+        "fr": "Comparez les critères et explorez l’influence des pondérations sur une classification exploratoire des matières premières.",
+        "zh": "比较准则，探索权重选择如何影响探索性原料分类。"
+      },
+      "limitations": {
+        "en": "Experimental model with provisional weights. Results do not establish a validated final classification, a legal designation or an automatic life-cycle assessment boundary.",
+        "pt": "Modelo experimental com pesos provisórios. Os resultados não estabelecem classificação final validada, enquadramento legal ou fronteira automática de avaliação de ciclo de vida.",
+        "fr": "Modèle expérimental aux pondérations provisoires. Les résultats ne constituent ni une classification finale validée, ni une qualification juridique, ni une frontière automatique d’analyse du cycle de vie.",
+        "zh": "实验模型采用暂定权重。结果不构成经验证的最终分类、法律认定或自动生命周期评价边界。"
+      },
+      "authors": [],
+      "institutions": [],
+      "publications": []
+    },
+    {
+      "id": "prunelca",
+      "name": "PruneLCA",
+      "public": true,
+      "status": "pilot",
+      "logo": "assets/tools/prunelca.png",
+      "access_url": "https://prunelca.onrender.com/",
+      "summary": {
+        "en": "Explore the inventory and environmental assessment of urban pruning operations.",
+        "pt": "Explore o inventário e a avaliação ambiental das operações de poda urbana.",
+        "fr": "Explorez l’inventaire et l’évaluation environnementale des opérations d’élagage urbain.",
+        "zh": "探索城市修剪作业的清单与环境评价。"
+      },
+      "method": {
+        "en": "Build pruning scenarios and examine resource use and environmental indicators using user-supplied or reference impact factors.",
+        "pt": "Monte cenários de poda e examine o uso de recursos e indicadores ambientais com fatores de impacto informados pelo usuário ou de referência.",
+        "fr": "Construisez des scénarios d’élagage et examinez les ressources et indicateurs environnementaux à partir de facteurs d’impact fournis par l’utilisateur ou de référence.",
+        "zh": "构建修剪情景，使用用户提供或参考影响因子分析资源消耗及环境指标。"
+      },
+      "limitations": {
+        "en": "The public edition does not include ecoinvent or the local Brightway calculation environment. Its scope does not cover complete end-of-life treatment, torrefaction, product combustion or avoided-energy credits. Results depend on the selected boundaries and impact factors.",
+        "pt": "A edição pública não inclui a base ecoinvent nem o ambiente local de cálculo Brightway. O escopo não abrange o destino final completo, torrefação, combustão dos produtos ou créditos por energia substituída. Os resultados dependem das fronteiras e dos fatores de impacto selecionados.",
+        "fr": "L’édition publique n’inclut ni la base ecoinvent ni l’environnement local de calcul Brightway. Le périmètre ne couvre pas la fin de vie complète, la torréfaction, la combustion des produits ou les crédits d’énergie évitée. Les résultats dépendent des frontières et facteurs d’impact choisis.",
+        "zh": "公开版本不包含 ecoinvent 数据库或本地 Brightway 计算环境。范围不包括完整末端处置、焙烧、产品燃烧或替代能源抵扣。结果取决于所选系统边界和影响因子。"
+      },
+      "authors": [],
+      "institutions": [],
+      "publications": []
+    }
+  ]
+}

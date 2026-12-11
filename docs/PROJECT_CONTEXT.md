@@ -358,11 +358,59 @@ O GitHub disparou também seu workflow nativo pages-build-deployment para main/(
 O titular autorizou expressamente a publicação após confirmar que não há arquivos integrais de artigos hospedados. Ativada a variável PAGES_DEPLOY_ENABLED=true e iniciado workflow_dispatch em main: https://github.com/EdUnB/edunb.github.io/actions/runs/45449877328. Site acessível em https://edunb.github.io/ com HTTP 200, página acadêmica e alternância EN/PT/FR/ZH verificadas no navegador. Os 87 testes locais e build --check passaram novamente. O deploy serve exclusivamente dist/, não a raiz do repositório. As restrições anteriores de hospedagem suspensa são históricas; novas alterações com deploy continuam exigindo aprovação. O repositório-fonte permanece público, sem XMLs e sem cópias integrais dos artigos.
 
 
+### Próxima versão — rede temática de orientações concluídas (24/11/2026)
+
+Protótipo local autorizado pelo titular, sem push ou publicação. A seção de orientações ganhou uma rede interativa complementar; listas, filtros e contagens anteriores foram preservados. Exibe 13 trabalhos de pós-graduação concluídos (12 mestrados e um doutorado), com opções separadas para 12 iniciações científicas e 18 projetos finais. Trabalhos em andamento não entram na rede.
+
+`content/supervision_network.json` mantém um vocabulário revisável em quatro idiomas e termos explícitos dos títulos. `scripts/supervision_network.py` deriva IDs, temas e evidências textuais dos registros aprovados/concluídos do catálogo existente. O build valida o vocabulário e gera `dist/data/supervision-network.js`. Nenhum XML bruto é lido, nem o catálogo de orientações é alterado. Novas defesas entram na rede após sua incorporação editorial aprovada ao catálogo e novo build.
+
+Conexões significam apenas afinidade temática entre títulos, não coautoria, colaboração ou relação pessoal. A seleção mostra título original, nível/ano, temas compartilhados, pesquisadores relacionados e link institucional somente quando repository_verified=true e HTTPS. Dos 13 trabalhos de pós-graduação, 12 têm destinos previamente verificados; o trabalho de Genilson permanece sem link inventado. Quatro dos 43 trabalhos não receberam tema pelo vocabulário conservador e permanecem visíveis com indicação de revisão temática. A análise de título é inicial e não substitui a leitura de resumos para refinamento editorial futuro.
+
+Interface em `site/supervision-network.js`, com movimento suave, pausa, redução de movimento do sistema, arraste por mouse/toque, reposicionamento com setas e seleção acessível. Painel e vocabulário EN/PT/FR/ZH preservam títulos acadêmicos originais. Movimento suspenso fora da área visível ou em aba oculta. Interface adaptada para tela pequena, sem dependências externas novas.
+
+A segunda ideia, plataformas/motores como AHP Bioflow, permanece para discussão posterior. Nenhum motor, código privado de calculadora ou infraestrutura de backend foi incorporado nesta etapa. O site público anterior permanece inalterado.
+
+Validação da rede: 91 testes Python e build --check aprovados. A auditoria de navegador inclui seleção/conexões, destino verificado, movimentação por teclado, separação dos níveis e tradução dos detalhes. O arraste por toque cancela somente seu próprio gesto nativo de touchmove para preservar os cliques seguintes; sem modificar os handlers dos demais componentes. Prévia local servida exclusivamente em http://127.0.0.1:8000/#supervision.
+
+Auditoria completa final aprovada: EN/PT/FR/ZH, larguras de 320 a 1920 px, toque (incluindo arraste da nova rede seguido de expansão da lista anterior), teclado, filtros, CVs, mapas e ausência de exceções JavaScript ou falhas de assets locais. Nenhum commit/push/deploy realizado para esta versão.
+
+
 ### Prêmios e Reconhecimentos — prévia local (07/12/2026)
 
 Seção solicitada e atribuições confirmadas pelo titular, com oito registros extraídos do XML antigo somente como metadados públicos. Catálogo independente content/awards.json, renderização site/awards.js, validação no build e bundle gerado data/awards.js. Menu Atividades inclui a seção antes da atuação editorial. Interface EN/PT/FR/ZH, cartões com detalhes nativos acessíveis e ano do Lattes preservado independentemente da edição do prêmio.
 
 Atribuições: Prix Alumni/FLE 2026 individual de Edgar; COST FP1407 2017 com Bo-Jhih Lin, Edgar como coautor durante seu doutorado; ABCM–Springer 2024 com Pedro Paulo de Oliveira Rodrigues; BBC 2025 com Alisson Lara de Carvalho; ABCM Diversidade 2025 e Menção Honrosa ABCM/Springer Nature 2025 (ambos registrados em 2026) com Mayara Gabi Moreira; EUBCE 2026 e SFB X Edição (2026) com Giulia Cruz Lamas. Nos seis últimos, descrito trabalho desenvolvido com estudante; orientação/coorientação não presumida. Títulos dos trabalhos premiados e links oficiais ainda não foram confirmados e não foram inventados. Não foram criadas associações automáticas com dissertações ou artigos.
 
+94 testes Python e build --check aprovados; auditoria de navegador ampliada para quantidade, atribuição individual, quatro idiomas e detalhes por teclado. Preservados catálogos acadêmicos anteriores, importadores e mapas. Sem commit, push ou publicação desta seção; a rede de orientações anterior também continua como alteração local pendente. O CV resumido não foi ampliado com os prêmios nesta etapa.
 
-Publicação da seção autorizada em 07/12/2026. Rede de orientações permanece local, fora deste envio. Release isolado com 90 testes; CV preservado.
+
+### Publicação efetivada das premiações — 07/12/2026
+
+Aprovada explicitamente pelo titular e publicada em https://edunb.github.io/#awards. Commit final 78c599214ba0d11916d234a2157d2c0aee6d405d; GitHub Actions concluído com sucesso: https://github.com/EdUnB/edunb.github.io/actions/runs/47832362061. Release isolado com 90 testes (um teste de integração Git ignorado na cópia sem .git; CI remoto aprovado), build e auditoria completa aprovados. HTTP 200, oito registros renderizados e navegação do menu em português conferidos no navegador público. Somente 11 arquivos relativos à seção foram enviados; a rede de orientações e sua documentação continuam locais e não publicadas. As menções anteriores à seção de prêmios como prévia descrevem o estado anterior à autorização. Os catálogos de artigos, orientações e CV foram preservados.
+
+
+### Ferramentas Científicas — prévia local (11/12/2026)
+
+Seção independente solicitada pelo titular para aplicações externas, com acesso próprio no menu e dois cartões iniciais: BioPot-Gas (https://biopot-gas.onrender.com/) e FeedClass (https://feedclass.onrender.com/). O endereço do BioPot foi confirmado no chat do projeto, consultado com autorização do titular. O nome FeedClass e o estado experimental vêm da documentação atual do projeto ahp-feedstock. Ambos os destinos retornaram HTTP 200 na conferência desta etapa; isso confirma acesso, não validação científica dos modelos.
+
+Catálogo content/tools.json, apresentação site/tools.js e bundle gerado dist/data/tools.js. Cada registro contém identidade/logo, resumo, finalidade/método, limitações, status, URL HTTPS, lista de autores/funções em quatro idiomas, instituições com nomes/URLs e publicações com título original/link verificado. As listas de autoria, instituições e publicações estão vazias porque as associações ainda precisam de confirmação explícita. Não foram inferidas a partir de autoria do site, logos institucionais, conta GitHub ou diretório. Grupos sem dados não aparecem como espaços vazios na interface. Laboratório, universidade e programa podem ser cadastrados na lista institucional, com papéis confirmados.
+
+Logos existentes copiados sem redesenho: interface/marca.png do BioPot e app/static/branding/feedclass-logo.png do FeedClass, para site/assets/tools/. Nenhum código dos motores, planilha, dado de usuário, documento privado ou credencial foi copiado. Os aplicativos abrem em nova aba com rel=noopener noreferrer; não há iframe, cálculo ou envio automático de dados para o Render. Os motores e seus repositórios permanecem separados. O site não promete impedir reprodução dos resultados ou proteger código que um aplicativo externo eventualmente envie ao navegador.
+
+BioPot descrito como aplicação piloto, com resultados de potencial teórico; FeedClass como experimental, preservando os pesos provisórios e a ausência de classificação final validada, enquadramento legal ou fronteira automática de ACV. Não se declarou versão publicada, registro ou DOI sem confirmação.
+
+98 testes Python, build --check e auditoria completa de navegador aprovados (320–1920 px, EN/PT/FR/ZH, teclado, toque e demais seções). Novos testes cobrem links HTTPS sem credenciais, logos confinados à pasta de assets, paridade de idiomas, referências verificadas e exclusão de ferramentas public:false do bundle (sem tornar fontes privadas em repositório público). Sem commit, push ou deploy desta etapa. Site público e CV preservados. A rede de orientações anterior continua apenas local.
+
+
+### Cabeçalho tipográfico — prévia local (11/12/2026)
+
+A pedido explícito do titular, removido o monograma E.A.S do cabeçalho e substituída a assinatura por Edgar Amaral Silveira, com Professor · Portfólio científico abaixo em português. Subtítulo equivalente nos quatro idiomas; inglês inicial preservado. Tipografia e espaçamento adaptados a telas pequenas sem alterar os demais elementos. Não foi criado logo nem alterado o favicon. 98 testes e build --check aprovados; conferência visual local realizada. Alteração somente local, sem commit/push/deploy.
+
+
+### PruneLCA — inclusão na prévia local (11/12/2026)
+
+Terceira ferramenta do catálogo, solicitada pelo titular. Nome oficial PruneLCA e destino https://prunelca.onrender.com/ confirmados na documentação e no chat do projeto; acesso HTTP 200. Logo original em site/assets/tools/prunelca.png. Cartão e detalhes em quatro idiomas, reutilizando apresentação, acessibilidade e filtros de publicação do catálogo existente.
+
+A edição pública apresenta inventário de poda urbana e avaliação com fatores fornecidos pelo usuário ou de referência; não inclui a base ecoinvent ou o ambiente local Brightway, nem se apresenta como avaliação completa do destino final, torrefação, combustão dos produtos ou créditos por energia substituída. Sem inferência de autores, instituições ou artigos associados. Nenhum código de cálculo, base licenciada ou documento privado copiado.
+
+98 testes Python e build --check aprovados; auditoria de navegador aprovada em EN/PT/FR/ZH e larguras 320–1920 px, com teclado, toque e ausência de exceções JavaScript. Cartão conferido visualmente na prévia local. Sem commit, push ou deploy; catálogo acadêmico, importadores e mapas preservados.

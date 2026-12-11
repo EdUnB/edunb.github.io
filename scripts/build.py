@@ -20,6 +20,9 @@ CONTENT = ROOT/'content'
 SITE = ROOT/'site'
 DIST = ROOT/'dist'
 _cv_spec = importlib.util.spec_from_file_location('cv_document', ROOT/'scripts'/'cv_document.py')
+_network_spec = importlib.util.spec_from_file_location('supervision_network', ROOT/'scripts'/'supervision_network.py')
+NETWORK = importlib.util.module_from_spec(_network_spec)
+_network_spec.loader.exec_module(NETWORK)
 CV = importlib.util.module_from_spec(_cv_spec)
 _cv_spec.loader.exec_module(CV)
 ALLOWED_CATEGORIES = {'bioenergy', 'modeling', 'sustainability', 'other'}
@@ -319,9 +322,11 @@ def validate():
             for topic in story['topics']:validate_localized(topic,f'projects[{i}].story.topic')
     supervisions = load('supervisions.json')
     validate_supervisions(supervisions, publications, projects)
+    NETWORK.prepare(supervisions, load('supervision_network.json'))
     editorial = load('editorial.json')
     validate_editorial(editorial)
     validate_awards(load('awards.json'))
+    validate_tools(load('tools.json'))
     CV.prepare(load('cv.json'), profile, publications, supervisions, editorial, translations)
     validate_scopus(load('scopus.json'))
     return profile,publications,collaborations,projects,translations,supervisions,editorial
@@ -347,6 +352,37 @@ def validate_awards(catalog):
         else:require_string(item['student'],'awards.student')
     return catalog
 
+def validate_tools(catalog):
+    if not isinstance(catalog,dict) or set(catalog)!={'items'} or not isinstance(catalog['items'],list):fail('tools: expected items')
+    ids=set()
+    for item in catalog['items']:
+        if set(item)!={'id','name','public','status','logo','access_url','summary','method','limitations','authors','institutions','publications'}:fail('tools: unsupported fields')
+        if not isinstance(item['id'],str) or not re.fullmatch(r'[a-z0-9-]+',item['id']) or item['id'] in ids:fail('tools: invalid or duplicate ID')
+        ids.add(item['id']);require_string(item['name'],'tools.name')
+        if type(item['public']) is not bool or item['status'] not in {'experimental','pilot','released'}:fail('tools: invalid visibility or status')
+        for key in ('summary','method','limitations'):
+            validate_localized(item[key],'tools.'+key)
+            if set(item[key])!={'en','pt','fr','zh'}:fail('tools: four languages required')
+        logo=item['logo']
+        if not isinstance(logo,str) or not logo.startswith('assets/tools/') or '..' in logo or not (SITE/logo).is_file() or (SITE/logo).suffix.lower() not in {'.png','.jpg','.svg','.webp'}:fail('tools: invalid logo')
+        def safe_link(url):
+            validate_url(url,'tools.url');parts=urlsplit(url)
+            if parts.scheme!='https' or parts.username is not None or parts.password is not None:fail('tools: HTTPS links without credentials required')
+        safe_link(item['access_url'])
+        for field in ('authors','institutions','publications'):
+            if not isinstance(item[field],list):fail('tools: expected metadata lists')
+        for author in item['authors']:
+            if set(author)!={'name','role'}:fail('tools: unsupported author fields')
+            require_string(author['name'],'tools.author');validate_localized(author['role'],'tools.author.role')
+            if set(author['role'])!={'en','pt','fr','zh'}:fail('tools: four role translations required')
+        for institution in item['institutions']:
+            if set(institution)!={'name','url'}:fail('tools: unsupported institution fields')
+            require_string(institution['name'],'tools.institution');safe_link(institution['url'])
+        for publication in item['publications']:
+            if set(publication)!={'title','url','verified'} or publication['verified'] is not True:fail('tools: verified publication links required')
+            require_string(publication['title'],'tools.publication');safe_link(publication['url'])
+    return catalog
+
 def bundle(name,data):
     return f'/* GENERATED — edit content/*.json instead. */\nwindow.{name} = '+json.dumps(data,ensure_ascii=False,indent=2)+';\n'
 
@@ -362,9 +398,12 @@ def build():
     (DIST/'data'/'projects.js').write_text(bundle('SITE_PROJECTS',[p for p in projects if p['public']]),'utf-8')
     (DIST/'data'/'translations.js').write_text(bundle('SITE_TRANSLATIONS',translations),'utf-8')
     (DIST/'data'/'supervisions.js').write_text(bundle('SITE_SUPERVISIONS',supervisions),'utf-8')
+    (DIST/'data'/'supervision-network.js').write_text(bundle('SITE_SUPERVISION_NETWORK', NETWORK.prepare(supervisions, load('supervision_network.json'))),'utf-8')
     (DIST/'data'/'editorial.js').write_text(bundle('SITE_EDITORIAL',editorial),'utf-8')
     (DIST/'data'/'scopus.js').write_text(bundle('SITE_SCOPUS',validate_scopus(load('scopus.json'))),'utf-8')
     (DIST/'data'/'awards.js').write_text(bundle('SITE_AWARDS',validate_awards(load('awards.json'))),'utf-8')
+    tools=validate_tools(load('tools.json'))
+    (DIST/'data'/'tools.js').write_text(bundle('SITE_TOOLS',{'items':[item for item in tools['items'] if item['public']]}),'utf-8')
     html_file=DIST/'index.html'; html=html_file.read_text('utf-8')
     html=html.replace('{{FRANCE_MAP}}',(SITE/'assets'/'france-map.svg').read_text('utf-8'))
     cv_link=''

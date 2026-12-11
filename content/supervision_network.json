@@ -1,0 +1,204 @@
+{
+  "topics": [
+    {
+      "id": "torrefaction",
+      "labels": {
+        "en": "Torrefaction",
+        "pt": "Torrefação",
+        "fr": "Torréfaction",
+        "zh": "焙烧"
+      },
+      "terms": [
+        "torrefacao",
+        "torrefados",
+        "torrefaction"
+      ]
+    },
+    {
+      "id": "biomass",
+      "labels": {
+        "en": "Biomass & wood",
+        "pt": "Biomassa e madeira",
+        "fr": "Biomasse et bois",
+        "zh": "生物质与木材"
+      },
+      "terms": [
+        "biomass",
+        "biomassa",
+        "wood",
+        "madeira",
+        "lignocelulosicos",
+        "lignocelulosic"
+      ]
+    },
+    {
+      "id": "residues",
+      "labels": {
+        "en": "Residual resources",
+        "pt": "Recursos residuais",
+        "fr": "Ressources résiduelles",
+        "zh": "废弃资源"
+      },
+      "terms": [
+        "residuos",
+        "residues",
+        "waste"
+      ]
+    },
+    {
+      "id": "lca",
+      "labels": {
+        "en": "Life-cycle assessment",
+        "pt": "Avaliação de ciclo de vida",
+        "fr": "Analyse du cycle de vie",
+        "zh": "生命周期评价"
+      },
+      "terms": [
+        "ciclo de vida",
+        "life cycle",
+        "life-cycle"
+      ]
+    },
+    {
+      "id": "environment",
+      "labels": {
+        "en": "Environmental assessment",
+        "pt": "Avaliação ambiental",
+        "fr": "Évaluation environnementale",
+        "zh": "环境评价"
+      },
+      "terms": [
+        "ambiental",
+        "environmental",
+        "emissions",
+        "emissoes"
+      ]
+    },
+    {
+      "id": "hydrogen",
+      "labels": {
+        "en": "Hydrogen",
+        "pt": "Hidrogênio",
+        "fr": "Hydrogène",
+        "zh": "氢能"
+      },
+      "terms": [
+        "hidrogenio",
+        "hydrogen",
+        "biohidrogenio"
+      ]
+    },
+    {
+      "id": "modeling",
+      "labels": {
+        "en": "Simulation & modeling",
+        "pt": "Simulação e modelagem",
+        "fr": "Simulation et modélisation",
+        "zh": "仿真与建模"
+      },
+      "terms": [
+        "simulacao",
+        "simulation",
+        "modelagem",
+        "modeling",
+        "numerica",
+        "numerico"
+      ]
+    },
+    {
+      "id": "optimization",
+      "labels": {
+        "en": "Optimization",
+        "pt": "Otimização",
+        "fr": "Optimisation",
+        "zh": "优化"
+      },
+      "terms": [
+        "otimizacao",
+        "optimization"
+      ]
+    },
+    {
+      "id": "kinetics",
+      "labels": {
+        "en": "Kinetics",
+        "pt": "Cinética",
+        "fr": "Cinétique",
+        "zh": "动力学"
+      },
+      "terms": [
+        "cinetico",
+        "cinetica",
+        "kinetics"
+      ]
+    },
+    {
+      "id": "pellets",
+      "labels": {
+        "en": "Pellets",
+        "pt": "Pellets",
+        "fr": "Granulés",
+        "zh": "颗粒燃料"
+      },
+      "terms": [
+        "pellets"
+      ]
+    },
+    {
+      "id": "exergy",
+      "labels": {
+        "en": "Exergy",
+        "pt": "Exergia",
+        "fr": "Exergie",
+        "zh": "㶲"
+      },
+      "terms": [
+        "exergy",
+        "exergia",
+        "exergo"
+      ]
+    },
+    {
+      "id": "carbon",
+      "labels": {
+        "en": "Carbon & decarbonization",
+        "pt": "Carbono e descarbonização",
+        "fr": "Carbone et décarbonation",
+        "zh": "碳与脱碳"
+      },
+      "terms": [
+        "carbon",
+        "decarbonization",
+        "descarbonizacao",
+        "co2"
+      ]
+    },
+    {
+      "id": "gasification",
+      "labels": {
+        "en": "Gasification",
+        "pt": "Gaseificação",
+        "fr": "Gazéification",
+        "zh": "气化"
+      },
+      "terms": [
+        "gasification",
+        "gaseificacao"
+      ]
+    },
+    {
+      "id": "biofuels",
+      "labels": {
+        "en": "Biofuels",
+        "pt": "Biocombustíveis",
+        "fr": "Biocarburants",
+        "zh": "生物燃料"
+      },
+      "terms": [
+        "biocombustiveis",
+        "bioquerosene",
+        "biofuels"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,54 @@
 # Histórico de versões
 
+## Publicação autorizada — 11/12/2026
 
-## Prêmios e Reconhecimentos — publicação autorizada (07/12/2026)
+- Titular autorizou publicar a versão local revisada: ferramentas BioPot-Gas, FeedClass e PruneLCA, cabeçalho com nome completo e rede temática de orientações concluídas.
+- 98 testes Python, build e auditoria de navegação em quatro idiomas aprovados; arquivos restritos e padrões de credenciais conferidos antes do envio. Motores, bases licenciadas e XMLs não incorporados.
+- Mantida publicação pelo GitHub Actions com HTTPS; sem alterações nas configurações de segurança nesta etapa.
+
+## PruneLCA — prévia local (11/12/2026)
+
+- Acrescentado PruneLCA à seção Ferramentas Científicas, com logo original, link https://prunelca.onrender.com/ e textos em EN/PT/FR/ZH.
+- Descrição distingue o escopo público com fatores informados ou de referência do ambiente local Brightway/ecoinvent. Autores, instituições e publicações permanecem sujeitos a confirmação.
+- Somente a imagem da marca foi copiada; nenhum motor, base licenciada ou documento privado incorporado.
+- 98 testes, build e auditoria de navegação aprovados (320–1920 px, quatro idiomas, teclado e toque). Destino respondeu HTTP 200. Sem publicação.
+
+## Assinatura tipográfica do cabeçalho — prévia local (11/12/2026)
+
+- Removido E.A.S do cabeçalho; nome completo Edgar Amaral Silveira com Professor · Portfólio científico e equivalentes EN/FR/ZH.
+- Preservadas cores e fontes; responsividade ajustada. 98 testes e build aprovados. Sem publicação.
+
+
+## Ferramentas Científicas — prévia local (11/12/2026)
+
+- Criada seção com BioPot-Gas e FeedClass, logos existentes, descrições em quatro idiomas, status, limitações e botões para aplicativos externos no Render.
+- Catálogo content/tools.json com estrutura para autores/funções, laboratório, universidade, programa e publicações verificadas; associações ainda vazias, sem dados inventados.
+- Motores mantidos fora do site e do repositório. Nenhum upload de dados ou cópia de código das calculadoras.
+- 98 testes, build e auditoria de navegador aprovados. Ambos os destinos do Render responderam HTTP 200. Sem publicação.
+
+
+## Publicação das premiações concluída (07/12/2026)
+
+- Seção publicada com aprovação expressa em https://edunb.github.io/#awards, commit 78c5992 e workflow 47832362061 concluído com sucesso.
+- Release restrito às premiações: 90 testes, build e auditoria de navegação; confirmação visual no site público. Rede de orientações continua somente local.
+
+
+## Prêmios e Reconhecimentos — prévia local (07/12/2026)
 
 - Incluídos oito reconhecimentos com nomes dos estudantes e atribuições confirmados pelo titular. Prix Alumni individual e prêmio de 2017 distinguido como coautoria durante o doutorado.
 - Catálogo content/awards.json, validação no build, cartões com detalhes acessíveis e entrada no menu Atividades; quatro idiomas e identidade visual preservados.
 - Anos do Lattes mantidos. Sem títulos de trabalhos, funções de orientação ou links não confirmados.
-- 90 testes do release isolado e build --check aprovados; auditoria ampliada para a nova seção. Publicação autorizada em 07/12/2026 e sem alteração do CV resumido.
+- 94 testes e build --check aprovados; auditoria ampliada para a nova seção. Prévia local, sem publicação e sem alteração do CV resumido.
 
+
+## Rede de pesquisadores — prévia local (24/11/2026)
+
+- Rede temática complementar para orientações concluídas, com 13 trabalhos de pós-graduação e opções separadas para 12 ICs e 18 projetos finais.
+- Seleção destaca pesquisadores com temas em comum; painel preserva títulos originais e oferece destinos institucionais previamente verificados. Links ausentes não são inventados.
+- Vocabulário em content/ e derivação no build a partir de títulos aprovados; nenhuma alteração em dados acadêmicos, importador, mapas ou catálogo de publicações.
+- Arraste, movimento/pausa, teclado, redução de movimento e interface em quatro idiomas. Testes de evidência temática e isolamento de registros pendentes incluídos.
+- 91 testes Python e build --check aprovados; auditoria ampliada para a nova rede, idiomas, teclado e sequência arraste/toque.
+- Desenvolvimento somente local, sem envio ao GitHub ou deploy. Plataforma de motores adiada conforme solicitado.
 
 
 ## Publicação autorizada no GitHub Pages (24/11/2026)

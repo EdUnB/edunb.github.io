@@ -55,9 +55,10 @@ async function main() {
     await cdp('Input.dispatchKeyEvent',{type:'keyUp',...params});
   }
   async function tap(selector) {
-    const point = await evaluate(`(() => {
+    const point = await evaluate(`(async () => {
       const node=document.querySelector(${JSON.stringify(selector)});
       node.scrollIntoView({block:'center',behavior:'instant'});
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       const rect=node.getBoundingClientRect();
       return {x:rect.x+rect.width/2,y:rect.y+rect.height/2};
     })()`);
@@ -101,9 +102,28 @@ async function main() {
     const {data} = await cdp('Page.captureScreenshot',{format:'png'});
     fs.writeFileSync(path.join(process.env.AUDIT_SCREENSHOTS,name+'.png'),Buffer.from(data,'base64'));
   }
+  // Completed-work graph: semantic links, verified destinations, keyboard and level isolation.
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),13);
+  await click('.alumni-node[data-id="unb-10482-48611"]');
+  assert.equal(await evaluate("document.querySelector('.alumni-work-link').getAttribute('href')"),'https://repositorio.unb.br/handle/10482/48611');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node.is-related').length > 0"),true);
+  assert.equal(await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').dataset.id"),'unb-10482-48611');
+  await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').focus()");
+  const alumniPosition=await evaluate("document.activeElement.style.left");
+  await key('ArrowRight','ArrowRight',39);
+  assert.notEqual(await evaluate("document.activeElement.style.left"),alumniPosition);
+  await select('#alumni-level','phd');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),1);
+  await select('#alumni-level','undergraduate-research');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),12);
+  await select('#alumni-level','undergraduate-thesis');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),18);
+  await select('#alumni-level','graduate');
+  await click('#alumni-reset');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node[aria-pressed=\"true\"]').length"),0);
   assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),50);
   assert.equal(await evaluate("(() => {const sections=[...document.querySelector('#main').children].map(n=>n.id);return sections.indexOf('projects')===sections.indexOf('research')+1 && sections.indexOf('supervision')===sections.indexOf('projects')+1;})()"),true);
-  assert.equal(await evaluate("(() => {const links=[...document.querySelectorAll('#primary-nav a')].map(a=>a.hash);return links.indexOf('#projects')===links.indexOf('#research')+1 && links.indexOf('#supervision')>links.indexOf('#projects');})()"),true);
+  assert.equal(await evaluate("(() => {const links=[...document.querySelectorAll('#primary-nav a')].map(a=>a.hash);return links.indexOf('#tools')===links.indexOf('#research')+1 && links.indexOf('#projects')===links.indexOf('#tools')+1 && links.indexOf('#supervision')>links.indexOf('#projects');})()"),true);
 
   assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
   for(const locale of ['en','pt','fr','zh']){
@@ -471,6 +491,14 @@ async function main() {
     assert.equal(await evaluate("document.querySelector('[data-short-cv]').getAttribute('href')"),'cv/'+language+'.html');
   }
   console.log('PASS CV follows EN/PT/FR/ZH, opens five approved articles and prints localized content');
+  for(const language of ['en','pt','fr','zh']) {
+    await click('[data-lang='+language+']');
+    await click('.alumni-node[data-id="unb-10482-48611"]');
+    assert.equal(await evaluate("document.querySelector('#alumni-title').textContent === window.SITE_TRANSLATIONS[siteLanguage()].alumniTitle"),true);
+    assert.equal(await evaluate("document.querySelector('.alumni-work-link').textContent.includes(window.SITE_TRANSLATIONS[siteLanguage()].supViewDissertation)"),true);
+    assert.equal(await evaluate("document.querySelector('.alumni-work-title').textContent"),'Valorização de resíduos urbanos em energia limpa : sistema integrado de torrefação e gaseificação para produção de hidrogênio e redução do CO2 produzido');
+  }
+  console.log('PASS completed-work network: title connections, verified links, keyboard, degree separation and four languages');
   assert.equal(await evaluate("document.querySelectorAll('.award-card').length"),8);
   assert.equal(await evaluate("document.querySelectorAll('.award-card[data-category=individual]').length"),1);
   assert.equal(await evaluate("document.querySelector('.award-card[data-category=individual] .award-credit strong').textContent"),'Edgar A. Silveira');
@@ -483,6 +511,23 @@ async function main() {
   await key('Enter','Enter',13);
   assert.equal(await evaluate("document.querySelector('.award-card details').open"),true);
   console.log('PASS awards: eight confirmed records, individual/student attribution, four languages and keyboard details');
+  assert.equal(await evaluate("document.querySelectorAll('.tool-card').length"),3);
+  assert.equal(await evaluate("document.querySelector('[data-tool=biopot-gas] .tool-access').href"),'https://biopot-gas.onrender.com/');
+  assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-access').href"),'https://feedclass.onrender.com/');
+  assert.equal(await evaluate("document.querySelector('[data-tool=prunelca] .tool-access').href"),'https://prunelca.onrender.com/');
+  assert.equal(await evaluate("[...document.querySelectorAll('.tool-access')].every(a=>a.target==='_blank' && a.rel.includes('noopener'))"),true);
+  for(const language of ['en','pt','fr','zh']){
+    await click('[data-lang='+language+']');
+    assert.equal(await evaluate("document.querySelector('#tools-title').textContent === SITE_TRANSLATIONS[siteLanguage()].toolsTitle"),true);
+    assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-status').textContent === SITE_TRANSLATIONS[siteLanguage()].toolsExperimental"),true);
+    assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-summary').textContent === SITE_TOOLS.items.find(t=>t.id==='feedclass').summary[siteLanguage()]"),true);
+  }
+  await evaluate("document.querySelector('.tool-details summary').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('.tool-details').open"),true);
+  console.log('PASS scientific tools: verified destinations, external navigation, four languages, experimental status and keyboard');
+
+
+
   for(const language of ['en','pt','fr','zh']) {
     await click('[data-lang='+language+']');
     await click('[data-map=france]');
@@ -653,6 +698,18 @@ async function main() {
   assert.equal(await evaluate("document.activeElement.id"),'supervision');
   await evaluate("document.querySelector('#supervision').scrollIntoView({behavior:'instant'})");
   await screenshot('mobile-supervision');
+  await tap('.alumni-node[data-id="unb-10482-48611"]');
+  assert.equal(await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').dataset.id"),'unb-10482-48611');
+  assert.equal(await evaluate("document.querySelector('#alumni-motion').getAttribute('aria-pressed')"),'true');
+  await evaluate("document.querySelector('.alumni-layout').scrollIntoView({block:'start',behavior:'instant'})");
+  const alumniDrag=await evaluate("(() => {const b=document.querySelector('.alumni-node[data-id=\"unb-10482-48611\"]'),r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:b.style.left};})()");
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:alumniDrag.x,y:alumniDrag.y}]});
+  await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:alumniDrag.x-20,y:alumniDrag.y+25}]});
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.notEqual(await evaluate("document.querySelector('.alumni-node[data-id=\"unb-10482-48611\"]').style.left"),alumniDrag.left);
+  await screenshot('alumni-network-mobile');
+  await new Promise(resolve=>setTimeout(resolve,400));
+
   await evaluate("document.querySelector('#undergraduate').scrollIntoView({block:'start',behavior:'instant'})");
   if(undergradCounts[0]>4){
     await tap('#supervision-undergraduate-research-toggle');
@@ -668,6 +725,11 @@ async function main() {
   await screenshot('mobile-publications');
   await evaluate("document.querySelector('#editorial').scrollIntoView({behavior:'instant'})");
   await screenshot('mobile-editorial');
+  await tap('[data-tool=feedclass] .tool-details summary');
+  assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-details').open"),true);
+  assert.equal(await evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth"),true);
+  await screenshot('scientific-tools-mobile');
+
   await evaluate('window.scrollTo({top:0,behavior:"instant"})');
   await evaluate("document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'});");
   await screenshot('mobile-home');
