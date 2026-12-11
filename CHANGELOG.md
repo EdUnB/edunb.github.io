@@ -360,3 +360,8 @@ Correção editorial confirmada pelo titular: nos créditos do PruneLCA, usar **
 
 
 Publicação dos detalhes das ferramentas autorizada pelo titular em 11/12/2026: sete campos, equipes confirmadas (PruneLCA: Giulia Cruz Lamas), vínculos LEA/PCMEC/UnB e 20% de transparência no logo PruneLCA. 98 testes e build aprovados. Fundamentação bibliográfica permanece explicitamente pendente, sem referências inventadas.
+
+
+### ExergoTor — inclusão e publicação autorizadas (11/12/2026)
+
+Titular solicitou inclusão no site público. Cartão em quatro idiomas, sete campos e acesso https://exergotor.onrender.com/. Logo SVG original da interface, sem copiar motor ou dados. Equipe confirmada no histórico do projeto: Edgar Amaral Silveira, Pedro Paulo de Oliveira Rodrigues e Giulia Cruz Lamas; vínculos LEA/PCMEC/UnB explícitos na interface. Descrito como piloto de pesquisa e ensino, com distinção entre balanços/inventários hospedados, fatores de impacto disponíveis e ambiente Brightway local. Sem percentuais de autoria, documentos internos ou referências bibliográficas não confirmadas.

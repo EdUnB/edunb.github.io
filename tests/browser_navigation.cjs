@@ -511,7 +511,7 @@ async function main() {
   await key('Enter','Enter',13);
   assert.equal(await evaluate("document.querySelector('.award-card details').open"),true);
   console.log('PASS awards: eight confirmed records, individual/student attribution, four languages and keyboard details');
-  assert.equal(await evaluate("document.querySelectorAll('.tool-card').length"),3);
+  assert.equal(await evaluate("document.querySelectorAll('.tool-card').length"),4);
   assert.equal(await evaluate("document.querySelector('[data-tool=biopot-gas] .tool-access').href"),'https://biopot-gas.onrender.com/');
   assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-access').href"),'https://feedclass.onrender.com/');
   assert.equal(await evaluate("document.querySelector('[data-tool=prunelca] .tool-access').href"),'https://prunelca.onrender.com/');

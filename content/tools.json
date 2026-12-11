@@ -182,6 +182,76 @@
         }
       ],
       "publications": []
+    },
+    {
+      "id": "exergotor",
+      "name": "ExergoTor",
+      "public": true,
+      "status": "pilot",
+      "logo": "assets/tools/exergotor.svg",
+      "access_url": "https://exergotor.onrender.com/",
+      "summary": {
+        "en": "Explore biomass torrefaction, process balances and environmental inventories.",
+        "pt": "Explore a torrefação de biomassa, balanços de processo e inventários ambientais.",
+        "fr": "Explorez la torréfaction de biomasse, les bilans de procédé et les inventaires environnementaux.",
+        "zh": "探索生物质焙烧、过程衡算与环境清单。"
+      },
+      "method": {
+        "en": "Compare isothermal torrefaction and a Bergman bench simulation for urban pruning, eucalyptus and Amazonian forest-management residues, at a single condition or through factorial scenarios.",
+        "pt": "Compare a torrefação isotérmica e a simulação da bancada de Bergman para poda urbana, eucalipto e resíduos do manejo florestal amazônico, em condição única ou cenários fatoriais.",
+        "fr": "Comparez la torréfaction isotherme et une simulation du banc de Bergman pour les résidus d’élagage urbain, l’eucalyptus et les résidus de gestion forestière amazonienne, dans une condition unique ou des scénarios factoriels.",
+        "zh": "针对城市修剪残余物、桉木及亚马孙森林经营残余物，在单一条件或因子情景下比较等温焙烧与 Bergman 台架模拟。"
+      },
+      "limitations": {
+        "en": "Pilot application for research and teaching. The hosted edition provides balances and inventories; climate and exergoenvironmental indicators depend on available impact factors and their stated sources. Custom Brightway assessment requires the laboratory’s local environment. Results depend on model assumptions and do not replace experimental validation.",
+        "pt": "Aplicação piloto para pesquisa e ensino. A edição hospedada fornece balanços e inventários; indicadores climáticos e exergoambientais dependem dos fatores disponíveis e das fontes declaradas. A avaliação personalizada com Brightway requer o ambiente local do laboratório. Os resultados dependem das hipóteses do modelo e não substituem validação experimental.",
+        "fr": "Application pilote pour la recherche et l’enseignement. L’édition hébergée fournit des bilans et inventaires ; les indicateurs climatiques et exergoenvironnementaux dépendent des facteurs disponibles et de leurs sources déclarées. Une évaluation Brightway personnalisée nécessite l’environnement local du laboratoire. Les résultats dépendent des hypothèses et ne remplacent pas la validation expérimentale.",
+        "zh": "面向科研与教学的试用应用。托管版本提供衡算与清单；气候及火用环境指标取决于可用影响因子及其注明来源。自定义 Brightway 评价需要实验室本地环境。结果依赖模型假设，不能替代实验验证。"
+      },
+      "authors": [
+        {
+          "name": "Edgar Amaral Silveira",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        },
+        {
+          "name": "Pedro Paulo de Oliveira Rodrigues",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        },
+        {
+          "name": "Giulia Cruz Lamas",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        }
+      ],
+      "institutions": [
+        {
+          "name": "LEA — Laboratório de Energia e Ambiente",
+          "url": "https://lea.unb.br/"
+        },
+        {
+          "name": "PCMEC — Programa de Pós-Graduação em Ciências Mecânicas",
+          "url": "https://pcmec.unb.br/"
+        },
+        {
+          "name": "UnB — Universidade de Brasília",
+          "url": "https://www.unb.br/"
+        }
+      ],
+      "publications": []
     }
   ]
 }
