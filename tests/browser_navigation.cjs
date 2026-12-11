@@ -524,6 +524,9 @@ async function main() {
   }
   await evaluate("document.querySelector('.tool-details summary').focus()");await key('Enter','Enter',13);
   assert.equal(await evaluate("document.querySelector('.tool-details').open"),true);
+  assert.equal(await evaluate("[...document.querySelectorAll('.tool-card')].every(c=>c.querySelectorAll('.tool-details-body h4').length===7)"),true);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-tool=prunelca] .tool-identity img')).opacity"),'0.8');
+  assert.equal(await evaluate("document.querySelector('[data-tool=biopot-gas]').textContent.includes('Lucas Wanick Galvão Massot')"),true);
   console.log('PASS scientific tools: verified destinations, external navigation, four languages, experimental status and keyboard');
 
 

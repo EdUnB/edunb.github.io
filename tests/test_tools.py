@@ -16,7 +16,8 @@ class ToolTests(unittest.TestCase):
   self.assertEqual(len(tools),3)
   self.assertIn('ecoinvent',tools['prunelca']['limitations']['pt'])
   for tool in tools.values():
-   self.assertEqual(tool['authors'],[]);self.assertEqual(tool['institutions'],[]);self.assertEqual(tool['publications'],[])
+   self.assertEqual(len(tool['authors']),2);self.assertEqual(len(tool['institutions']),3);self.assertEqual(tool['publications'],[])
+   self.assertEqual(tool['authors'][0]['name'],'Edgar Amaral Silveira')
  def test_reject_unsafe_destinations_and_logo_traversal(self):
   for field,value in [('access_url','javascript:alert(1)'),('access_url','https://user:secret@example.org'),('logo','assets/tools/../../README.md')]:
    d=copy.deepcopy(self.data);d['items'][0][field]=value

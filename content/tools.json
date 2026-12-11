@@ -25,8 +25,40 @@
         "fr": "Le potentiel théorique ne garantit pas les performances réelles d’un digesteur. Interprétez les résultats selon les substrats et les conditions expérimentales.",
         "zh": "理论潜力不保证消化器的实际性能。解读结果时须考虑底物特性与实验条件。"
       },
-      "authors": [],
-      "institutions": [],
+      "authors": [
+        {
+          "name": "Edgar Amaral Silveira",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        },
+        {
+          "name": "Lucas Wanick Galvão Massot",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        }
+      ],
+      "institutions": [
+        {
+          "name": "LEA — Laboratório de Energia e Ambiente",
+          "url": "https://lea.unb.br/"
+        },
+        {
+          "name": "PCMEC — Programa de Pós-Graduação em Ciências Mecânicas",
+          "url": "https://pcmec.unb.br/"
+        },
+        {
+          "name": "UnB — Universidade de Brasília",
+          "url": "https://www.unb.br/"
+        }
+      ],
       "publications": []
     },
     {
@@ -54,8 +86,40 @@
         "fr": "Modèle expérimental aux pondérations provisoires. Les résultats ne constituent ni une classification finale validée, ni une qualification juridique, ni une frontière automatique d’analyse du cycle de vie.",
         "zh": "实验模型采用暂定权重。结果不构成经验证的最终分类、法律认定或自动生命周期评价边界。"
       },
-      "authors": [],
-      "institutions": [],
+      "authors": [
+        {
+          "name": "Edgar Amaral Silveira",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        },
+        {
+          "name": "Marcela Cardoso Rodrigues",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        }
+      ],
+      "institutions": [
+        {
+          "name": "LEA — Laboratório de Energia e Ambiente",
+          "url": "https://lea.unb.br/"
+        },
+        {
+          "name": "PCMEC — Programa de Pós-Graduação em Ciências Mecânicas",
+          "url": "https://pcmec.unb.br/"
+        },
+        {
+          "name": "UnB — Universidade de Brasília",
+          "url": "https://www.unb.br/"
+        }
+      ],
       "publications": []
     },
     {
@@ -83,8 +147,40 @@
         "fr": "L’édition publique n’inclut ni la base ecoinvent ni l’environnement local de calcul Brightway. Le périmètre ne couvre pas la fin de vie complète, la torréfaction, la combustion des produits ou les crédits d’énergie évitée. Les résultats dépendent des frontières et facteurs d’impact choisis.",
         "zh": "公开版本不包含 ecoinvent 数据库或本地 Brightway 计算环境。范围不包括完整末端处置、焙烧、产品燃烧或替代能源抵扣。结果取决于所选系统边界和影响因子。"
       },
-      "authors": [],
-      "institutions": [],
+      "authors": [
+        {
+          "name": "Edgar Amaral Silveira",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        },
+        {
+          "name": "Giulia Cruz Lamas",
+          "role": {
+            "en": "Development team",
+            "pt": "Equipe de desenvolvimento",
+            "fr": "Équipe de développement",
+            "zh": "开发团队"
+          }
+        }
+      ],
+      "institutions": [
+        {
+          "name": "LEA — Laboratório de Energia e Ambiente",
+          "url": "https://lea.unb.br/"
+        },
+        {
+          "name": "PCMEC — Programa de Pós-Graduação em Ciências Mecânicas",
+          "url": "https://pcmec.unb.br/"
+        },
+        {
+          "name": "UnB — Universidade de Brasília",
+          "url": "https://www.unb.br/"
+        }
+      ],
       "publications": []
     }
   ]

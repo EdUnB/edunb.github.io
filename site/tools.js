@@ -17,13 +17,17 @@
       const details=node('details',undefined,'tool-details');details.dataset.id=tool.id;details.open=opened.has(tool.id);
       details.append(node('summary',siteText('toolsDetails')));
       const body=node('div',undefined,'tool-details-body');
-      body.append(node('h4',siteText('toolsScope')),node('p',tool.method[siteLanguage()]),node('h4',siteText('toolsLimits')),node('p',tool.limitations[siteLanguage()]));
-      if(tool.authors.length){body.append(node('h4',siteText('toolsAuthors')));const ul=node('ul');tool.authors.forEach(a=>ul.append(node('li',a.name+' · '+a.role[siteLanguage()])));body.append(ul);}
-      for(const key of ['institutions','publications']){
-        if(!tool[key].length)continue;
-        body.append(node('h4',siteText(key==='institutions'?'toolsInstitutions':'toolsPublications')));
-        const ul=node('ul');tool[key].forEach(item=>{const li=node('li');li.append(external(item.url,(item.name||item.title)+' ↗'));ul.append(li);});body.append(ul);
+      const section=(key,content)=>{body.append(node('h4',siteText(key)),content);};
+      section('toolsIdentity',node('p',tool.name+' · '+status.textContent));
+      section('toolsScope',node('p',tool.method[siteLanguage()]));
+      const accessInfo=node('p');accessInfo.append(external(tool.access_url,siteText('toolsAccess')+' — '+tool.name+' ↗'));section('toolsAccessHeading',accessInfo);
+      for(const [key,label] of [['publications','toolsPublications'],['authors','toolsAuthors'],['institutions','toolsInstitutions']]){
+        if(!tool[key].length){section(label,node('p',siteText('toolsPending'),'tool-pending'));continue;}
+        const ul=node('ul');
+        tool[key].forEach(item=>{const li=node('li');if(key==='authors')li.textContent=item.name+' · '+item.role[siteLanguage()];else li.append(external(item.url,(item.name||item.title)+' ↗'));ul.append(li);});
+        section(label,ul);
       }
+      section('toolsLimits',node('p',tool.limitations[siteLanguage()]));
       details.append(body);card.append(details);host.append(card);
     }
   }

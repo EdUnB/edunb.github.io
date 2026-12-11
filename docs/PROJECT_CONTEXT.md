@@ -414,3 +414,14 @@ Terceira ferramenta do catálogo, solicitada pelo titular. Nome oficial PruneLCA
 A edição pública apresenta inventário de poda urbana e avaliação com fatores fornecidos pelo usuário ou de referência; não inclui a base ecoinvent ou o ambiente local Brightway, nem se apresenta como avaliação completa do destino final, torrefação, combustão dos produtos ou créditos por energia substituída. Sem inferência de autores, instituições ou artigos associados. Nenhum código de cálculo, base licenciada ou documento privado copiado.
 
 98 testes Python e build --check aprovados; auditoria de navegador aprovada em EN/PT/FR/ZH e larguras 320–1920 px, com teclado, toque e ausência de exceções JavaScript. Cartão conferido visualmente na prévia local. Sem commit, push ou deploy; catálogo acadêmico, importadores e mapas preservados.
+
+
+### Detalhamento das ferramentas — prévia local (11/12/2026)
+
+Após publicação 067984c (workflow 48873681240 aprovado), titular solicitou sete campos explícitos: identidade, aplicação, acesso, fundamentação científica, créditos, vínculos institucionais e informação de uso. Confirmou equipe e LEA/PCMEC/UnB nas três ferramentas: Edgar e Lucas Wanick Galvão Massot (BioPot-Gas), Edgar e Marcela Cardoso Rodrigues (FeedClass), Edgar e Júlia Cruz Lamas (PruneLCA). Nome de Lucas conferido no catálogo aprovado; Júlia no chat do projeto. Função genérica de equipe de desenvolvimento, sem percentuais ou atribuições individuais inferidas. Publicações associadas ainda aguardam confirmação editorial; nenhuma referência inventada. Logo PruneLCA com opacidade CSS 0.8, preservando imagem original. Alterações desta revisão somente locais, sem novo deploy.
+
+
+Correção editorial confirmada pelo titular: nos créditos do PruneLCA, usar **Giulia Cruz Lamas**. A grafia Júlia mencionada na revisão anterior foi corrigida no catálogo. Sem publicação.
+
+
+Publicação dos detalhes das ferramentas autorizada pelo titular em 11/12/2026: sete campos, equipes confirmadas (PruneLCA: Giulia Cruz Lamas), vínculos LEA/PCMEC/UnB e 20% de transparência no logo PruneLCA. 98 testes e build aprovados. Fundamentação bibliográfica permanece explicitamente pendente, sem referências inventadas.
