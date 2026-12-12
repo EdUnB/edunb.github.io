@@ -97,6 +97,7 @@ class AcademicActivityTests(unittest.TestCase):
                   'role': 'peer-reviewer', 'journal': 'Journal', 'status': 'documented'}
         build.validate_editorial({'items': [record]})
         for invalid in ({'approved': False}, {'status': 'invited'}, {'manuscript': 'private'},
-                        {'start': 2025, 'end': 2024}, {'url': 'javascript:alert(1)'}):
+                        {'start': 2025, 'end': 2024}, {'url': 'javascript:alert(1)'},
+                        {'display_order': 0}, {'display_order': True}, {'display_order': '1'}):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 build.validate_editorial({'items': [{**record, **invalid}]})

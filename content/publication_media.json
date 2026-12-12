@@ -1,0 +1,380 @@
+{
+  "journals": {
+    "JOURNAL OF ANALYTICAL AND APPLIED PYROLYSIS": {
+      "source": "https://ars.els-cdn.com/content/image/X01652370.jpg",
+      "kind": "cover",
+      "image": "assets/journals/01652370.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "BIOMASS & BIOENERGY": {
+      "source": "https://ars.els-cdn.com/content/image/X09619534.jpg",
+      "kind": "cover",
+      "image": "assets/journals/09619534.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "RENEWABLE & SUSTAINABLE ENERGY REVIEWS": {
+      "source": "https://ars.els-cdn.com/content/image/X13640321.jpg",
+      "kind": "cover",
+      "image": "assets/journals/13640321.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "ENERGY": {
+      "source": "https://ars.els-cdn.com/content/image/X03605442.jpg",
+      "kind": "cover",
+      "image": "assets/journals/03605442.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "ENERGY CONVERSION AND MANAGEMENT": {
+      "source": "https://ars.els-cdn.com/content/image/X01968904.jpg",
+      "kind": "cover",
+      "image": "assets/journals/01968904.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Circular Economy": {
+      "source": "https://ars.els-cdn.com/content/image/X27731677.jpg",
+      "kind": "cover",
+      "image": "assets/journals/27731677.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "RENEWABLE ENERGY": {
+      "source": "https://ars.els-cdn.com/content/image/X09601481.jpg",
+      "kind": "cover",
+      "image": "assets/journals/09601481.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "JOURNAL OF CLEANER PRODUCTION": {
+      "source": "https://ars.els-cdn.com/content/image/X09596526.jpg",
+      "kind": "cover",
+      "image": "assets/journals/09596526.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "FUEL": {
+      "source": "https://ars.els-cdn.com/content/image/X00162361.jpg",
+      "kind": "cover",
+      "image": "assets/journals/00162361.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "WASTE MANAGEMENT": {
+      "source": "https://ars.els-cdn.com/content/image/X0956053X.jpg",
+      "kind": "cover",
+      "image": "assets/journals/0956053X.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "INTERNATIONAL JOURNAL OF HYDROGEN ENERGY": {
+      "source": "https://ars.els-cdn.com/content/image/X03603199.jpg",
+      "kind": "cover",
+      "image": "assets/journals/03603199.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "CLEANER CHEMICAL ENGINEERING": {
+      "source": "https://ars.els-cdn.com/content/image/X27727823.jpg",
+      "kind": "cover",
+      "image": "assets/journals/27727823.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "SUSTAINABLE FUTURES": {
+      "source": "https://ars.els-cdn.com/content/image/X26661888.jpg",
+      "kind": "cover",
+      "image": "assets/journals/26661888.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Energy Conversion And Management-X": {
+      "source": "https://ars.els-cdn.com/content/image/X25901745.jpg",
+      "kind": "cover",
+      "image": "assets/journals/25901745.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "ENERGY PROCEDIA": {
+      "source": "https://ars.els-cdn.com/content/image/X18766102.jpg",
+      "kind": "cover",
+      "image": "assets/journals/18766102.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "INDUSTRIAL CROPS AND PRODUCTS": {
+      "source": "https://ars.els-cdn.com/content/image/X09266690.jpg",
+      "kind": "cover",
+      "image": "assets/journals/09266690.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Bioenergy Research": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/12155.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-12155.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Small-Scale Forestry": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/11842.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-11842.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "JOURNAL OF THERMAL ANALYSIS AND CALORIMETRY": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/10973.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-10973.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "BIOMASS CONVERSION AND BIOREFINERY": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/13399.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-13399.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "INTERNATIONAL JOURNAL OF LIFE CYCLE ASSESSMENT": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/11367.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-11367.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "MOLECULES": {
+      "source": "https://mdpi-res.com/data/covers/molecules/big_cover-molecules-v31-i1.png",
+      "kind": "cover",
+      "image": "assets/journals/molecules.png",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Sustainability": {
+      "source": "https://mdpi-res.com/data/covers/sustainability/big_cover-sustainability-v18-i1.png",
+      "kind": "cover",
+      "image": "assets/journals/sustainability.png",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "PROCESSES": {
+      "source": "https://mdpi-res.com/data/covers/processes/big_cover-processes-v14-i1.png",
+      "kind": "cover",
+      "image": "assets/journals/processes.png",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "ACS Omega": {
+      "source": "https://cdn.sanity.io/images/x3tdws7z/production/21f71da24010a7ce2f1abcc3b39b6f0860aa64bf-500x665.jpg",
+      "source_page": "https://axial.acs.org/publishing/acs-publications-journal-cover-art-gallery",
+      "kind": "cover",
+      "credit": "ACS Omega cover art by Abdullahi Tunde Aborode; ACS Publications gallery. Representative image, not an Edgar Silveira cover feature.",
+      "image": "assets/journals/acs.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "MATERIALS RESEARCH": {
+      "source": "https://new.scielo.br/media/images/mr_glogo.gif",
+      "source_page": "https://new.scielo.br/journal/mr/about/?ilang=en",
+      "kind": "identity",
+      "image": "assets/journals/materials.gif",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "MOJ Civil Engineering": {
+      "kind": "cover",
+      "status": "pending",
+      "source": "https://medcraveonline.com/MOJCE/",
+      "reason": "No verified journal-specific cover identified; do not substitute editor portrait or publisher logo."
+    },
+    "International Journal of Energy Research": {
+      "source": "https://www.booksci.cn/Content/Literature/img/552d79ec-b3ed-4541-afe0-6e5c56da06af.jpg",
+      "kind": "cover",
+      "image": "assets/journals/energy-research.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Brazilian Journal of Chemical Engineering": {
+      "source": "https://media.springernature.com/w200/springer-static/cover/journal/43153.jpg",
+      "kind": "cover",
+      "image": "assets/journals/springer-43153.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Chemosphere": {
+      "source": "https://ars.els-cdn.com/content/image/X00456535.jpg",
+      "kind": "cover",
+      "image": "assets/journals/00456535.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Frontiers in Bioengineering and Biotechnology": {
+      "source": "https://brand.frontiersin.org/m/1c8bcb536c789e11/Guidelines-Frontiers_Logo_1200x628_1-91to1.png",
+      "kind": "identity",
+      "image": "assets/journals/frontiers.png",
+      "checked": "2026-12-12",
+      "status": "preview",
+      "identity_scope": "publisher"
+    },
+    "Progress in Energy and Combustion Science": {
+      "source": "https://ars.els-cdn.com/content/image/X03601285.jpg",
+      "kind": "cover",
+      "image": "assets/journals/03601285.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Case Studies in Thermal Engineering": {
+      "source": "https://ars.els-cdn.com/content/image/X2214157X.jpg",
+      "kind": "cover",
+      "image": "assets/journals/2214157X.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "International Journal of Ambient Energy": {
+      "source": "https://covers.tandf.co.uk/covers/TAEN_MR.jpg",
+      "kind": "cover",
+      "image": "assets/journals/ambient-energy.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Bioresource Technology": {
+      "source": "https://ars.els-cdn.com/content/image/X09608524.jpg",
+      "kind": "cover",
+      "image": "assets/journals/09608524.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "AIMS Energy": {
+      "source": "https://www.aimspress.com/aimspress-upload/journal/aimse/cover_2020410144055333.jpg",
+      "kind": "identity",
+      "image": "assets/journals/aims-energy.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Chemical Engineering Journal": {
+      "source": "https://ars.els-cdn.com/content/image/X13858947.jpg",
+      "kind": "cover",
+      "image": "assets/journals/13858947.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Carbon Resources Conversion": {
+      "source": "https://ars.els-cdn.com/content/image/X25889133.jpg",
+      "kind": "cover",
+      "image": "assets/journals/25889133.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Combustion Science and Technology": {
+      "source": "https://covers.tandf.co.uk/covers/GCST_MR.jpg",
+      "kind": "cover",
+      "image": "assets/journals/combustion-science.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Algorithms": {
+      "source": "https://mdpi-res.com/data/covers/algorithms/big_cover-algorithms-v19-i1.png",
+      "kind": "cover",
+      "image": "assets/journals/algorithms.png",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "Frontiers in Energy Research": {
+      "source": "https://brand.frontiersin.org/m/1c8bcb536c789e11/Guidelines-Frontiers_Logo_1200x628_1-91to1.png",
+      "kind": "identity",
+      "image": "assets/journals/frontiers.png",
+      "checked": "2026-12-12",
+      "status": "preview",
+      "identity_scope": "publisher"
+    },
+    "Sustainable Energy Technologies and Assessments": {
+      "source": "https://ars.els-cdn.com/content/image/X22131388.jpg",
+      "kind": "cover",
+      "image": "assets/journals/22131388.jpg",
+      "checked": "2026-12-12",
+      "status": "preview"
+    }
+  },
+  "events": {
+    "eubce-2026": {
+      "name": "European Biomass Conference and Exhibition (EUBCE)",
+      "image": "assets/events/eubce.png",
+      "kind": "identity",
+      "source": "https://www.eubce.com/wp-content/uploads/2021/02/EUBCE_NO-FLAG_Logo.png",
+      "source_page": "https://www.eubce.com/download-eubce-2023/",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "abcm-2024": {
+      "name": "ABCM — Associação Brasileira de Engenharia e Ciências Mecânicas",
+      "image": "assets/events/abcm.jpg",
+      "kind": "identity",
+      "source": "https://www.abcm.org.br/img/logo-abcm.jpg",
+      "source_page": "https://www.abcm.org.br/",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "abcm-diversity-2025": {
+      "name": "ABCM — Associação Brasileira de Engenharia e Ciências Mecânicas",
+      "image": "assets/events/abcm.jpg",
+      "kind": "identity",
+      "source": "https://www.abcm.org.br/img/logo-abcm.jpg",
+      "source_page": "https://www.abcm.org.br/",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "abcm-springer-2025": {
+      "name": "ABCM — Associação Brasileira de Engenharia e Ciências Mecânicas",
+      "image": "assets/events/abcm.jpg",
+      "kind": "identity",
+      "source": "https://www.abcm.org.br/img/logo-abcm.jpg",
+      "source_page": "https://www.abcm.org.br/",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "bbc-2025": {
+      "name": "Biomass and Bioenergy Conference — BBC Brazil",
+      "image": "assets/events/bbc.png",
+      "kind": "identity",
+      "source": "https://bbcbrazil.com.br/iiibbcbrazil/static/img/logo-bbc80.png?v=20261124-1",
+      "source_page": "https://bbcbrazil.com.br/",
+      "checked": "2026-12-12",
+      "status": "preview",
+      "note": "Generic BBC mark without edition/year, obtained from current official site; not the III/2027 event identity."
+    },
+    "prix-alumni-2026": {
+      "name": "France Alumni",
+      "image": "assets/events/france-alumni.png",
+      "kind": "identity",
+      "source": "https://www.campusfrance.org/sites/default/files/2022-11/Picto_France%20Alumni_1.png",
+      "source_page": "https://www.campusfrance.org/fr/reseau-France-Alumni",
+      "checked": "2026-12-12",
+      "status": "preview"
+    },
+    "cost-2017": {
+      "name": "COST — Action FP1407",
+      "image": "assets/events/cost.svg",
+      "kind": "identity",
+      "source": "https://www.cost.eu/themes/janes/assets/images/logo-full-color.svg",
+      "source_page": "https://www.cost.eu/actions/FP1407/",
+      "checked": "2026-12-12",
+      "status": "preview",
+      "note": "COST programme identity contextualizes the approved FP1407 event; not presented as a newly verified SWST prize logo."
+    },
+    "sfb-10": {
+      "name": "Serviço Florestal Brasileiro",
+      "image": "assets/events/sfb.png",
+      "kind": "identity",
+      "source": "https://www.gov.br/florestal/pt-br/centrais-de-conteudo/logomarcas/regua_2025_horizontal_pt_png.zip/@@download/file",
+      "source_page": "https://www.gov.br/florestal/pt-br/centrais-de-conteudo/logomarcas",
+      "checked": "2026-12-12",
+      "status": "preview",
+      "archive_member": "horiz_cores_1.png",
+      "note": "Original institutional signature; CSS viewport shows only the complete SFB block at left."
+    }
+  }
+}

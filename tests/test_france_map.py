@@ -58,4 +58,16 @@ class FranceMapTests(unittest.TestCase):
         with self.assertRaises(ValueError):builder.validate_collaboration(record,'invalid')
 
 
+    def test_presentation_divisions_preserve_separate_reunion_and_empty_marker_layer(self):
+        ns={'s':'http://www.w3.org/2000/svg'}
+        mainland=self.svg.find('.//s:g[@data-territory="MET"]',ns)
+        regions=[p for p in mainland.findall('s:path',ns) if p.get('class')=='france-region']
+        self.assertEqual(len(regions),30)
+        self.assertEqual(len({p.get('data-region') for p in regions}),30)
+        outline=[p for p in mainland.findall('s:path',ns) if p.get('class')=='france-outline']
+        self.assertEqual(len(outline),1)
+        self.assertEqual(len(self.svg.find('.//s:g[@id="france-markers"]',ns)),0)
+        self.assertIsNotNone(self.svg.find('.//s:g[@data-territory="REU"]',ns))
+
+
 if __name__=='__main__':unittest.main()

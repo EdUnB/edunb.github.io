@@ -1,0 +1,211 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "description": {
+        "pt": "Acabar com a pobreza em todas as suas formas.",
+        "en": "End poverty in all its forms.",
+        "fr": "Éliminer la pauvreté sous toutes ses formes.",
+        "zh": "消除一切形式的贫困。"
+      }
+    },
+    {
+      "id": 2,
+      "description": {
+        "pt": "Combater a fome, promover segurança alimentar e agricultura sustentável.",
+        "en": "End hunger and promote food security and sustainable agriculture.",
+        "fr": "Éliminer la faim et promouvoir la sécurité alimentaire et une agriculture durable.",
+        "zh": "消除饥饿，促进粮食安全和可持续农业。"
+      }
+    },
+    {
+      "id": 3,
+      "description": {
+        "pt": "Promover saúde e bem-estar em todas as idades.",
+        "en": "Promote health and well-being at every age.",
+        "fr": "Promouvoir la santé et le bien-être à tout âge.",
+        "zh": "促进各年龄段人群的健康与福祉。"
+      }
+    },
+    {
+      "id": 4,
+      "description": {
+        "pt": "Promover educação inclusiva e de qualidade e oportunidades de aprendizagem ao longo da vida.",
+        "en": "Promote inclusive, quality education and lifelong learning opportunities.",
+        "fr": "Promouvoir une éducation inclusive de qualité et l’apprentissage tout au long de la vie.",
+        "zh": "促进包容、优质的教育和终身学习机会。"
+      },
+      "contribution": {
+        "pt": "Minha atuação na universidade pública integra ensino, orientação e formação de pesquisadores em engenharia, energia e ambiente, aproximando conhecimento científico, competências técnicas e pensamento crítico sobre sustentabilidade.",
+        "en": "My work at a public university combines teaching, supervision and researcher training in engineering, energy and the environment, connecting scientific knowledge, technical skills and critical thinking about sustainability.",
+        "fr": "Mon activité à l’université publique associe enseignement, encadrement et formation de chercheurs en ingénierie, énergie et environnement, en reliant connaissances scientifiques, compétences techniques et réflexion critique sur la durabilité.",
+        "zh": "我在公立大学的工作涵盖工程、能源与环境领域的教学、指导与研究人员培养，将科学知识、技术技能和对可持续性的批判性思考相结合。"
+      }
+    },
+    {
+      "id": 5,
+      "description": {
+        "pt": "Promover igualdade de gênero e o empoderamento de mulheres e meninas.",
+        "en": "Promote gender equality and the empowerment of women and girls.",
+        "fr": "Promouvoir l’égalité des sexes et l’autonomisation des femmes et des filles.",
+        "zh": "促进性别平等，增强妇女和女童的权能。"
+      },
+      "contribution": {
+        "pt": "Minha atuação inclui o incentivo à participação e à formação de mulheres nas áreas de STEAM, apoiando trajetórias acadêmicas e o desenvolvimento de competências em pesquisa e engenharia.",
+        "en": "My work includes encouraging women’s participation and training in STEAM, supporting academic pathways and the development of research and engineering skills.",
+        "fr": "Mon activité comprend l’encouragement de la participation et de la formation des femmes dans les domaines STEAM, en soutenant leurs parcours universitaires et leurs compétences en recherche et en ingénierie.",
+        "zh": "我的工作包括鼓励女性参与STEAM领域并接受相关培养，支持其学术发展以及研究和工程能力的提升。"
+      }
+    },
+    {
+      "id": 6,
+      "description": {
+        "pt": "Promover disponibilidade e gestão sustentável da água e do saneamento.",
+        "en": "Promote the availability and sustainable management of water and sanitation.",
+        "fr": "Promouvoir la disponibilité et la gestion durable de l’eau et de l’assainissement.",
+        "zh": "促进水和环境卫生的可及性与可持续管理。"
+      },
+      "contribution": {
+        "pt": "Minhas pesquisas abordam sistemas de tratamento de água e águas residuárias, com análise de processos, eficiência exergética e avaliação ambiental, incluindo alternativas de valorização dos resíduos do saneamento.",
+        "en": "My research addresses water and wastewater treatment systems through process analysis, exergy efficiency and environmental assessment, including options for valorizing sanitation residues.",
+        "fr": "Mes recherches portent sur les systèmes de traitement de l’eau et des eaux usées, par l’analyse des procédés, de l’efficacité exergétique et des impacts environnementaux, ainsi que sur la valorisation des résidus de l’assainissement.",
+        "zh": "我的研究涉及水与废水处理系统，通过过程分析、火用效率和环境评价开展研究，同时探讨环境卫生处理残余物的资源化途径。"
+      }
+    },
+    {
+      "id": 7,
+      "description": {
+        "pt": "Promover acesso à energia acessível, confiável, sustentável e moderna.",
+        "en": "Promote access to affordable, reliable, sustainable and modern energy.",
+        "fr": "Promouvoir l’accès à une énergie abordable, fiable, durable et moderne.",
+        "zh": "促进获得负担得起、可靠、可持续的现代能源。"
+      },
+      "contribution": {
+        "pt": "Investigo bioenergia, hidrogênio e combustíveis renováveis, combinando conversão de biomassa e resíduos, modelagem e experimentação para avaliar o desempenho energético, exergético e ambiental de diferentes rotas.",
+        "en": "I investigate bioenergy, hydrogen and renewable fuels, combining biomass and waste conversion, modeling and experimentation to assess the energy, exergy and environmental performance of different pathways.",
+        "fr": "J’étudie la bioénergie, l’hydrogène et les carburants renouvelables, en associant conversion de biomasse et de résidus, modélisation et expérimentation pour évaluer les performances énergétiques, exergétiques et environnementales de différentes voies.",
+        "zh": "我研究生物能源、氢能和可再生燃料，将生物质与废弃物转化、建模和实验相结合，评价不同技术路径的能源、火用和环境表现。"
+      }
+    },
+    {
+      "id": 8,
+      "description": {
+        "pt": "Promover trabalho decente e crescimento econômico inclusivo e sustentável.",
+        "en": "Promote decent work and inclusive, sustainable economic growth.",
+        "fr": "Promouvoir le travail décent et une croissance économique inclusive et durable.",
+        "zh": "促进体面工作以及包容、可持续的经济增长。"
+      }
+    },
+    {
+      "id": 9,
+      "description": {
+        "pt": "Fortalecer infraestrutura resiliente, industrialização sustentável e inovação.",
+        "en": "Advance resilient infrastructure, sustainable industrialization and innovation.",
+        "fr": "Renforcer les infrastructures résilientes, l’industrialisation durable et l’innovation.",
+        "zh": "推动韧性基础设施、可持续工业化与创新。"
+      },
+      "contribution": {
+        "pt": "Desenvolvo e aplico modelagem numérica, métodos experimentais e ferramentas científicas para estudar processos de conversão energética e apoiar a análise de alternativas tecnológicas e ambientais.",
+        "en": "I develop and apply numerical modeling, experimental methods and scientific tools to study energy conversion processes and support the assessment of technological and environmental alternatives.",
+        "fr": "Je développe et applique la modélisation numérique, des méthodes expérimentales et des outils scientifiques pour étudier les procédés de conversion énergétique et analyser des solutions technologiques et environnementales.",
+        "zh": "我开发和应用数值建模、实验方法与科学工具，研究能源转化过程，支持技术和环境方案的分析。"
+      }
+    },
+    {
+      "id": 10,
+      "description": {
+        "pt": "Reduzir desigualdades dentro dos países e entre eles.",
+        "en": "Reduce inequalities within and among countries.",
+        "fr": "Réduire les inégalités au sein des pays et entre eux.",
+        "zh": "减少国家内部和国家之间的不平等。"
+      }
+    },
+    {
+      "id": 11,
+      "description": {
+        "pt": "Promover cidades e comunidades inclusivas, seguras, resilientes e sustentáveis.",
+        "en": "Promote inclusive, safe, resilient and sustainable cities and communities.",
+        "fr": "Promouvoir des villes et communautés inclusives, sûres, résilientes et durables.",
+        "zh": "促进包容、安全、有韧性和可持续的城市与社区。"
+      },
+      "contribution": {
+        "pt": "Estudo o metabolismo urbano e a valorização de resíduos, incluindo os provenientes da poda, para analisar fluxos de materiais, recuperação de energia e impactos ambientais associados às atividades das cidades.",
+        "en": "I study urban metabolism and waste valorization, including pruning residues, to analyze material flows, energy recovery and environmental impacts associated with urban activities.",
+        "fr": "J’étudie le métabolisme urbain et la valorisation des résidus, notamment ceux de l’élagage, pour analyser les flux de matières, la récupération d’énergie et les impacts environnementaux des activités urbaines.",
+        "zh": "我研究城市代谢与废弃物资源化，包括修剪残余物，分析城市活动相关的物质流、能源回收和环境影响。"
+      }
+    },
+    {
+      "id": 12,
+      "description": {
+        "pt": "Promover padrões sustentáveis de consumo e produção e uso responsável dos recursos.",
+        "en": "Promote sustainable consumption and production patterns and responsible resource use.",
+        "fr": "Promouvoir des modes de consommation et de production durables et une utilisation responsable des ressources.",
+        "zh": "促进可持续消费与生产模式以及负责任的资源利用。"
+      },
+      "contribution": {
+        "pt": "Minhas pesquisas exploram a valorização de resíduos agrícolas, florestais e urbanos, o uso eficiente de recursos e a avaliação do ciclo de vida, comparando rotas de conversão e possibilidades de integração em sistemas de bioeconomia circular.",
+        "en": "My research explores the valorization of agricultural, forest and urban residues, efficient resource use and life cycle assessment, comparing conversion pathways and integration options within circular bioeconomy systems.",
+        "fr": "Mes recherches explorent la valorisation des résidus agricoles, forestiers et urbains, l’utilisation efficace des ressources et l’analyse du cycle de vie, en comparant des voies de conversion et leur intégration dans des systèmes de bioéconomie circulaire.",
+        "zh": "我的研究探索农业、林业和城市残余物的资源化、资源高效利用与生命周期评价，比较不同转化路径及其在循环生物经济系统中的整合方式。"
+      }
+    },
+    {
+      "id": 13,
+      "description": {
+        "pt": "Enfrentar as mudanças climáticas e seus impactos por meio de mitigação, adaptação e capacitação.",
+        "en": "Address climate change and its impacts through mitigation, adaptation and capacity building.",
+        "fr": "Faire face au changement climatique et à ses effets par l’atténuation, l’adaptation et le renforcement des capacités.",
+        "zh": "通过减缓、适应与能力建设应对气候变化及其影响。"
+      },
+      "contribution": {
+        "pt": "Avalio emissões, intensidade de carbono e cenários de descarbonização em sistemas de bioenergia e combustíveis sustentáveis, utilizando análise de ciclo de vida e abordagens integradas para examinar benefícios, limitações e compensações ambientais.",
+        "en": "I assess emissions, carbon intensity and decarbonization scenarios in bioenergy and sustainable fuel systems, using life cycle assessment and integrated approaches to examine environmental benefits, limitations and trade-offs.",
+        "fr": "J’évalue les émissions, l’intensité carbone et les scénarios de décarbonation des systèmes de bioénergie et de carburants durables, au moyen de l’analyse du cycle de vie et d’approches intégrées pour examiner bénéfices, limites et compromis environnementaux.",
+        "zh": "我评价生物能源与可持续燃料系统的排放、碳强度和脱碳情景，运用生命周期评价与综合方法分析环境效益、局限和权衡。"
+      }
+    },
+    {
+      "id": 14,
+      "description": {
+        "pt": "Conservar e utilizar de forma sustentável os oceanos, mares e recursos marinhos.",
+        "en": "Conserve and sustainably use oceans, seas and marine resources.",
+        "fr": "Conserver et utiliser durablement les océans, les mers et les ressources marines.",
+        "zh": "保护并可持续利用海洋和海洋资源。"
+      }
+    },
+    {
+      "id": 15,
+      "description": {
+        "pt": "Proteger e restaurar ecossistemas terrestres, florestas e biodiversidade.",
+        "en": "Protect and restore terrestrial ecosystems, forests and biodiversity.",
+        "fr": "Protéger et restaurer les écosystèmes terrestres, les forêts et la biodiversité.",
+        "zh": "保护与恢复陆地生态系统、森林和生物多样性。"
+      }
+    },
+    {
+      "id": 16,
+      "description": {
+        "pt": "Promover sociedades pacíficas e inclusivas, acesso à justiça e instituições responsáveis.",
+        "en": "Promote peaceful, inclusive societies, access to justice and accountable institutions.",
+        "fr": "Promouvoir des sociétés pacifiques et inclusives, l’accès à la justice et des institutions responsables.",
+        "zh": "促进和平、包容的社会，司法可及性与负责任的机构。"
+      }
+    },
+    {
+      "id": 17,
+      "description": {
+        "pt": "Fortalecer a cooperação e as parcerias para apoiar o desenvolvimento sustentável.",
+        "en": "Strengthen cooperation and partnerships to support sustainable development.",
+        "fr": "Renforcer la coopération et les partenariats au service du développement durable.",
+        "zh": "加强合作与伙伴关系，支持可持续发展。"
+      },
+      "contribution": {
+        "pt": "Minha atuação inclui cooperação entre universidades, centros de pesquisa e parceiros industriais, articulando formação, intercâmbio de conhecimentos e desenvolvimento de pesquisas em energia e ambiente.",
+        "en": "My work includes cooperation among universities, research centers and industrial partners, connecting training, knowledge exchange and research development in energy and the environment.",
+        "fr": "Mon activité comprend la coopération entre universités, centres de recherche et partenaires industriels, en articulant formation, échange de connaissances et développement de recherches en énergie et environnement.",
+        "zh": "我的工作包括大学、研究中心与产业伙伴之间的合作，将培养、知识交流以及能源与环境研究相结合。"
+      }
+    }
+  ]
+}

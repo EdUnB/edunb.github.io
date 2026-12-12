@@ -1,7 +1,7 @@
 [
   {
     "id": "research-01",
-    "public": true,
+    "public": false,
     "featured": true,
     "symbol": "♧",
     "status": "research_direction",
@@ -68,7 +68,7 @@
   },
   {
     "id": "research-02",
-    "public": true,
+    "public": false,
     "featured": false,
     "symbol": "H₂",
     "status": "research_direction",
@@ -100,7 +100,7 @@
   },
   {
     "id": "research-03",
-    "public": true,
+    "public": false,
     "featured": false,
     "symbol": "∑",
     "status": "research_direction",
@@ -132,7 +132,7 @@
   },
   {
     "id": "research-04",
-    "public": true,
+    "public": false,
     "featured": false,
     "symbol": "⟡",
     "status": "research_direction",
@@ -161,5 +161,672 @@
       "fr": "Échanger sur cet axe",
       "zh": "讨论这一方向"
     }
+  },
+  {
+    "id": "biohydrogen-ammonia",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": true,
+    "display_order": 1,
+    "group": "applied",
+    "role": "coordinator",
+    "status": "ongoing",
+    "start": 2023,
+    "end": null,
+    "title": {
+      "en": "Biohydrogen & green ammonia",
+      "pt": "Bio-hidrogênio e amônia verde",
+      "fr": "Biohydrogène et ammoniac vert",
+      "zh": "生物制氢与绿色氨"
+    },
+    "description": {
+      "en": "Biochemical and thermochemical pathways for biohydrogen and green ammonia from agricultural residues in the Federal District.",
+      "pt": "Rotas bioquímicas e termoquímicas para bio-hidrogênio e amônia verde a partir de resíduos agrícolas no Distrito Federal.",
+      "fr": "Voies biochimiques et thermochimiques pour produire du biohydrogène et de l’ammoniac vert à partir de résidus agricoles du District fédéral.",
+      "zh": "研究利用联邦区农业剩余物通过生化和热化学路径生产生物氢与绿色氨。"
+    },
+    "original_title": "Descarbonização do ecossistema do agronegócio: hibridização de rotas bioquímicas e termoquímicas para produção de Bio-Hidrogênio e Amônia-Verde a partir de resíduos agrícolas no DF.",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": [
+      {
+        "id": "fapdf",
+        "nature": "financial-support"
+      }
+    ]
+  },
+  {
+    "id": "brafitec-energy-transition",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": true,
+    "display_order": 2,
+    "group": "formation",
+    "role": "regional-coordinator",
+    "status": "ongoing",
+    "start": 2024,
+    "end": null,
+    "title": {
+      "en": "CAPES–BRAFITEC · Energy transition",
+      "pt": "CAPES–BRAFITEC · Transição energética",
+      "fr": "CAPES–BRAFITEC · Transition énergétique",
+      "zh": "CAPES–BRAFITEC · 能源转型"
+    },
+    "description": {
+      "en": "Engineering education for the energy transition and a future with green hydrogen.",
+      "pt": "Formação de engenheiros para a transição energética e um futuro com hidrogênio verde.",
+      "fr": "Formation d’ingénieurs pour la transition énergétique et un avenir avec l’hydrogène vert.",
+      "zh": "面向能源转型和绿色氢能未来的工程师培养。"
+    },
+    "original_title": "CAPES-BRAFITEC: Transição Energética: Formação de engenheiros preparados para um futuro com hidrogênio verde",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [
+      {
+        "kind": "website",
+        "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/franca/programa-capes-brafitec"
+      }
+    ],
+    "outcomes": [],
+    "source_natures": [
+      "education"
+    ],
+    "funding": [
+      {
+        "id": "capes",
+        "nature": "programme-support"
+      }
+    ]
+  },
+  {
+    "id": "saf-prospective-lca",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 3,
+    "group": "scientific",
+    "role": "coordinator",
+    "status": "ongoing",
+    "start": 2024,
+    "end": null,
+    "title": {
+      "en": "Dynamic & prospective LCA of SAF",
+      "pt": "ACV dinâmica e prospectiva de SAF",
+      "fr": "ACV dynamique et prospective des SAF",
+      "zh": "可持续航空燃料的动态与前瞻性生命周期评价"
+    },
+    "description": {
+      "en": "Life-cycle assessment of sustainable aviation fuels under climate and production variability scenarios.",
+      "pt": "Avaliação do ciclo de vida de combustíveis sustentáveis de aviação sob cenários de variabilidade climática e produtiva.",
+      "fr": "Analyse du cycle de vie des carburants d’aviation durables selon des scénarios de variabilité climatique et productive.",
+      "zh": "研究气候与生产变化情景下可持续航空燃料的生命周期影响。"
+    },
+    "original_title": "Avaliação Dinâmica e Prospectiva do Ciclo de Vida de Combustíveis Sustentáveis de Aviação sob Cenários de Variabilidade Climática e Produtiva",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "amazon-biomass",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 4,
+    "group": "applied",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2024,
+    "end": null,
+    "title": {
+      "en": "Energy from Amazonian forest residues",
+      "pt": "Energia de resíduos florestais amazônicos",
+      "fr": "Énergie issue de résidus forestiers amazoniens",
+      "zh": "亚马孙森林剩余物能源化"
+    },
+    "description": {
+      "en": "Advanced thermochemical pathways and life-cycle assessment for residues from sustainable forest management in the Amazon region.",
+      "pt": "Rotas termoquímicas avançadas e avaliação do ciclo de vida de resíduos do manejo florestal sustentável na região Amazônica.",
+      "fr": "Voies thermochimiques avancées et ACV des résidus de la gestion forestière durable en Amazonie.",
+      "zh": "研究亚马孙地区可持续森林经营剩余物的先进热化学路径与生命周期评价。"
+    },
+    "original_title": "Valorização energética de resíduos de biomassa do manejo florestal sustentável na região Amazônica: rotas termoquímicas avançadas e análise de ciclo de vida",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": [
+      {
+        "id": "cnpq",
+        "nature": "financial-support"
+      }
+    ]
+  },
+  {
+    "id": "unb-ist-bioenergy",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 5,
+    "group": "scientific",
+    "role": "coordinator",
+    "status": "ongoing",
+    "start": 2026,
+    "end": null,
+    "title": {
+      "en": "UnB–IST · Digital modeling & environment",
+      "pt": "UnB–IST · Modelagem digital e ambiente",
+      "fr": "UnB–IST · Modélisation numérique et environnement",
+      "zh": "UnB–IST · 数字建模与环境"
+    },
+    "description": {
+      "en": "Digital modeling and environmental assessment of bioenergy processes in the UnB–IST cooperation.",
+      "pt": "Modelagem digital e avaliação ambiental de processos de bioenergia na cooperação UnB–IST.",
+      "fr": "Modélisation numérique et évaluation environnementale des procédés de bioénergie dans la coopération UnB–IST.",
+      "zh": "UnB–IST 合作框架下生物能源过程的数字建模与环境评估。"
+    },
+    "original_title": "Modelagem digital e avaliação ambiental de processos de bioenergia na cooperação UnB-IST",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "biochar-digital-twin",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 6,
+    "group": "applied",
+    "role": "coordinator",
+    "status": "ongoing",
+    "start": 2026,
+    "end": null,
+    "title": {
+      "en": "Digital twin for biochar production",
+      "pt": "Gêmeo digital da produção de biochar",
+      "fr": "Jumeau numérique de la production de biochar",
+      "zh": "生物炭生产数字孪生"
+    },
+    "description": {
+      "en": "Development and validation of torrefaction and pyrolysis digital twins for dynamic life-cycle inventories of biochar production.",
+      "pt": "Desenvolvimento e validação de gêmeos digitais de torrefação e pirólise para inventários dinâmicos do ciclo de vida da produção de biochar.",
+      "fr": "Développement et validation de jumeaux numériques de torréfaction et pyrolyse pour les inventaires dynamiques du cycle de vie du biochar.",
+      "zh": "开发和验证焙烧与热解数字孪生，用于生物炭生产的动态生命周期清单。"
+    },
+    "original_title": "Desenvolvimento e Validação de Gêmeo Digital de sistemas de Torrefação e Pirólise para Construção de Inventário Dinâmico de Ciclo de Vida da produção de Biochar",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "reunion-pallets-biochar",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 7,
+    "group": "applied",
+    "role": "brazilian-coordinator",
+    "status": "ongoing",
+    "start": 2025,
+    "end": null,
+    "title": {
+      "en": "La Réunion · Pallets to biochar",
+      "pt": "La Réunion · Pallets e biochar",
+      "fr": "La Réunion · Palettes et biochar",
+      "zh": "留尼汪 · 托盘木材与生物炭"
+    },
+    "description": {
+      "en": "Feasibility of converting waste wood pallets into biochar and valorizing pyrolysis co-products.",
+      "pt": "Estudo de viabilidade da conversão de resíduos de pallets de madeira em biochar e da valorização dos coprodutos de pirólise.",
+      "fr": "Étude de faisabilité de la conversion des déchets de palettes en biochar et de la valorisation des coproduits de pyrolyse.",
+      "zh": "研究废木托盘热解制备生物炭及其联产品资源化利用的可行性。"
+    },
+    "original_title": "Étude de faisabilité dune solution devalorisation des déchets de palettes (bois) partransformation pyrolytique en Biochar etvalorisation des coproduits de pyrolyse",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "CIRAD"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "prh-57",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 8,
+    "group": "formation",
+    "role": "committee-member",
+    "status": "ongoing",
+    "start": 2025,
+    "end": null,
+    "title": {
+      "en": "PRH-57 ANP · Researcher training",
+      "pt": "PRH-57 ANP · Formação de pesquisadores",
+      "fr": "PRH-57 ANP · Formation de chercheurs",
+      "zh": "PRH-57 ANP · 科研人才培养"
+    },
+    "description": {
+      "en": "Human-resource training in bioenergy, carbon capture and storage, and digital transformation.",
+      "pt": "Formação de recursos humanos em bioenergia, captura e estocagem de carbono e transformação digital.",
+      "fr": "Formation de ressources humaines en bioénergie, captage et stockage du carbone et transformation numérique.",
+      "zh": "培养生物能源、碳捕集与封存及数字化转型领域人才。"
+    },
+    "original_title": "PRH - 57 ANP. Programa de Formação em Recursos Humanos em Bioenergia, Captura, Estocagem de Carbono e Transformação Digital",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [
+      {
+        "kind": "website",
+        "url": "https://prh57.unb.br/"
+      }
+    ],
+    "outcomes": [],
+    "source_natures": [
+      "education"
+    ],
+    "funding": [
+      {
+        "id": "anp",
+        "nature": "scholarships"
+      }
+    ]
+  },
+  {
+    "id": "inct-inovaligno",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 9,
+    "group": "formation",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2025,
+    "end": null,
+    "title": {
+      "en": "INCT INOVALIGNO",
+      "pt": "INCT INOVALIGNO",
+      "fr": "INCT INOVALIGNO",
+      "zh": "INCT INOVALIGNO"
+    },
+    "description": {
+      "en": "Lignocellulosic materials biorefinery initiative, recorded with research and extension activities.",
+      "pt": "Iniciativa de biorrefinaria de materiais lignocelulósicos, registrada com atividades de pesquisa e extensão.",
+      "fr": "Initiative de bioraffinerie de matériaux lignocellulosiques, avec activités de recherche et de diffusion.",
+      "zh": "木质纤维素材料生物炼制计划，涵盖科研与推广活动。"
+    },
+    "original_title": "INCT INOVALIGNO - BIORREFINARIA DE MATERIAIS LIGNOCELULÓSICOS",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade Federal do Paraná (UFPR)"
+    ],
+    "links": [
+      {
+        "kind": "website",
+        "url": "https://inctinovaligno.org/"
+      }
+    ],
+    "outcomes": [],
+    "source_natures": [
+      "research",
+      "extension"
+    ],
+    "funding": [
+      {
+        "id": "cnpq",
+        "nature": "financial-support"
+      }
+    ],
+    "logo": {
+      "src": "assets/projects/inovaligno.png",
+      "alt": {
+        "en": "INCT INOVALIGNO logo",
+        "pt": "Logo do INCT INOVALIGNO",
+        "fr": "Logo de l’INCT INOVALIGNO",
+        "zh": "INCT INOVALIGNO 标识"
+      },
+      "source": "https://inctinovaligno.org/wp-content/uploads/2026/11/INOVALIGNO-logo-header.png"
+    }
+  },
+  {
+    "id": "reactive-nitrogen",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 10,
+    "group": "scientific",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2024,
+    "end": null,
+    "title": {
+      "en": "Reactive nitrogen & food systems",
+      "pt": "Nitrogênio reativo e sistemas alimentares",
+      "fr": "Azote réactif et systèmes alimentaires",
+      "zh": "活性氮与食物系统"
+    },
+    "description": {
+      "en": "Impacts of reactive nitrogen flows in the food chain and post-consumer organic waste in the Federal District.",
+      "pt": "Impactos dos fluxos de nitrogênio reativo na cadeia alimentar e nos resíduos orgânicos pós-consumo no Distrito Federal.",
+      "fr": "Impacts des flux d’azote réactif dans la chaîne alimentaire et les déchets organiques après consommation du District fédéral.",
+      "zh": "研究联邦区食物链与消费后有机废物中活性氮流的影响。"
+    },
+    "original_title": "Fluxo de nitrogênio reativo e gestão sustentável: Análise dos impactos na cadeia do sistema alimentar e resíduos sólidos orgânicos pós consumo no Distrito Federal",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": [
+      {
+        "id": "fapdf",
+        "nature": "financial-support"
+      }
+    ]
+  },
+  {
+    "id": "urban-waste-treatment",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 11,
+    "group": "applied",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2025,
+    "end": null,
+    "title": {
+      "en": "Urban solid waste treatment in Brazil",
+      "pt": "Tratamento de resíduos sólidos urbanos no Brasil",
+      "fr": "Traitement des déchets solides urbains au Brésil",
+      "zh": "巴西城市固体废物处理"
+    },
+    "description": {
+      "en": "Appropriate developments in urban solid waste treatment in Brazil.",
+      "pt": "Evoluções apropriadas no tratamento dos resíduos sólidos urbanos no Brasil.",
+      "fr": "Évolutions adaptées du traitement des déchets solides urbains au Brésil.",
+      "zh": "研究适合巴西城市固体废物处理的发展路径。"
+    },
+    "original_title": "Evoluções Apropriadas no Tratamento dos Resíduos Sólidos Urbanos no Brasil",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Universidade de Brasília (UnB)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "saf-renovabio-corsia",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 12,
+    "group": "scientific",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2024,
+    "end": null,
+    "title": {
+      "en": "SAF · RenovaBio & CORSIA",
+      "pt": "SAF · RenovaBio e CORSIA",
+      "fr": "SAF · RenovaBio et CORSIA",
+      "zh": "SAF · RenovaBio 与 CORSIA"
+    },
+    "description": {
+      "en": "Harmonization of profiles and methods for calculating sustainable aviation fuel carbon intensity between RenovaBio and CORSIA.",
+      "pt": "Harmonização de perfis e metodologias de cálculo da intensidade de carbono de combustíveis sustentáveis de aviação entre RenovaBio e CORSIA.",
+      "fr": "Harmonisation des profils et méthodes de calcul de l’intensité carbone des carburants d’aviation durables entre RenovaBio et CORSIA.",
+      "zh": "协调 RenovaBio 与 CORSIA 之间可持续航空燃料碳强度的典型参数与计算方法。"
+    },
+    "original_title": "Harmonização de perfis típicos e metodologias para cálculo de intensidade de carbono de combustíveis sustentáveis de aviação (SAFs) entre RenovaBio e CORSIA",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Empresa Brasileira de Pesquisa Agropecuária (Embrapa)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
+  },
+  {
+    "id": "renovacalc",
+    "kind": "project",
+    "public": true,
+    "approved": true,
+    "featured": false,
+    "display_order": 13,
+    "group": "scientific",
+    "role": "participant",
+    "status": "ongoing",
+    "start": 2023,
+    "end": null,
+    "title": {
+      "en": "RenovaBio · Carbon accounting",
+      "pt": "RenovaBio · Contabilidade de carbono",
+      "fr": "RenovaBio · Comptabilité carbone",
+      "zh": "RenovaBio · 碳核算"
+    },
+    "description": {
+      "en": "Improving carbon accounting in RenovaBio through RenovaCalc.",
+      "pt": "Aprimoramento da contabilidade de carbono no RenovaBio–RenovaCalc.",
+      "fr": "Amélioration de la comptabilité carbone dans RenovaBio–RenovaCalc.",
+      "zh": "改进 RenovaBio–RenovaCalc 的碳核算。"
+    },
+    "original_title": "Aprimoramento da contabilidade de carbono no RenovaBio - Renovacalc",
+    "label": {
+      "en": "PROJECT",
+      "pt": "PROJETO",
+      "fr": "PROJET",
+      "zh": "项目"
+    },
+    "link_text": {
+      "en": "Project website",
+      "pt": "Website do projeto",
+      "fr": "Site du projet",
+      "zh": "项目网站"
+    },
+    "institutions": [
+      "Empresa Brasileira de Pesquisa Agropecuária (Embrapa)"
+    ],
+    "links": [],
+    "outcomes": [],
+    "source_natures": [
+      "research"
+    ],
+    "funding": []
   }
 ]

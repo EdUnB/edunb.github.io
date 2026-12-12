@@ -1,0 +1,316 @@
+{
+  "goals": [
+    {
+      "id": 1,
+      "layer": "society",
+      "color": "#E5243B",
+      "name": {
+        "en": "No poverty",
+        "pt": "Erradicação da pobreza",
+        "fr": "Pas de pauvreté",
+        "zh": "无贫穷"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/1.png",
+        "pt": "assets/sdgs/pt/1.png",
+        "fr": "assets/sdgs/fr/1.png",
+        "zh": "assets/sdgs/zh/1.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal1"
+    },
+    {
+      "id": 2,
+      "layer": "society",
+      "color": "#DDA63A",
+      "name": {
+        "en": "Zero hunger",
+        "pt": "Fome zero e agricultura sustentável",
+        "fr": "Faim zéro",
+        "zh": "零饥饿"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/2.png",
+        "pt": "assets/sdgs/pt/2.png",
+        "fr": "assets/sdgs/fr/2.png",
+        "zh": "assets/sdgs/zh/2.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal2"
+    },
+    {
+      "id": 3,
+      "layer": "society",
+      "color": "#4C9F38",
+      "name": {
+        "en": "Good health and well-being",
+        "pt": "Saúde e bem-estar",
+        "fr": "Bonne santé et bien-être",
+        "zh": "良好健康与福祉"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/3.png",
+        "pt": "assets/sdgs/pt/3.png",
+        "fr": "assets/sdgs/fr/3.png",
+        "zh": "assets/sdgs/zh/3.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal3"
+    },
+    {
+      "id": 4,
+      "layer": "society",
+      "color": "#C5192D",
+      "name": {
+        "en": "Quality education",
+        "pt": "Educação de qualidade",
+        "fr": "Éducation de qualité",
+        "zh": "优质教育"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/4.png",
+        "pt": "assets/sdgs/pt/4.png",
+        "fr": "assets/sdgs/fr/4.png",
+        "zh": "assets/sdgs/zh/4.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal4"
+    },
+    {
+      "id": 5,
+      "layer": "society",
+      "color": "#FF3A21",
+      "name": {
+        "en": "Gender equality",
+        "pt": "Igualdade de gênero",
+        "fr": "Égalité entre les sexes",
+        "zh": "性别平等"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/5.png",
+        "pt": "assets/sdgs/pt/5.png",
+        "fr": "assets/sdgs/fr/5.png",
+        "zh": "assets/sdgs/zh/5.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal5"
+    },
+    {
+      "id": 6,
+      "layer": "biosphere",
+      "color": "#26BDE2",
+      "name": {
+        "en": "Clean water and sanitation",
+        "pt": "Água potável e saneamento",
+        "fr": "Eau propre et assainissement",
+        "zh": "清洁饮水和卫生设施"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/6.png",
+        "pt": "assets/sdgs/pt/6.png",
+        "fr": "assets/sdgs/fr/6.png",
+        "zh": "assets/sdgs/zh/6.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal6"
+    },
+    {
+      "id": 7,
+      "layer": "society",
+      "color": "#FCC30B",
+      "name": {
+        "en": "Affordable and clean energy",
+        "pt": "Energia limpa e acessível",
+        "fr": "Énergie propre et d’un coût abordable",
+        "zh": "经济适用的清洁能源"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/7.png",
+        "pt": "assets/sdgs/pt/7.png",
+        "fr": "assets/sdgs/fr/7.png",
+        "zh": "assets/sdgs/zh/7.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal7"
+    },
+    {
+      "id": 8,
+      "layer": "economy",
+      "color": "#A21942",
+      "name": {
+        "en": "Decent work and economic growth",
+        "pt": "Trabalho decente e crescimento econômico",
+        "fr": "Travail décent et croissance économique",
+        "zh": "体面工作和经济增长"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/8.png",
+        "pt": "assets/sdgs/pt/8.png",
+        "fr": "assets/sdgs/fr/8.png",
+        "zh": "assets/sdgs/zh/8.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal8"
+    },
+    {
+      "id": 9,
+      "layer": "economy",
+      "color": "#FD6925",
+      "name": {
+        "en": "Industry, innovation and infrastructure",
+        "pt": "Indústria, inovação e infraestrutura",
+        "fr": "Industrie, innovation et infrastructure",
+        "zh": "产业、创新和基础设施"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/9.png",
+        "pt": "assets/sdgs/pt/9.png",
+        "fr": "assets/sdgs/fr/9.png",
+        "zh": "assets/sdgs/zh/9.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal9"
+    },
+    {
+      "id": 10,
+      "layer": "economy",
+      "color": "#DD1367",
+      "name": {
+        "en": "Reduced inequalities",
+        "pt": "Redução das desigualdades",
+        "fr": "Inégalités réduites",
+        "zh": "减少不平等"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/10.png",
+        "pt": "assets/sdgs/pt/10.png",
+        "fr": "assets/sdgs/fr/10.png",
+        "zh": "assets/sdgs/zh/10.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal10"
+    },
+    {
+      "id": 11,
+      "layer": "society",
+      "color": "#FD9D24",
+      "name": {
+        "en": "Sustainable cities and communities",
+        "pt": "Cidades e comunidades sustentáveis",
+        "fr": "Villes et communautés durables",
+        "zh": "可持续城市和社区"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/11.png",
+        "pt": "assets/sdgs/pt/11.png",
+        "fr": "assets/sdgs/fr/11.png",
+        "zh": "assets/sdgs/zh/11.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal11"
+    },
+    {
+      "id": 12,
+      "layer": "economy",
+      "color": "#BF8B2E",
+      "name": {
+        "en": "Responsible consumption and production",
+        "pt": "Consumo e produção responsáveis",
+        "fr": "Consommation et production responsables",
+        "zh": "负责任消费和生产"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/12.png",
+        "pt": "assets/sdgs/pt/12.png",
+        "fr": "assets/sdgs/fr/12.png",
+        "zh": "assets/sdgs/zh/12.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal12"
+    },
+    {
+      "id": 13,
+      "layer": "biosphere",
+      "color": "#3F7E44",
+      "name": {
+        "en": "Climate action",
+        "pt": "Ação contra a mudança global do clima",
+        "fr": "Lutte contre les changements climatiques",
+        "zh": "气候行动"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/13.png",
+        "pt": "assets/sdgs/pt/13.png",
+        "fr": "assets/sdgs/fr/13.png",
+        "zh": "assets/sdgs/zh/13.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal13"
+    },
+    {
+      "id": 14,
+      "layer": "biosphere",
+      "color": "#0A97D9",
+      "name": {
+        "en": "Life below water",
+        "pt": "Vida na água",
+        "fr": "Vie aquatique",
+        "zh": "水下生物"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/14.png",
+        "pt": "assets/sdgs/pt/14.png",
+        "fr": "assets/sdgs/fr/14.png",
+        "zh": "assets/sdgs/zh/14.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal14"
+    },
+    {
+      "id": 15,
+      "layer": "biosphere",
+      "color": "#56C02B",
+      "name": {
+        "en": "Life on land",
+        "pt": "Vida terrestre",
+        "fr": "Vie terrestre",
+        "zh": "陆地生物"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/15.png",
+        "pt": "assets/sdgs/pt/15.png",
+        "fr": "assets/sdgs/fr/15.png",
+        "zh": "assets/sdgs/zh/15.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal15"
+    },
+    {
+      "id": 16,
+      "layer": "society",
+      "color": "#00689D",
+      "name": {
+        "en": "Peace, justice and strong institutions",
+        "pt": "Paz, justiça e instituições eficazes",
+        "fr": "Paix, justice et institutions efficaces",
+        "zh": "和平、正义与强大机构"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/16.png",
+        "pt": "assets/sdgs/pt/16.png",
+        "fr": "assets/sdgs/fr/16.png",
+        "zh": "assets/sdgs/zh/16.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal16"
+    },
+    {
+      "id": 17,
+      "layer": "partnership",
+      "color": "#19486A",
+      "name": {
+        "en": "Partnerships for the goals",
+        "pt": "Parcerias e meios de implementação",
+        "fr": "Partenariats pour la réalisation des objectifs",
+        "zh": "促进目标实现的伙伴关系"
+      },
+      "icons": {
+        "en": "assets/sdgs/en/17.png",
+        "pt": "assets/sdgs/pt/17.png",
+        "fr": "assets/sdgs/fr/17.png",
+        "zh": "assets/sdgs/zh/17.png"
+      },
+      "url": "https://sdgs.un.org/goals/goal17"
+    }
+  ],
+  "sources": {
+    "model": "https://www.stockholmresilience.org/research/research-news/2016-06-14-how-food-connects-all-the-sdgs.html",
+    "goals": "https://sdgs.un.org/goals",
+    "icons": "https://open-sdg.org/translations-un-sdg/",
+    "portuguese_icons": "https://www.trt7.jus.br/images/ODS/"
+  }
+}

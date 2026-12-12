@@ -1,0 +1,30 @@
+{
+  "items": {
+    "capes": {
+      "name": "CAPES",
+      "logo": "assets/funders/capes.png",
+      "source": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/logo-original-fundo-claro-png.png/@@download/image",
+      "checked": "2026-12-12"
+    },
+    "cnpq": {
+      "name": "CNPq",
+      "logo": "assets/funders/cnpq.png",
+      "dark_logo": "assets/funders/cnpq-dark.png",
+      "source": "https://www.gov.br/cnpq/pt-br/canais_atendimento/identidade-visual/dentidade-visual",
+      "checked": "2026-12-12"
+    },
+    "fapdf": {
+      "name": "FAPDF",
+      "logo": "assets/funders/fapdf.png",
+      "dark_logo": "assets/funders/fapdf-dark.png",
+      "source": "https://www.fap.df.gov.br/manual-da-marca-logos-fapdf",
+      "checked": "2026-12-12"
+    },
+    "anp": {
+      "name": "ANP",
+      "logo": "assets/funders/anp.png",
+      "source": "https://www.gov.br/observatorio/pt-br/assuntos/noticias/anp0912.png/@@download/image",
+      "checked": "2026-12-12"
+    }
+  }
+}

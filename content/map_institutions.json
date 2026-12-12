@@ -1,0 +1,318 @@
+{
+  "logos": {
+    "br-unb-coauthors": "assets/logo-unb.png",
+    "br-brafitec-unb": "assets/logo-unb.png",
+    "fr-lorraine": "assets/institutions/lorraine.png",
+    "fr-lorraine-coauthors": "assets/institutions/lorraine.png",
+    "br-ufla": "assets/institutions/ufla.png",
+    "br-brafitec-ufba": "assets/institutions/ufba.jpg",
+    "fr-cired-paris-saclay": "assets/institutions/cired.png",
+    "fr-cirad": "assets/institutions/cirad.png",
+    "fr-cirad-coauthors": "assets/institutions/cirad.png",
+    "fr-montpellier-biowooeb": "assets/institutions/montpellier.png",
+    "fr-brafitec-ensam": "assets/institutions/arts-metiers.png",
+    "fr-brafitec-isat": "assets/institutions/isat.png",
+    "fr-reunion-cirad": "assets/institutions/cirad.png",
+    "fr-reunion-ecopal": "assets/institutions/ecopal.png",
+    "br-lpf": "assets/institutions/lpf.png",
+    "br-lpf-coauthors": "assets/institutions/lpf.png",
+    "br-embrapa": "assets/institutions/embrapa.png",
+    "br-embrapa-agroenergia": "assets/institutions/embrapa.png",
+    "br-embrapa-meio-ambiente": "assets/institutions/embrapa.png",
+    "br-embrapa-amazonia-oriental": "assets/institutions/embrapa.png",
+    "br-ufra-belem": "assets/institutions/ufra.png",
+    "br-ufra-parauapebas": "assets/institutions/ufra.png",
+    "br-uemasul": "assets/institutions/uemasul.jpg",
+    "br-ibict": "assets/institutions/ibict.png",
+    "br-unip": "assets/institutions/unip.svg",
+    "br-ifb": "assets/institutions/ifb.png",
+    "br-ufpb": "assets/institutions/ufpb.png",
+    "br-usp-poli": "assets/institutions/poli-usp.png",
+    "br-uftm": "assets/institutions/uftm.png",
+    "br-ufv": "assets/institutions/ufv.png",
+    "br-ufes": "assets/institutions/ufes.png",
+    "br-ifg": "assets/institutions/ifg.png",
+    "br-brafitec-unifei": "assets/institutions/unifei.png",
+    "pt-ist-idmec": "assets/institutions/ist.png",
+    "fi-lut": "assets/institutions/lut.svg",
+    "fr-brafitec-mines": "assets/institutions/mines-nancy.png",
+    "fr-reunion-armeflhor": "assets/institutions/armeflhor.png"
+  },
+  "europe_countries": [
+    "FRA",
+    "PRT",
+    "FIN"
+  ],
+  "logo_sources": {
+    "br-ufla": {
+      "page": "https://site.ufla.br/comunicacao/identidade-visual",
+      "image": "https://site.ufla.br/templates/portalufla/images/ufla-logo.png",
+      "checked": "2026-12-12"
+    },
+    "br-brafitec-ufba": {
+      "page": "https://teatro.ufba.br/publicacoes/marcasebrasoes/",
+      "image": "https://www.ufba.br/sites/portal.ufba.br/files/brasao_ufba.jpg",
+      "checked": "2026-12-12"
+    },
+    "fr-cired-paris-saclay": {
+      "page": "https://www.centre-cired.fr/",
+      "image": "https://www.centre-cired.fr/wp-content/uploads/2021/03/cropped-Logo_CIRED_pour_ecrans.png",
+      "checked": "2026-12-12",
+      "public_use_permission": "pending",
+      "terms": "https://www.centre-cired.fr/mentions-legales-et-credits/"
+    },
+    "paris-saclay": {
+      "page": "https://www.universite-paris-saclay.fr/luniversite/media-et-communication/logos-de-luniversite-paris-saclay",
+      "image": "https://www.universite-paris-saclay.fr/sites/default/files/styles/max_325x325/public/2020-01/Cartouche-UPSaclay_RVB.jpg?itok=bz_4q4ua",
+      "checked": "2026-12-12",
+      "variant": "External partner cartouche"
+    },
+    "cirad": {
+      "page": "https://www.cirad.fr/",
+      "image": "https://www.cirad.fr/var/cirad/storage/images/_aliases/reference/9/1/0/3/3019-17-fre-FR/ddb97f6d95c4-logo-cirad-fr.png",
+      "checked": "2026-12-12"
+    },
+    "montpellier": {
+      "page": "https://www.umontpellier.fr/espace-presse/supports",
+      "image": "https://www.umontpellier.fr/wp-content/uploads/2023/01/logo_um_2022_rouge_RVB-300x110.png",
+      "checked": "2026-12-12"
+    },
+    "arts-metiers": {
+      "page": "https://artsetmetiers.fr/fr/logotype-et-charte-graphique-arts-et-metiers",
+      "image": "https://dp-www.s3.ensam.eu/public/2024-12/Logo_couleur_RVB.png",
+      "checked": "2026-12-12",
+      "public_use_permission": "pending"
+    },
+    "isat": {
+      "page": "https://isat.fr/",
+      "image": "https://isat.fr/wp-content/uploads/2025/10/logo-isat-quadri-2.png",
+      "checked": "2026-12-12"
+    },
+    "ecopal": {
+      "page": "https://ecopal.re/",
+      "image": "https://ecopal.re/cdn/shop/files/logo-ecopal-6x2cm-cmjn-300dpi_1_1.png?v=1695807256&width=600",
+      "checked": "2026-12-12"
+    },
+    "armeflhor": {
+      "page": "https://www.armeflhor.fr/mentions-legales/",
+      "checked": "2026-12-12",
+      "public_use_permission": "pending",
+      "note": "Institutional partner image; local preview only. Written public-use permission remains pending.",
+      "image": "https://www.agroforesterie.fr/wp-content/uploads/2022/07/armeflhor.png",
+      "source_page": "https://www.agroforesterie.fr/nos-partenaires/"
+    },
+    "lpf": {
+      "page": "https://www.gov.br/florestal/pt-br/centrais-de-conteudo/logomarcas",
+      "image": "https://www.gov.br/florestal/pt-br/centrais-de-conteudo/logomarcas/LPF.png/@@images/image",
+      "checked": "2026-12-12",
+      "records": [
+        "br-lpf",
+        "br-lpf-coauthors"
+      ]
+    },
+    "embrapa": {
+      "page": "https://www.embrapa.br/",
+      "image": "https://www.embrapa.br/o/embrapa-portal-theme/images/logo.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-embrapa",
+        "br-embrapa-agroenergia",
+        "br-embrapa-meio-ambiente",
+        "br-embrapa-amazonia-oriental"
+      ]
+    },
+    "ufra": {
+      "page": "https://www.gov.br/inpa/pt-br/sites/incts/biodossel/instituicoes-colaboradoras/instituicoes-nacionais",
+      "image": "https://www.gov.br/inpa/pt-br/sites/incts/biodossel/instituicoes-colaboradoras/imagens-instituicoes-nacionais/22-ufra.png/@@images/image",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ufra-belem",
+        "br-ufra-parauapebas"
+      ],
+      "source_type": "Institutional partner INPA; UFRA direct portal unavailable"
+    },
+    "uemasul": {
+      "page": "https://www.uemasul.edu.br/",
+      "image": "https://www.uemasul.edu.br/wp-content/uploads/2019/02/logo-uemasul-topo.jpg",
+      "checked": "2026-12-12",
+      "records": [
+        "br-uemasul"
+      ]
+    },
+    "ibict": {
+      "page": "https://globalacademicnursing.com/",
+      "image": "https://globalacademicnursing.com/public/site/images/carol/logo-ibict.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ibict"
+      ],
+      "source_type": "Third-party academic journal copy; visually compared with official Ibict identity",
+      "identity_reference": "https://lis.ibict.br/wp-content/uploads/2026/09/faixa-topo-ibict.png"
+    },
+    "unip": {
+      "page": "https://www.unip.br/",
+      "image": "https://www.unip.br/assets/img/logo/logo-unip.svg",
+      "checked": "2026-12-12",
+      "records": [
+        "br-unip"
+      ]
+    },
+    "ifb": {
+      "page": "https://www.ifb.edu.br/",
+      "image": "https://www.ifb.edu.br/images/IFBVertical.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ifb"
+      ]
+    },
+    "ufpb": {
+      "page": "https://www.ufpb.br/",
+      "image": "https://www.ufpb.br/wp-content/themes/ufpb-main/img/marca.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ufpb"
+      ]
+    },
+    "poli-usp": {
+      "page": "https://www.poli.usp.br/",
+      "image": "https://www.poli.usp.br/wp-content/uploads/2025/05/Logo_Escola-Politecnica-Minerva-sem-fundo.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-usp-poli"
+      ]
+    },
+    "uftm": {
+      "page": "https://antigo.uftm.edu.br/comunicacao/identidade-visual",
+      "image": "https://antigo.uftm.edu.br/images/comunicacao/identidadevisual/v5/logotipo-uftm-versao-1.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-uftm"
+      ]
+    },
+    "ufv": {
+      "page": "https://dci.ufv.br/estrutura-organizacional/manual-de-identidade-visual/",
+      "image": "https://dci.ufv.br/wp-content/themes/diretorias/assets/images/estrutura/logotipoUFV.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ufv"
+      ]
+    },
+    "ufes": {
+      "page": "https://www.ufes.br/",
+      "image": "https://www.ufes.br/themes/custom/ufes_Varbase/images/marca_ufes.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ufes"
+      ]
+    },
+    "ifg": {
+      "page": "https://www.ifg.edu.br/",
+      "image": "https://www.ifg.edu.br/images/ifg/logo/logo-ifg-vertical.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-ifg"
+      ]
+    },
+    "unifei": {
+      "page": "https://comunicacao.unifei.edu.br/manual-identidade-visual/",
+      "image": "https://comunicacao.unifei.edu.br/wp-content/uploads/2022/06/simbolo_RGB-150x150-1.png",
+      "checked": "2026-12-12",
+      "records": [
+        "br-brafitec-unifei"
+      ]
+    },
+    "ist": {
+      "page": "https://tecnico.ulisboa.pt/pt/sobre-o-tecnico/institucional/logo-e-manual-de-identidade/",
+      "image": "https://tecnico.ulisboa.pt/files/2026/01/tecnico_identidade_principal.zip",
+      "checked": "2026-12-12",
+      "records": [
+        "pt-ist-idmec"
+      ],
+      "archive_member": "Tecnico_Identidade_Principal/RGB/PNG/Tecnico_ID_Principal_RBG-COR.png"
+    },
+    "lut": {
+      "page": "https://wiki.eduuni.fi/spaces/CSCTTV/pages/141992289/Logojen+k%C3%A4ytt%C3%B6+tutkimustietovarannossa",
+      "image": "https://wiki.eduuni.fi/download/attachments/141992289/LUT-logo-black-text.svg?api=v2&modificationDate=1706092729670&version=1",
+      "checked": "2026-12-12",
+      "records": [
+        "fi-lut"
+      ],
+      "source_type": "LUT-supplied identity in Finnish research information portal"
+    },
+    "mines-nancy": {
+      "page": "https://mines-nancy.univ-lorraine.fr/",
+      "image": "https://mines-nancy.univ-lorraine.fr/wp-content/uploads/2020/09/mines-nancy.png",
+      "checked": "2026-12-12",
+      "records": [
+        "fr-brafitec-mines"
+      ]
+    }
+  },
+  "europe_country_layouts": {
+    "FRA": {
+      "box": [
+        93.26731253765062,
+        309.14496351143964,
+        133.3451307975536,
+        133.89485405540245
+      ],
+      "geo": [
+        -5.14,
+        41.33,
+        9.56,
+        51.09
+      ]
+    },
+    "PRT": {
+      "box": [
+        15.462119853235688,
+        409.9556132463343,
+        45.64413190272204,
+        69.04517367988947
+      ],
+      "geo": [
+        -9.5,
+        36.96,
+        -6.18,
+        42.16
+      ]
+    },
+    "FIN": {
+      "box": [
+        281.03909621780366,
+        44.71153753425926,
+        81.26880924046833,
+        143.84410245728
+      ],
+      "geo": [
+        20.55,
+        59.8,
+        31.59,
+        70.09
+      ]
+    }
+  },
+  "associated_logos": {
+    "fr-cired-paris-saclay": [
+      {
+        "name": "Université Paris-Saclay",
+        "src": "assets/institutions/paris-saclay.jpg"
+      }
+    ]
+  },
+  "city_labels": {
+    "Nogent-sur-Marne": {
+      "en": "Paris region — Nogent-sur-Marne",
+      "pt": "Região de Paris — Nogent-sur-Marne",
+      "fr": "Région parisienne — Nogent-sur-Marne",
+      "zh": "巴黎地区 — Nogent-sur-Marne"
+    }
+  },
+  "location_sources": {
+    "fr-reunion-cirad": "https://pluginlabs.univ-reunion.fr/fiche/biowooeb-biomasse-bois-energie-bio-produits/",
+    "fr-reunion-armeflhor": "https://www.armeflhor.fr/mentions-legales/",
+    "fr-reunion-ecopal": "https://ecopal.re/policies/legal-notice",
+    "Saint-Pierre": "https://geo.api.gouv.fr/communes/97416?fields=nom,centre",
+    "Le Port": "https://geo.api.gouv.fr/communes/97407?fields=nom,centre"
+  }
+}

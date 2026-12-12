@@ -7,7 +7,7 @@
   function render(){
     const opened=new Set([...host.querySelectorAll('details[open]')].map(d=>d.dataset.id));host.replaceChildren();
     for(const tool of window.SITE_TOOLS.items.filter(t=>t.public)){
-      const card=node('li',undefined,'tool-card');card.dataset.tool=tool.id;
+      const card=node('li',undefined,'tool-card');card.dataset.tool=tool.id;card.id='tool-'+tool.id;
       const identity=node('div',undefined,'tool-identity'),logo=node('img');logo.src=tool.logo;logo.alt=tool.name;logo.loading='lazy';logo.width=420;logo.height=140;identity.append(logo);
       const status=node('p',siteText(tool.status==='experimental'?'toolsExperimental':tool.status==='pilot'?'toolsPilot':'toolsReleased'),'tool-status');
       card.append(identity,status,node('h3',tool.name),node('p',tool.summary[siteLanguage()],'tool-summary'));

@@ -199,6 +199,82 @@
         "bioquerosene",
         "biofuels"
       ]
+    },
+    {
+      "id": "aviation-fuels",
+      "labels": {
+        "en": "Aviation fuels / SAF research",
+        "pt": "Combustíveis de aviação / pesquisa em SAF",
+        "fr": "Carburants d’aviation / recherche SAF",
+        "zh": "航空燃料 / SAF研究"
+      },
+      "terms": [
+        "bioquerosene",
+        "aviation fuels",
+        "aviation fuel",
+        "combustiveis sustentaveis de aviacao"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "processes",
+      "topics": [
+        "torrefaction",
+        "gasification",
+        "hydrogen",
+        "biofuels",
+        "aviation-fuels"
+      ],
+      "labels": {
+        "en": "Processes & applications",
+        "pt": "Processos e aplicações",
+        "fr": "Procédés et applications",
+        "zh": "过程与应用"
+      }
+    },
+    {
+      "id": "methods",
+      "topics": [
+        "modeling",
+        "optimization",
+        "kinetics"
+      ],
+      "labels": {
+        "en": "Modeling & methods",
+        "pt": "Modelagem e métodos",
+        "fr": "Modélisation et méthodes",
+        "zh": "建模与方法"
+      }
+    },
+    {
+      "id": "assessment",
+      "topics": [
+        "lca",
+        "environment",
+        "exergy",
+        "carbon"
+      ],
+      "labels": {
+        "en": "Assessment approaches",
+        "pt": "Abordagens de avaliação",
+        "fr": "Approches d’évaluation",
+        "zh": "评价方法"
+      }
+    },
+    {
+      "id": "resources",
+      "topics": [
+        "biomass",
+        "residues",
+        "pellets"
+      ],
+      "labels": {
+        "en": "Resources & materials",
+        "pt": "Recursos e materiais",
+        "fr": "Ressources et matériaux",
+        "zh": "资源与材料"
+      }
     }
   ]
 }

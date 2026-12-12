@@ -8,7 +8,11 @@ Repositório oficial: [EdUnB/edunb.github.io](https://github.com/EdUnB/edunb.git
 
 **Site publicado:** [https://edunb.github.io/](https://edunb.github.io/), com autorização explícita do titular em 24/11/2026. GitHub Pages utiliza GitHub Actions e publica exclusivamente `dist/`. A variável `PAGES_DEPLOY_ENABLED=true` habilita o deploy; novos envios que publiquem alterações continuam sujeitos à aprovação do titular.
 
-Conteúdo local: 50 artigos; 27 orientações de pós-graduação (13 concluídas, 14 em andamento); 30 de graduação concluídas (12 iniciações científicas e 18 projetos finais); 33 registros de vínculos acadêmicos, institucionais e coautorias documentadas; quatro temas de pesquisa; sete registros editoriais/de revisão. Não confundir temas de pesquisa com projetos formais ou coautorias com parcerias ativas. Os trabalhos de graduação em andamento permanecem reservados fora do repositório.
+Conteúdo local: 50 artigos; 27 orientações de pós-graduação (13 concluídas, 14 em andamento); 30 de graduação concluídas (12 iniciações científicas e 18 projetos finais); 33 registros de vínculos acadêmicos, institucionais e coautorias documentadas; quatro temas de pesquisa e 13 projetos/programas; 26 registros editoriais/de revisão (três vínculos editoriais e 23 periódicos como revisor). Não confundir temas de pesquisa com projetos formais ou coautorias com parcerias ativas. Os trabalhos de graduação em andamento permanecem reservados fora do repositório.
+
+## Versão autorizada para publicação — 12/12/2026
+
+Sete páginas: Home, Perfil, Pesquisa, Rede, Formação, Ferramentas e ODS. Autorização expressa do titular para enviar e publicar a versão local revisada. Inclui linha do tempo horizontal no perfil, quatro painéis de pesquisa, mapas regionais e logos, projetos reais, revisão por pares e ODS com nove contribuições confirmadas. Histórico detalhado no CHANGELOG.
 
 ## Organização
 
@@ -50,6 +54,7 @@ A auditoria verifica quatro idiomas, teclado/toque, filtros, listas recolhíveis
 Siga [o fluxo coordenado](docs/UPDATE_WORKFLOW.md). Revisões do Lattes começam em simulação e permanecem fora do repositório. Preserve correções editoriais confirmadas pelo titular. Incorporar dados ao site não autoriza publicá-los na internet.
 
 - [Contexto e decisões](docs/PROJECT_CONTEXT.md)
+- [Modelo interativo dos ODS na Home](docs/SDG_MODEL.md)
 - [Contribuições e revisão](CONTRIBUTING.md)
 - [CV resumido](docs/SHORT_CV.md)
 - [Scopus: fonte, data e limites](docs/SCOPUS_METRICS.md)
@@ -68,3 +73,15 @@ Antes do primeiro envio, conferir a seleção de arquivos, metadados aprovados, 
 Nenhuma licença ampla foi escolhida nesta etapa. Código, textos, fotos, logos e artigos podem ter direitos distintos. A criação do repositório público não concede automaticamente licença para reutilização desses materiais. Definir a licença com o titular antes de anunciá-la; distribuir somente PDFs autorizados.
 
 As instruções anteriores foram preservadas no [histórico do README](docs/README_HISTORY_2026-11-24.md).
+
+
+## Prévia local: cinco páginas temáticas
+
+Reorganização em avaliação, ainda não publicada. O build gera `index.html`, `profile.html`, `research.html`, `supervision.html` e `tools.html` a partir dos blocos do template e de `scripts/page_layout.py`. Cada página inclui seu conteúdo e componentes específicos; catálogos acadêmicos e identidade visual preservados.
+
+Abra http://127.0.0.1:8000/ após o build. Navegação principal: Início, Perfil, Pesquisa, Formação e Ferramentas, com subentradas por assunto. CV e idiomas permanecem acessíveis em todas elas. Links da versão anterior, como `/#publications`, continuam encaminhando ao destino correspondente. O site público permanece na organização anterior até nova aprovação.
+
+
+### Atualização da prévia: Rede como sexta página
+
+A proposta local passa a incluir `network.html`, dedicada aos mapas e cooperações aprovados. Acesso destacado na página inicial; menu com Início, Perfil, Pesquisa, Rede, Formação e Ferramentas. Os mapas saíram de Pesquisa, mantendo as funcionalidades e catálogos existentes. As descrições anteriores de cinco páginas registram a primeira etapa da proposta. Continua sem publicação.

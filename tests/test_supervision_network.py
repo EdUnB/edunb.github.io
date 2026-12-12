@@ -29,9 +29,9 @@ class NetworkTests(unittest.TestCase):
         catalog=json.loads((ROOT/'content'/'supervisions.json').read_text('utf-8'))
         before=copy.deepcopy(catalog)
         nodes=network.prepare(catalog,self.vocabulary)['nodes']
-        expected=[r['id'] for r in catalog['items'] if r['approved'] and r['status']=='completed']
+        expected=[r['id'] for r in catalog['items'] if r['approved'] and (r['status']=='completed' or (r['status']=='ongoing' and r['level']=='phd'))]
         self.assertEqual([n['id'] for n in nodes],expected)
-        self.assertEqual(len(expected),43)
+        self.assertEqual(len(expected),52)
         self.assertEqual(catalog,before)
         for node in nodes:
             for topic in node['topics']:
@@ -40,3 +40,20 @@ class NetworkTests(unittest.TestCase):
     def test_invalid_vocabulary_fails_build_instead_of_silent_labels(self):
         self.vocabulary['topics'][0]['labels'].pop('fr')
         with self.assertRaises(ValueError):network.prepare({'items':[]},self.vocabulary)
+
+    def test_ongoing_phd_uses_only_approved_summary(self):
+        base={'id':'phd','approved':True,'level':'phd','status':'ongoing','title':'SECRET hydrogen','topic':{k:'Sustainable aviation fuel production' for k in ['en','pt','fr','zh']}}
+        nodes=network.prepare({'items':[base,dict(base,id='no',approved=False),dict(base,id='masters',level='masters')]},self.vocabulary)['nodes']
+        self.assertEqual(len(nodes),1)
+        self.assertIn('aviation-fuels',nodes[0]['topics'])
+        self.assertNotIn('hydrogen',nodes[0]['topics'])
+        self.assertNotIn('SECRET',json.dumps(nodes))
+        with self.assertRaises(ValueError):
+            network.prepare({'items':[dict(base,topic={'en':'Hydrogen'})]},self.vocabulary)
+
+    def test_topic_groups_cover_each_topic_once_and_preserve_locales(self):
+        groups=self.vocabulary['groups']
+        topics=[t for g in groups for t in g['topics']]
+        self.assertEqual(len(topics),len(set(topics)))
+        self.assertEqual(set(topics),{t['id'] for t in self.vocabulary['topics']})
+        for group in groups:self.assertEqual(set(group['labels']),{'en','pt','fr','zh'})

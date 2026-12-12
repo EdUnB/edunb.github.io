@@ -1,0 +1,145 @@
+{
+  "items": [
+    {
+      "id": "bachelor",
+      "start": 2007,
+      "end": 2012,
+      "title": {
+        "en": "Mechanical Engineering",
+        "pt": "Engenharia Mecânica",
+        "fr": "Génie mécanique",
+        "zh": "机械工程"
+      },
+      "label": {
+        "en": "Undergraduate degree",
+        "pt": "Graduação",
+        "fr": "Diplôme d’ingénieur",
+        "zh": "本科"
+      },
+      "description": {
+        "en": "UnB · academic mobility at FEUP, Portugal.",
+        "pt": "UnB · mobilidade acadêmica na FEUP, Portugal.",
+        "fr": "UnB · mobilité académique à la FEUP, Portugal.",
+        "zh": "巴西利亚大学 · 葡萄牙FEUP学术交流。"
+      },
+      "institutions": [
+        {
+          "name": "Universidade de Brasília",
+          "logo": "assets/institutions/unb-timeline.jpg"
+        },
+        {
+          "name": "Faculdade de Engenharia da Universidade do Porto (FEUP)",
+          "logo": "assets/institutions/feup.jpg"
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "start": 2013,
+      "end": 2015,
+      "title": {
+        "en": "Mechanical Sciences",
+        "pt": "Ciências Mecânicas",
+        "fr": "Sciences mécaniques",
+        "zh": "机械科学"
+      },
+      "label": {
+        "en": "Master’s degree",
+        "pt": "Mestrado",
+        "fr": "Master",
+        "zh": "硕士"
+      },
+      "description": {
+        "en": "UnB · research experience with Petrobras.",
+        "pt": "UnB · experiência de pesquisa com a Petrobras.",
+        "fr": "UnB · expérience de recherche avec Petrobras.",
+        "zh": "巴西利亚大学 · 与Petrobras开展研究。"
+      },
+      "institutions": [
+        {
+          "name": "Universidade de Brasília",
+          "logo": "assets/institutions/unb-timeline.jpg"
+        },
+        {
+          "name": "Petrobras",
+          "logo": "assets/institutions/petrobras-transparent.png"
+        }
+      ]
+    },
+    {
+      "id": "phd",
+      "start": 2015,
+      "end": 2018,
+      "title": {
+        "en": "Dual PhD",
+        "pt": "Doutorado em cotutela",
+        "fr": "Doctorat en cotutelle",
+        "zh": "联合培养双博士学位"
+      },
+      "label": {
+        "en": "Doctorate",
+        "pt": "Doutorado",
+        "fr": "Doctorat",
+        "zh": "博士"
+      },
+      "description": {
+        "en": "Mechanical Sciences, UnB · Wood & Fiber Sciences, Université de Lorraine / LERMAB.",
+        "pt": "Ciências Mecânicas, UnB · Ciências de Madeira e Fibras, Université de Lorraine / LERMAB.",
+        "fr": "Sciences mécaniques, UnB · Sciences du bois et des fibres, Université de Lorraine / LERMAB.",
+        "zh": "巴西利亚大学机械科学 · 洛林大学/LERMAB木材与纤维科学。"
+      },
+      "institutions": [
+        {
+          "name": "Universidade de Brasília",
+          "logo": "assets/institutions/unb-timeline.jpg"
+        },
+        {
+          "name": "Université de Lorraine",
+          "logo": "assets/institutions/lorraine.png"
+        },
+        {
+          "name": "LERMAB",
+          "logo": "assets/institutions/lermab.png"
+        }
+      ]
+    },
+    {
+      "id": "professor",
+      "start": 2019,
+      "end": null,
+      "title": {
+        "en": "Professor at UnB",
+        "pt": "Professor na UnB",
+        "fr": "Professeur à l’UnB",
+        "zh": "巴西利亚大学教授"
+      },
+      "label": {
+        "en": "Academic career",
+        "pt": "Carreira acadêmica",
+        "fr": "Carrière universitaire",
+        "zh": "学术任职"
+      },
+      "description": {
+        "en": "Department of Mechanical Engineering · PCMEC · LEA. Currently a CNPq Research Productivity Fellow (PQ-2).",
+        "pt": "Departamento de Engenharia Mecânica · PCMEC · LEA. Atualmente, pesquisador de produtividade do CNPq (PQ-2).",
+        "fr": "Département de génie mécanique · PCMEC · LEA. Actuellement titulaire d’une bourse de productivité en recherche du CNPq (PQ-2).",
+        "zh": "机械工程系 · PCMEC · LEA。目前获CNPq科研生产力研究员资助（PQ-2）。"
+      },
+      "institutions": [
+        {
+          "name": "Universidade de Brasília",
+          "logo": "assets/institutions/unb-timeline.jpg"
+        },
+        {
+          "name": "PCMEC",
+          "logo": "assets/logo-pcmec.png"
+        },
+        {
+          "name": "LEA",
+          "logo": "assets/logo-lea.png"
+        }
+      ]
+    }
+  ],
+  "source_note": "intro00.pptx, slide 1; dates confirmed by the owner on 2026-12-12. Undergraduate completion corrected to 2012. Logos identify education, mobility and research context, not additional degrees or employment dates."
+}

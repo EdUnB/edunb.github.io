@@ -29,7 +29,8 @@
       "url": "https://www.sciencedirect.com/journal/energy-conversion-and-management",
       "approved": true,
       "status": "documented",
-      "start": 2022
+      "start": 2022,
+      "display_order": 1
     },
     {
       "id": "fuel",
@@ -40,7 +41,8 @@
       "url": "https://www.sciencedirect.com/journal/fuel",
       "approved": true,
       "status": "documented",
-      "start": 2023
+      "start": 2023,
+      "display_order": 6
     },
     {
       "id": "energy",
@@ -50,7 +52,8 @@
       "role": "peer-reviewer",
       "url": "https://www.sciencedirect.com/journal/energy",
       "approved": true,
-      "status": "documented"
+      "status": "documented",
+      "display_order": 2
     },
     {
       "id": "seta",
@@ -72,6 +75,218 @@
       "url": "https://www.mdpi.com/journal/processes",
       "approved": true,
       "status": "documented"
+    },
+    {
+      "id": "biomass-bioenergy",
+      "journal": "Biomass & Bioenergy",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/biomass-and-bioenergy",
+      "approved": true,
+      "status": "documented",
+      "start": 2020,
+      "display_order": 4
+    },
+    {
+      "id": "energy-research",
+      "journal": "International Journal of Energy Research",
+      "publisher": "Wiley",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://onlinelibrary.wiley.com/journal/ijer",
+      "approved": true,
+      "status": "documented",
+      "start": 2021
+    },
+    {
+      "id": "biomass-conversion",
+      "journal": "Biomass Conversion and Biorefinery",
+      "publisher": "Springer",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://link.springer.com/journal/13399",
+      "approved": true,
+      "status": "documented",
+      "start": 2021
+    },
+    {
+      "id": "brazilian-chemical-engineering",
+      "journal": "Brazilian Journal of Chemical Engineering",
+      "publisher": "Springer",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://link.springer.com/journal/43153",
+      "approved": true,
+      "status": "documented",
+      "start": 2021
+    },
+    {
+      "id": "chemosphere",
+      "journal": "Chemosphere",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/chemosphere",
+      "approved": true,
+      "status": "documented",
+      "start": 2021
+    },
+    {
+      "id": "frontiers-bioengineering",
+      "journal": "Frontiers in Bioengineering and Biotechnology",
+      "publisher": "Frontiers",
+      "category": "appointment",
+      "role": "board-member",
+      "url": "https://www.frontiersin.org/journals/bioengineering-and-biotechnology",
+      "approved": true,
+      "status": "documented",
+      "start": 2021
+    },
+    {
+      "id": "progress-energy-combustion",
+      "journal": "Progress in Energy and Combustion Science",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/progress-in-energy-and-combustion-science",
+      "approved": true,
+      "status": "documented",
+      "start": 2022,
+      "display_order": 3
+    },
+    {
+      "id": "cleaner-production",
+      "journal": "Journal of Cleaner Production",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/journal-of-cleaner-production",
+      "approved": true,
+      "status": "documented",
+      "start": 2021,
+      "display_order": 5
+    },
+    {
+      "id": "case-studies-thermal",
+      "journal": "Case Studies in Thermal Engineering",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/case-studies-in-thermal-engineering",
+      "approved": true,
+      "status": "documented",
+      "start": 2022
+    },
+    {
+      "id": "ambient-energy",
+      "journal": "International Journal of Ambient Energy",
+      "publisher": "Taylor & Francis",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.tandfonline.com/journals/taen20",
+      "approved": true,
+      "status": "documented",
+      "start": 2022
+    },
+    {
+      "id": "thermal-analysis",
+      "journal": "Journal of Thermal Analysis and Calorimetry",
+      "publisher": "Springer",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://link.springer.com/journal/10973",
+      "approved": true,
+      "status": "documented",
+      "start": 2022
+    },
+    {
+      "id": "bioresource-technology",
+      "journal": "Bioresource Technology",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/bioresource-technology",
+      "approved": true,
+      "status": "documented",
+      "start": 2023
+    },
+    {
+      "id": "hydrogen-energy",
+      "journal": "International Journal of Hydrogen Energy",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/international-journal-of-hydrogen-energy",
+      "approved": true,
+      "status": "documented",
+      "start": 2023
+    },
+    {
+      "id": "aims-energy",
+      "journal": "AIMS Energy",
+      "publisher": "AIMS Press",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.aimspress.com/journal/energy",
+      "approved": true,
+      "status": "documented",
+      "start": 2023
+    },
+    {
+      "id": "chemical-engineering-journal",
+      "journal": "Chemical Engineering Journal",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/chemical-engineering-journal",
+      "approved": true,
+      "status": "documented",
+      "start": 2023
+    },
+    {
+      "id": "carbon-resources",
+      "journal": "Carbon Resources Conversion",
+      "publisher": "Elsevier / KeAi",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/carbon-resources-conversion",
+      "approved": true,
+      "status": "documented",
+      "start": 2023
+    },
+    {
+      "id": "combustion-science",
+      "journal": "Combustion Science and Technology",
+      "publisher": "Taylor & Francis",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.tandfonline.com/journals/gcst20",
+      "approved": true,
+      "status": "documented",
+      "start": 2024
+    },
+    {
+      "id": "renewable-energy",
+      "journal": "Renewable Energy",
+      "publisher": "Elsevier",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.sciencedirect.com/journal/renewable-energy",
+      "approved": true,
+      "status": "documented",
+      "start": 2024
+    },
+    {
+      "id": "algorithms",
+      "journal": "Algorithms",
+      "publisher": "MDPI",
+      "category": "reviewing",
+      "role": "peer-reviewer",
+      "url": "https://www.mdpi.com/journal/algorithms",
+      "approved": true,
+      "status": "documented",
+      "start": 2025
     }
   ]
 }

@@ -149,7 +149,7 @@ class SupervisionTests(unittest.TestCase):
         bundle = (destination/'data/supervisions.js').read_text('utf-8')
         catalog = json.loads(bundle.split(' = ', 1)[1].rstrip().removesuffix(';'))
         self.assertEqual(catalog['items'], [])
-        html = (destination/'index.html').read_text('utf-8')
+        html = (destination/'supervision.html').read_text('utf-8')
         self.assertIn('href="#supervision"', html)
         self.assertRegex(html, r'src="data/supervisions\.js\?v=[0-9a-f]{12}"')
 

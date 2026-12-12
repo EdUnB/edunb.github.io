@@ -21,9 +21,13 @@ def prepare(catalog, vocabulary):
             raise ValueError('Network topic requires explicit title terms')
     nodes = []
     for item in catalog['items']:
-        if item.get('approved') is not True or item.get('status') != 'completed':
+        ongoing = item.get('status') == 'ongoing' and item.get('level') == 'phd'
+        if item.get('approved') is not True or (item.get('status') != 'completed' and not ongoing):
             continue
-        title = normalize(item['title'])
+        summaries = item.get('topic', {})
+        if ongoing and (set(summaries) != {'en', 'pt', 'fr', 'zh'} or not all(summaries.values())):
+            raise ValueError('Ongoing PhD requires four approved thematic summaries')
+        title = normalize(summaries['pt'] + ' ' + summaries['en'] if ongoing else item['title'])
         evidence = {}
         for topic in topics:
             matches = [term for term in topic['terms']
@@ -31,4 +35,4 @@ def prepare(catalog, vocabulary):
             if matches:
                 evidence[topic['id']] = matches
         nodes.append({'id': item['id'], 'topics': list(evidence), 'evidence': evidence})
-    return {'topics': {t['id']: t['labels'] for t in topics}, 'nodes': nodes}
+    return {'groups': vocabulary.get('groups', []), 'topics': {t['id']: t['labels'] for t in topics}, 'nodes': nodes}

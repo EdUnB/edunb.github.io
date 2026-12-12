@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#102c38"/><text x="9" y="43" fill="#f5faf6" font-family="Arial,sans-serif" font-weight="bold" font-size="31">E</text><circle cx="34" cy="42" r="3.2" fill="#73d9bd"/><text x="38" y="43" fill="#f5faf6" font-family="Arial,sans-serif" font-weight="bold" font-size="31">S</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="512" height="512">
+  <title>Edgar A. Silveira</title>
+  <path fill="#E59A12" d="M870 366 A270 270 0 1 1 330 366 A270 270 0 1 1 870 366Z"/>
+  <path fill="#075658" d="M48 1104 V552 A552 552 0 0 1 600 1104 A552 552 0 0 1 1152 552 V1104Z"/>
+</svg>

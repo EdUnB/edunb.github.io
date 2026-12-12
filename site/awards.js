@@ -10,6 +10,11 @@
     [...window.SITE_AWARDS.items].filter(a=>a.approved).sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id)).forEach(a=>{
       const card=element('li',undefined,'award-card');card.dataset.category=a.category;
       const year=element('p',String(a.year),'award-year');
+      const media=window.SITE_PUBLICATION_MEDIA?.events[a.id];
+      if(media?.image&&media.status==='preview'){
+        const image=element('img',undefined,'award-event-logo');image.src=media.image;
+        image.alt=siteText('awEventIdentity',{event:media.name});image.width=64;image.height=64;image.loading='lazy';image.decoding='async';year.append(image);
+      }
       const body=element('div',undefined,'award-body');
       body.append(element('p',siteText(labels[a.category]),'award-category'),element('h3',a.title[siteLanguage()]));
       const credit=element('p',undefined,'award-credit');

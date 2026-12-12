@@ -27,6 +27,7 @@
 
   const publications = window.SITE_PUBLICATIONS;
   const pubHost = document.getElementById('publication-list');
+  if (pubHost) {
   const filters = [...document.querySelectorAll('[data-filter]')];
   const categories = {
     bioenergy: 'filterBioenergy', modeling: 'filterModeling',
@@ -34,6 +35,7 @@
   };
   const note = document.querySelector('.pub-note');
   const imported = publications.source === 'lattes';
+  const visualNote=element('p','pub-note');visualNote.dataset.i18n='pubVisualNote';visualNote.textContent=t('pubVisualNote');note.after(visualNote);
   if (imported) note.removeAttribute('data-i18n');
   let filter = 'all';
   let publicationsExpanded=false;
@@ -61,7 +63,15 @@
       const article = element('article', 'publication-item');
       article.dataset.category = publication.categories.join(' ');
       article.hidden=!publicationsExpanded && count>4;
-      article.append(element('div', 'publication-year', String(publication.year)));
+      const year=element('div', 'publication-year', String(publication.year));
+      const media=window.SITE_PUBLICATION_MEDIA?.journals[publication.journal];
+      if(media?.image&&media.status==='preview'){
+        const image=element('img','journal-image'+(media.kind==='identity'?' journal-identity':''));
+        image.src=media.image;image.alt=t(media.kind==='cover'?'pubJournalCover':'pubJournalIdentity',{journal:publication.journal});
+        image.width=64;image.height=90;image.loading='lazy';image.decoding='async';
+        year.append(image);
+      }
+      article.append(year);
       const body = element('div', 'publication-body');
       body.append(element('p', 'pub-journal', publication.journal), element('h3', '', publication.title));
       if (publication.authors) body.append(element('p', 'pub-authors', publication.authors));
@@ -114,9 +124,15 @@
   renderPublications();
   document.addEventListener('site:language', renderPublications);
 
+  }
+
   const world = document.getElementById('map-world');
+  if (!world) return;
   const brazil = document.getElementById('map-brazil');
   const france = document.getElementById('map-france');
+  const europe = document.getElementById('map-europe');
+  const europeCountries=window.SITE_MAP_INSTITUTIONS.europe_countries;
+  let worldDetailOpen=false;
   const territorySelect = document.getElementById('map-territory');
   const territoryField = document.querySelector('.map-territory-field');
   const franceNote = document.querySelector('.map-france-note');
@@ -131,19 +147,23 @@
   const zoomControls=document.getElementById('world-map-controls');
   const zoomIn=document.getElementById('world-zoom-in');
   const zoomOut=document.getElementById('world-zoom-out');
-  let worldZoom=1, lastWorldWidth=0, zoomRevision=0, pendingWorldCenter=null;
+  let worldZoom=1, lastWorldWidth=0, zoomRevision=0, pendingWorldCenter=null, networkOverview=false;
   function applyWorldZoom(value, center=null) {
     if (!world.clientWidth) return;
     if(!center && pendingWorldCenter) center=pendingWorldCenter;
     lastWorldWidth=world.clientWidth;
     const vb=worldSvg.viewBox.baseVal;
+    const fitHeight=Math.min(world.clientWidth<600?340:520,world.clientWidth*vb.height/vb.width);
+    world.style.height=Math.ceil(fitHeight)+'px';
+    world.style.minHeight='0';
     const previousWidth=worldSvg.getBoundingClientRect().width || world.clientWidth;
-    const cx=(world.scrollLeft+world.clientWidth/2)/previousWidth;
+    const previousOffset=Math.max(0,(world.clientWidth-previousWidth)/2);
+    const cx=(world.scrollLeft+world.clientWidth/2-previousOffset)/previousWidth;
     const cy=(world.scrollTop+world.clientHeight/2)/previousWidth;
     worldZoom=Math.max(1,Math.min(8,value));
-    const width=world.clientWidth*worldZoom;
+    const width=Math.min(world.clientWidth,world.clientHeight*vb.width/vb.height)*worldZoom;
     const stage=document.getElementById('world-map-stage');
-    stage.style.width=width+'px';stage.style.height=(width*vb.height/vb.width)+'px';
+    stage.style.marginInline='auto';stage.style.width=width+'px';stage.style.height=(width*vb.height/vb.width)+'px';
     worldSvg.style.width=width+'px';worldSvg.style.height=(width*vb.height/vb.width)+'px';
     const left=(center?center.x/vb.width:cx)*width-world.clientWidth/2;
     const top=(center?center.y/vb.width:cy)*width-world.clientHeight/2;
@@ -155,8 +175,20 @@
     document.getElementById('world-zoom-level').value=Math.round(worldZoom*100)+'%';
     zoomOut.disabled=worldZoom===1;zoomIn.disabled=worldZoom===8;
   }
-  function resetWorldZoom(){pendingWorldCenter=null;applyWorldZoom(1,{x:0,y:0});world.scrollLeft=0;world.scrollTop=0;}
+  function resetWorldZoom(){networkOverview=false;worldDetailOpen=false;if(view==='world')renderMap();pendingWorldCenter=null;applyWorldZoom(1,{x:0,y:0});world.scrollLeft=0;world.scrollTop=0;}
+  function focusWorldNetwork(){
+    networkOverview=true;worldDetailOpen=false;if(view==='world')renderMap();
+    const boxes=[...world.querySelectorAll('.country')].filter(p=>countries.includes(p.dataset.code)).map(p=>p.getBBox());
+    if(!boxes.length){resetWorldZoom();return;}
+    const left=Math.min(...boxes.map(b=>b.x)),top=Math.min(...boxes.map(b=>b.y));
+    const right=Math.max(...boxes.map(b=>b.x+b.width)),bottom=Math.max(...boxes.map(b=>b.y+b.height));
+    const vb=worldSvg.viewBox.baseVal;
+    pendingWorldCenter={x:(left+right)/2,y:(top+bottom)/2};
+    const fit=Math.min(vb.width*.88/Math.max(1,right-left),world.clientHeight/world.clientWidth*vb.width*.82/Math.max(1,bottom-top));
+    applyWorldZoom(Math.max(1,Math.min(4,fit)),pendingWorldCenter);
+  }
   function focusWorldCountry(code){
+    networkOverview=false;
     const paths=[...world.querySelectorAll('.country')].filter(p=>p.dataset.code===code);
     if(!paths.length)return;
     const boxes=paths.map(p=>p.getBBox());
@@ -178,19 +210,20 @@
       activate();
     });
   }
-  bindZoomControl(zoomIn,()=>applyWorldZoom(worldZoom*1.5));
-  bindZoomControl(zoomOut,()=>applyWorldZoom(worldZoom/1.5));
+  bindZoomControl(zoomIn,()=>{networkOverview=false;applyWorldZoom(worldZoom*1.5);});
+  bindZoomControl(zoomOut,()=>{networkOverview=false;applyWorldZoom(worldZoom/1.5);});
   bindZoomControl(document.getElementById('world-zoom-reset'),resetWorldZoom);
+  bindZoomControl(document.getElementById('world-zoom-network'),focusWorldNetwork);
   world.addEventListener('keydown',event=>{
     if(event.target!==world)return;
-    if(event.key==='+'||event.key==='='){event.preventDefault();applyWorldZoom(worldZoom*1.5);}
-    if(event.key==='-'){event.preventDefault();applyWorldZoom(worldZoom/1.5);}
+    if(event.key==='+'||event.key==='='){event.preventDefault();networkOverview=false;applyWorldZoom(worldZoom*1.5);}
+    if(event.key==='-'){event.preventDefault();networkOverview=false;applyWorldZoom(worldZoom/1.5);}
     if(event.key==='Home'){event.preventDefault();resetWorldZoom();}
   });
   let pan=null,suppressMapClick=false;
   world.addEventListener('pointerdown',event=>{
     if(!['mouse','touch','pen'].includes(event.pointerType)||event.button!==0||worldZoom===1)return;
-    zoomRevision++;pendingWorldCenter=null;
+    networkOverview=false;zoomRevision++;pendingWorldCenter=null;
     pan={id:event.pointerId,x:event.clientX,y:event.clientY,left:world.scrollLeft,top:world.scrollTop,moved:false};
   });
   world.addEventListener('pointermove',event=>{
@@ -215,7 +248,7 @@
   }
   new ResizeObserver(()=>requestAnimationFrame(positionPendingCountry)).observe(document.getElementById('world-map-stage'));
   new IntersectionObserver(items=>{if(items.some(item=>item.isIntersecting)) requestAnimationFrame(positionPendingCountry);}).observe(world);
-  new ResizeObserver(()=>{if(world.clientWidth && Math.abs(world.clientWidth-lastWorldWidth)>1) applyWorldZoom(worldZoom);}).observe(world);
+  new ResizeObserver(()=>{if(world.clientWidth && Math.abs(world.clientWidth-lastWorldWidth)>1) (networkOverview?focusWorldNetwork():applyWorldZoom(worldZoom));}).observe(world);
 
   const countryPaths = [...world.querySelectorAll('.country')].filter(path => countries.includes(path.dataset.code));
   const markers = new Map();
@@ -248,7 +281,7 @@
   let worldCountry = country;
   let city = '';
   let territory = '';
-  const cityName = name => name==='campus-pending' ? t('mapCampusPending') : name;
+  const cityName = name => name==='campus-pending' ? t('mapCampusPending') : window.SITE_MAP_INSTITUTIONS.city_labels?.[name]?.[lang()] || name;
   const territoryOf = record => record.territory ||
     (record.country==='FRA' && record.lat>40 && record.lat<52 && record.lon>-7 && record.lon<11 ? 'MET' :
       record.country==='FRA' && record.lat>-22 && record.lat<-20 && record.lon>55 && record.lon<56 ? 'REU' : '');
@@ -301,8 +334,11 @@
   }
 
   function renderMap(preserveOpen = false) {
-    document.getElementById('map-brafitec-legend').hidden = view === 'world';
-    const options = view === 'world' ? countries : [view==='brazil'?'BRA':'FRA'];
+    document.getElementById('map-brafitec-legend').hidden = !['brazil','france'].includes(view);
+    const overview=view==='world'&&!worldDetailOpen;
+    document.querySelector('.map-details').hidden=overview;
+    document.querySelector('.map-dashboard').classList.toggle('world-overview',overview);
+    const options = view === 'world' ? countries : view==='europe'?countries.filter(code=>europeCountries.includes(code)):[view==='brazil'?'BRA':'FRA'];
     const countryOptions = options.map(code => [code, countryName(code)])
       .sort((a, b) => a[1].localeCompare(b[1], lang()));
     fillOptions(countrySelect, countryOptions.length ? countryOptions : [['', t('mapNoCountries')]], country);
@@ -311,12 +347,13 @@
     territoryField.hidden=view!=='france';
     fillOptions(territorySelect,[['',t('mapAllFrance')],['MET',t('mapMetropolitan')],['REU',t('mapReunion')]],territory);
     const inCountry = entries.filter(record => record.country === country &&
+      (view!=='europe'||territoryOf(record)!=='REU') &&
       (view!=='france'||!territory||territoryOf(record)===territory));
     const cities = [...new Set(inCountry.map(record => record.city))].sort((a, b) => a.localeCompare(b, lang()));
     fillOptions(citySelect, [['', t('mapAllCities')], ...cities.map(name => [name, cityName(name)])], city);
     citySelect.disabled = cities.length === 0;
 
-    for (const path of countryPaths) {
+    for (const path of [...countryPaths,...europe.querySelectorAll('.country.has-partners')]) {
       const code = path.dataset.code;
       path.setAttribute('aria-label', countryName(code));
       path.setAttribute('aria-pressed', String(code === country));
@@ -326,7 +363,8 @@
       const markerCity=marker.dataset.city||name;
       const selected=city===markerCity && marker.dataset.country===country &&
         (view!=='france'||!territory||marker.dataset.territory===territory);
-      marker.setAttribute('aria-label', markerCity);
+      marker.setAttribute('aria-label', cityName(markerCity));
+      const label=marker.querySelector('.map-marker-label');if(label)label.textContent=cityName(markerCity);
       marker.setAttribute('aria-pressed', String(selected));
       marker.classList.toggle('selected', selected);
     }
@@ -365,7 +403,8 @@
   }
 
   function selectCountry(code) {
-    if (view === 'world') focusWorldCountry(code);
+    if(view==='world'&&['BRA','FRA'].includes(code)){document.querySelector('[data-map='+ (code==='BRA'?'brazil':'france') +']').click();return;}
+    if (view === 'world'){worldDetailOpen=true;renderMap();focusWorldCountry(code);}
     if (code === country) return;
     country = code;
     city = '';
@@ -428,7 +467,7 @@
   }
 
   function selectTerritory(code){territory=code;city='';renderMap();}
-  france.querySelectorAll('.france-territory[data-territory]').forEach(node=>bindSvgButton(node,()=>selectTerritory(node.dataset.territory)));
+  france.querySelectorAll('.france-territory[data-territory=REU]').forEach(node=>bindSvgButton(node,()=>selectTerritory(node.dataset.territory)));
   const franceCities=new Map();
   entries.filter(record=>record.country==='FRA' && !record.location_pending).forEach(record=>{
     const area=territoryOf(record);if(!area)return;
@@ -452,18 +491,26 @@
     france.querySelector('#france-markers').append(marker);markers.set('FRA|'+key,marker);
   }
 
+  for(const path of europe.querySelectorAll('.country')){
+    if(!europeCountries.includes(path.dataset.code))continue;
+    path.classList.add('has-partners');
+    bindSvgButton(path,()=>selectCountry(path.dataset.code));
+  }
   const views = [...document.querySelectorAll('[data-map]')];
   for (const button of views) {
     button.addEventListener('click', () => {
       if (button.dataset.map === view) return;
       view = button.dataset.map;
+      if(view==='world')worldDetailOpen=false;
+      europe.hidden=view!=='europe';
       world.hidden = view !== 'world';
       zoomControls.hidden = view !== 'world';
-      if(view==='world') requestAnimationFrame(()=>applyWorldZoom(worldZoom));
+      if(view==='world') requestAnimationFrame(()=>networkOverview?focusWorldNetwork():applyWorldZoom(worldZoom));
       brazil.hidden = view !== 'brazil';
       france.hidden = view !== 'france';
       franceNote.hidden = view !== 'france';
-      country = view === 'world' ? worldCountry : view==='brazil'?'BRA':'FRA';
+      document.querySelector('.map-france-artwork-note').hidden=view!=='france';
+      country = view === 'world' ? worldCountry : view==='brazil'?'BRA':view==='europe'?(europeCountries.includes(country)?country:europeCountries[0]):'FRA';
       city = '';
       territory = '';
       for (const control of views) {
@@ -479,4 +526,5 @@
   territorySelect.addEventListener('change',()=>selectTerritory(territorySelect.value));
   document.addEventListener('site:language', () => renderMap(true));
   renderMap();
+  requestAnimationFrame(resetWorldZoom);
 })();

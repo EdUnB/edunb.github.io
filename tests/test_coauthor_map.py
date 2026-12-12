@@ -33,7 +33,7 @@ class CoauthorMapTests(unittest.TestCase):
             self.assertEqual(r['period'],{'start':2019,'end':2023})
         self.assertEqual(self.by_id['fr-lorraine']['city'],'Nancy')
         self.assertEqual(self.by_id['fr-lorraine-coauthors']['city'],'Épinal')
-        self.assertFalse(any(r.get('territory')=='REU' for r in self.records))
+        self.assertEqual({r['id'] for r in self.records if r.get('territory')=='REU'}, {'fr-reunion-cirad','fr-reunion-ecopal','fr-reunion-armeflhor'})
 
     def test_distinct_affiliations_of_same_author_are_retained(self):
         ids=('br-ufla','br-ufra-parauapebas')
@@ -48,3 +48,33 @@ class CoauthorMapTests(unittest.TestCase):
             self.assertEqual((r['scope'],r['status']),('institutional','documented'))
         self.assertEqual(self.by_id['br-unb-coauthors']['scope'],'research')
         self.assertEqual(self.by_id['br-brafitec-unb']['institution'],self.by_id['br-unb-coauthors']['institution'])
+
+    def test_montpellier_joint_affiliation_preserves_evidence(self):
+        old=self.by_id['fr-cirad-coauthors'];new=self.by_id['fr-montpellier-biowooeb']
+        self.assertEqual(new['publications'],old['publications'])
+        self.assertEqual((new['lat'],new['lon']),(old['lat'],old['lon']))
+        self.assertIn('Kévin Candelier',[p['name'] for p in new['people']])
+        self.assertIn('Jean-Michel Commandré',[p['name'] for p in new['people']])
+        self.assertEqual(new['scope'],'research')
+
+    def test_reunion_project_keeps_roles_and_city_references(self):
+        for rid,city,lat,lon in [('fr-reunion-cirad','Saint-Pierre',-21.309,55.5044),('fr-reunion-ecopal','Le Port',-20.9459,55.3038),('fr-reunion-armeflhor','Saint-Pierre',-21.309,55.5044)]:
+            r=self.by_id[rid]
+            self.assertEqual((r['country'],r['territory'],r['city'],r['lat'],r['lon']),('FRA','REU',city,lat,lon))
+            self.assertEqual((r['scope'],r['status']),('research','documented'))
+            self.assertNotIn('institutional_owner',r)
+            self.assertNotIn('publications',r)
+            for lang in ('en','pt','fr','zh'):self.assertIn('EcoPAL',r['relation_'+lang])
+        self.assertEqual([p['name'] for p in self.by_id['fr-reunion-cirad']['people']],['Patrick Rousset'])
+        self.assertEqual(self.by_id['fr-reunion-armeflhor']['people'],[])
+
+    def test_paris_label_preserves_nogent_location_and_all_languages(self):
+        r=self.by_id['fr-cired-paris-saclay']
+        self.assertEqual((r['city'],r['lat'],r['lon']),('Nogent-sur-Marne',48.837,2.4811))
+        settings=json.loads((ROOT/'content/map_institutions.json').read_text(encoding='utf-8'))
+        self.assertEqual(set(settings['city_labels'][r['city']]),{'en','pt','fr','zh'})
+        self.assertIn('Paris',settings['city_labels'][r['city']]['pt'])
+        self.assertIn('montpellier',settings['logos']['fr-montpellier-biowooeb'])
+        self.assertIn('arts-metiers',settings['logos']['fr-brafitec-ensam'])
+        self.assertIn('isat',settings['logos']['fr-brafitec-isat'])
+        self.assertEqual(settings['logos']['fr-reunion-armeflhor'],'assets/institutions/armeflhor.png')

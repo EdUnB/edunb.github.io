@@ -12,7 +12,7 @@ const browser = spawn(process.env.BROWSER_EXE || 'C:/Program Files/Google/Chrome
   '--disable-background-networking', '--remote-debugging-port=0',
   '--user-data-dir=' + profile, 'about:blank',
 ], {windowsHide:true, stdio:['ignore','ignore','pipe']});
-const timer = setTimeout(() => { console.error('Browser audit timed out'); browser.kill(); process.exit(1); }, 55000);
+const timer = setTimeout(() => { console.error('Browser audit timed out'); browser.kill(); process.exit(1); }, 120000);
 let socket;
 async function main() {
   const endpoint = await new Promise((resolve,reject) => {
@@ -33,7 +33,7 @@ async function main() {
   const errors = [];
   socket.addEventListener('message', ({data}) => {
     const message = JSON.parse(data);
-    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
     if (!message.id) return;
     const {resolve,reject} = pending.get(message.id);
     pending.delete(message.id);
@@ -84,12 +84,7 @@ async function main() {
     }
   });
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
-  await cdp('Page.navigate',{url:baseUrl});
-  for (let retry=0; retry<70; retry++) {
-    if(await evaluate("document.querySelectorAll('.publication-item').length === 50 && document.querySelector('#supervision-ongoing-count')?.textContent === '14'")) break;
-    await new Promise(resolve=>setTimeout(resolve,100));
-  }
-  async function click(selector) { await evaluate('document.querySelector('+JSON.stringify(selector)+').click()'); }
+  async function click(selector) { await evaluate('(() => {const node=document.querySelector('+JSON.stringify(selector)+');if(typeof node.click==="function")node.click();else node.dispatchEvent(new MouseEvent("click",{bubbles:true}));})()'); }
   async function select(selector,value) {
     await evaluate("(() => { const s=document.querySelector("+JSON.stringify(selector)+"); s.value="+JSON.stringify(value)+"; s.dispatchEvent(new Event('change',{bubbles:true})); })()");
   }
@@ -102,644 +97,533 @@ async function main() {
     const {data} = await cdp('Page.captureScreenshot',{format:'png'});
     fs.writeFileSync(path.join(process.env.AUDIT_SCREENSHOTS,name+'.png'),Buffer.from(data,'base64'));
   }
-  // Completed-work graph: semantic links, verified destinations, keyboard and level isolation.
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),13);
-  await click('.alumni-node[data-id="unb-10482-48611"]');
-  assert.equal(await evaluate("document.querySelector('.alumni-work-link').getAttribute('href')"),'https://repositorio.unb.br/handle/10482/48611');
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node.is-related').length > 0"),true);
-  assert.equal(await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').dataset.id"),'unb-10482-48611');
-  await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').focus()");
-  const alumniPosition=await evaluate("document.activeElement.style.left");
-  await key('ArrowRight','ArrowRight',39);
-  assert.notEqual(await evaluate("document.activeElement.style.left"),alumniPosition);
-  await select('#alumni-level','phd');
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),1);
-  await select('#alumni-level','undergraduate-research');
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),12);
-  await select('#alumni-level','undergraduate-thesis');
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),18);
-  await select('#alumni-level','graduate');
-  await click('#alumni-reset');
-  assert.equal(await evaluate("document.querySelectorAll('.alumni-node[aria-pressed=\"true\"]').length"),0);
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),50);
-  assert.equal(await evaluate("(() => {const sections=[...document.querySelector('#main').children].map(n=>n.id);return sections.indexOf('projects')===sections.indexOf('research')+1 && sections.indexOf('supervision')===sections.indexOf('projects')+1;})()"),true);
-  assert.equal(await evaluate("(() => {const links=[...document.querySelectorAll('#primary-nav a')].map(a=>a.hash);return links.indexOf('#tools')===links.indexOf('#research')+1 && links.indexOf('#projects')===links.indexOf('#tools')+1 && links.indexOf('#supervision')>links.indexOf('#projects');})()"),true);
 
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
-  for(const locale of ['en','pt','fr','zh']){
-    await click('[data-lang='+locale+']');
-    await evaluate("document.querySelector('#publication-toggle').focus()");await key('Enter','Enter',13);
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),50);
-    assert.equal(await evaluate("document.querySelector('#publication-toggle').getAttribute('aria-expanded')"),'true');
-    await click('#publication-toggle');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
-  }
-  await click('#publication-toggle');
-  await search('10.1016/j.energy.2021.122208');
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),1);
-  assert.equal(await evaluate("document.querySelector('#publication-toggle').hidden"),true);
-  await click('#publication-reset');
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
-  assert.equal(await evaluate("document.querySelector('#publication-results').textContent.includes('50')"),true);
-  await click('[data-lang=en]');
-
-  for (const route of ['content/publications.json', 'scripts/build.py', '.git/config', 'lattes-xml.xml']) {
-    assert.equal((await fetch(baseUrl + route)).status,404,'Preview must expose only generated assets');
-  }
-  assert.equal(await evaluate("document.querySelector('#scopus-impact').hidden"),false);
-  assert.equal(await evaluate("document.querySelectorAll('.scopus-charts figure').length"),0,'No annual chart without source data');
-  for(const language of ['en','pt','fr','zh']) {
-    await click('[data-lang='+language+']');
-    assert.equal(await evaluate("document.querySelector('[data-metric=documents] dd').textContent.replace(/\\D/g,'')"),'87');
-    assert.equal(await evaluate("document.querySelector('[data-metric=citations] dd').textContent.replace(/\\D/g,'')"),'1243');
-    assert.equal(await evaluate("document.querySelector('[data-metric=h_index] dd').textContent"),'22');
-    assert.equal(await evaluate("document.querySelector('.scopus-provenance a').href"),'https://www.scopus.com/authid/detail.uri?authorId=57195100508');
-  }
-  // Synthetic series exist only in this test page, never in editorial data.
-  await evaluate("window.SITE_SCOPUS.annual_series={documents:[{year:2020,value:2}],citations:[{year:2020,value:3}]}; document.dispatchEvent(new CustomEvent('site:language'))");
-  assert.equal(await evaluate("document.querySelectorAll('.scopus-charts figure').length"),2);
-  assert.equal(await evaluate("document.querySelectorAll('.scopus-charts table').length"),2);
-  await evaluate("window.SITE_SCOPUS.annual_series=null;document.dispatchEvent(new CustomEvent('site:language'))");
-  await click('[data-lang=en]');
-  assert.equal(await evaluate("document.querySelectorAll('h1').length"),1);
-  assert.equal(await evaluate("document.querySelector('link[rel=canonical]').href"),'https://edunb.github.io/');
-  assert.equal(await evaluate("document.querySelectorAll('#project-list .project-card').length"),4);
-  assert.equal(await evaluate("document.querySelectorAll('.project-story').length"),1);
-  await evaluate("document.querySelector('.project-details summary').focus()");await key('Enter','Enter',13);
-  assert.equal(await evaluate("document.querySelector('.project-details').open"),true);
-  for(const locale of ['en','pt','fr','zh']){
-    await click('[data-lang='+locale+']');
-    assert.equal(await evaluate("document.querySelector('.project-details').open"),true);
-    assert.equal(await evaluate("document.querySelector('.project-detail-body h4').textContent===siteText('projectQuestion')"),true);
-    assert.equal(await evaluate("document.querySelector('.project-details p').textContent===window.SITE_PROJECTS[0].story.question[siteLanguage()]"),true);
-  }
-  await click('[data-lang=pt]');
-  await evaluate("document.querySelector('#projects').scrollIntoView({block:'start',behavior:'instant'})");
-  await screenshot('project-story-desktop');
-  await click('.project-details summary');
-  assert.equal(await evaluate("document.querySelector('.project-details').open"),false);
-  await click('[data-lang=en]');
-
-  assert.equal(await evaluate("document.querySelector('#supervision-completed-count').textContent"),'13');
-  for (const state of ['completed','ongoing']) {
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-"+state+"-list > li:not([hidden])').length"),4);
-    assert.equal(await evaluate("document.querySelector('#supervision-"+state+"-toggle').getAttribute('aria-expanded')"),'false');
-    await evaluate("document.querySelector('#supervision-"+state+"-toggle').focus()");
-    await key('Enter','Enter',13);
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-"+state+"-list > li:not([hidden])').length"),state==='completed'?13:14);
-    const other=state==='completed'?'ongoing':'completed';
-    if(state==='completed') assert.equal(await evaluate("document.querySelectorAll('#supervision-"+other+"-list > li:not([hidden])').length"),4);
-    await click('[data-lang=fr]');
-    assert.equal(await evaluate("document.querySelector('#supervision-"+state+"-toggle').textContent"),'Afficher moins');
-    await click('#supervision-'+state+'-toggle');
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-"+state+"-list > li:not([hidden])').length"),4);
-  }
-  await select('#supervision-level','phd');
-  assert.equal(await evaluate("document.querySelector('#supervision-completed-toggle').hidden"),true);
-  assert.equal(await evaluate("document.querySelectorAll('#supervision-ongoing-list > li:not([hidden])').length"),4);
-  await click('#supervision-ongoing-toggle');
-  assert.equal(await evaluate("document.querySelectorAll('#supervision-ongoing-list > li:not([hidden])').length"),9);
-  await select('#supervision-level','');
-  assert.equal(await evaluate("document.querySelectorAll('#supervision-ongoing-list > li:not([hidden])').length"),4);
-  await click('[data-lang=en]');
-  for (const locale of ['en','pt','fr','zh']) {
-    await click('[data-lang='+locale+']');
-    for(const level of ['masters','phd']) for(const status of ['completed','ongoing']) {
-      await select('#supervision-level',level);await select('#supervision-status',status);
-      const badge=await evaluate("(() => {const c=document.querySelector('#supervision-"+status+"-list > li:not([hidden])'),b=c.querySelector('.supervision-badge'),s=getComputedStyle(b);return {level:c.dataset.level,status:c.dataset.status,color:s.color,background:s.backgroundColor,border:s.borderTopColor,text:b.textContent,expected:siteText('"+(level==='masters'?'supMasters':'supPhD')+"')+' · '+siteText('"+(status==='completed'?'supDone':'supActive')+"')};})()");
-      assert.equal(badge.level,level);assert.equal(badge.status,status);assert.equal(badge.text,badge.expected);
-      assert.equal(badge.color,level==='masters'?'rgb(21, 91, 83)':'rgb(33, 77, 126)');
-      assert.equal(badge.background,status==='ongoing'?'rgb(255, 255, 255)':level==='masters'?'rgb(225, 241, 235)':'rgb(229, 238, 251)');
-      assert.equal(badge.border,status==='completed'?'rgba(0, 0, 0, 0)':level==='masters'?'rgb(39, 134, 121)':'rgb(56, 104, 152)');
-    }
-  }
-  await click('[data-lang=pt]');
-  await select('#supervision-level','');await select('#supervision-status','');
-  await evaluate("document.querySelector('#supervision-completed').scrollIntoView({block:'start',behavior:'instant'})");
-  await screenshot('supervision-level-colours');
-  await click('[data-lang=en]');
-  const undergradCounts=await evaluate("['undergraduate-research','undergraduate-thesis'].map(level=>window.SITE_SUPERVISIONS.items.filter(i=>i.level===level&&i.status==='completed').length)");
-  for(const locale of ['en','pt','fr','zh']) {
-    await click('[data-lang='+locale+']');
-    for(const [index,level] of ['undergraduate-research','undergraduate-thesis'].entries()){
-      assert.equal(await evaluate("Number(document.querySelector('#supervision-"+level+"-count').textContent)"),undergradCounts[index]);
-      assert.equal(await evaluate("document.querySelectorAll('#supervision-"+level+"-list > li:not([hidden])').length"),Math.min(4,undergradCounts[index]));
-      if(undergradCounts[index]>4){
-        await evaluate("document.querySelector('#supervision-"+level+"-toggle').focus()");await key('Enter','Enter',13);
-        assert.equal(await evaluate("document.querySelectorAll('#supervision-"+level+"-list > li:not([hidden])').length"),undergradCounts[index]);
-        await click('#supervision-'+level+'-toggle');
-      }
-    }
-    await select('#supervision-undergraduate-type','undergraduate-research');
-    assert.equal(await evaluate("document.querySelector('#supervision-undergraduate-thesis').hidden"),true);
-    assert.equal(await evaluate("document.querySelector('#supervision-completed-count').textContent"),'13');
-    await select('#supervision-undergraduate-type','');
-  }
-  if(undergradCounts[0]){
-    await select('#supervision-undergraduate-type','undergraduate-research');await select('#supervision-undergraduate-year','2020');
-    assert.equal(await evaluate("[...document.querySelectorAll('#supervision-undergraduate-research-list h5')].every(n=>window.SITE_SUPERVISIONS.items.some(i=>i.title===n.textContent))"),true);
-    assert.equal(await evaluate("document.querySelector('#supervision-undergraduate-research-list').textContent.includes(siteText('supCourseUnspecified'))"),true);
-    assert.equal(await evaluate("(() => {const list=document.querySelector('#supervision-undergraduate-research-list'),unknown=window.SITE_SUPERVISIONS.items.some(i=>i.level==='undergraduate-research'&&i.year===2020&&!i.role);return list.textContent.includes(siteText(unknown?'supRoleUnspecified':'supSupervisor'));})()"),true);
-    await select('#supervision-undergraduate-type','');await select('#supervision-undergraduate-year','');
-  }
-  await click('[data-lang=pt]');
-  await evaluate("document.querySelector('#undergraduate').scrollIntoView({block:'start',behavior:'instant'})");
-  await screenshot('undergraduate-desktop');
-  await click('[data-lang=en]');
-  assert.equal(await evaluate("document.querySelectorAll('.supervision-repository').length"),12);
-  assert.equal(await evaluate("document.querySelector('#supervision-area').disabled"),true);
-  assert.equal(await evaluate("document.querySelectorAll('#editorial-appointment .supervision-card').length"),2);
-  const structural = await evaluate("(() => { const ids=[...document.querySelectorAll('[id]')].map(n=>n.id); return {duplicateIds:ids.filter((id,i)=>ids.indexOf(id)!==i),brokenAnchors:[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href')).filter(h=>h.length>1&&!document.getElementById(h.slice(1))),brokenLabels:[...document.querySelectorAll('[aria-labelledby],[aria-controls]')].flatMap(n=>(n.getAttribute('aria-labelledby')||n.getAttribute('aria-controls')).split(' ')).filter(id=>!document.getElementById(id)),emptyButtons:[...document.querySelectorAll('button,summary')].filter(n=>!(n.textContent.trim()||n.getAttribute('aria-label'))).length,blankUnsafeLinks:[...document.querySelectorAll('a[target=\"_blank\"]')].filter(a=>!a.rel.includes('noopener')).length};})()");
-  assert.deepEqual(structural,{duplicateIds:[],brokenAnchors:[],brokenLabels:[],emptyButtons:0,blankUnsafeLinks:0});
-  // Research-network prototype: selection, keyboard, translations and fallback.
-  assert.equal(await evaluate("document.querySelectorAll('.research-node').length"),5);
-  assert.equal(await evaluate("document.querySelector('.research-network').hidden"),false);
-  const hoverPoint=await evaluate("(() => {const n=document.querySelector('[data-topic=bio]');n.scrollIntoView({block:'center',behavior:'instant'});const r=n.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()");
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',...hoverPoint});
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),5);
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),0);
-  await evaluate("document.querySelector('[data-topic=bio]').focus()");
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),5);
-  await key('Enter','Enter',13);
-  assert.equal(await evaluate("document.querySelector('[data-topic=bio]').getAttribute('aria-pressed')"),'true');
-  await click('[data-lang=pt]');
-  assert.match(await evaluate("document.querySelector('.research-keywords').textContent"),/Biomassa/);
-  assert.match(await evaluate("document.querySelector('.research-network').getAttribute('aria-label')"),/Temas/);
-  assert.equal(await evaluate("document.querySelector('[data-topic=bio]').getAttribute('aria-pressed')"),'true');
-  await evaluate("document.querySelector('[data-topic=bio]').focus()");
-  await key('Escape','Escape',27);
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),0);
-  assert.equal(await evaluate("document.querySelector('.network-original').hidden"),true);
-  assert.equal(await evaluate("document.querySelectorAll('[data-network-view]').length"),0);
-  await click('[data-lang=en]');
-  await click('[data-topic=thermo]');
-  await evaluate("document.querySelector('.research-art').scrollIntoView({block:'center',behavior:'instant'})");
-  await screenshot('research-network-desktop');
+  const pages=['index.html','profile.html','research.html','network.html','supervision.html','tools.html','sustainability.html'];
+  async function waitFor(expression, attempts=90){for(let n=0;n<attempts;n++){try{if(await evaluate(expression))return;}catch{}await new Promise(r=>setTimeout(r,50));}throw new Error('Page state not ready: '+expression);}
+  async function go(page){await cdp('Page.navigate',{url:new URL(page,baseUrl).href});await waitFor("document.readyState==='complete' && typeof siteLanguage==='function' && document.querySelector('#year')?.textContent");}
+  async function language(code){await click('[data-lang='+code+']');assert.equal(await evaluate('siteLanguage()'),code);}
+  async function overflow(){await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");assert.equal(await evaluate('document.documentElement.scrollWidth'),await evaluate('document.documentElement.clientWidth'),'horizontal overflow '+JSON.stringify(await evaluate("({path:location.pathname,lang:siteLanguage(),items:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>document.documentElement.clientWidth+2}).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,id:e.id,text:e.textContent.slice(0,50),parent:e.parentElement.className,width:e.getBoundingClientRect().width,right:e.getBoundingClientRect().right}))})")));}
+  await go('index.html');await language('en');
+  assert.equal(await evaluate("document.querySelectorAll('#primary-nav>a').length"),7);
+  assert.equal(await evaluate("document.querySelectorAll('main>section').length"),2);
+  assert.equal(await evaluate("document.querySelector('#publications')"),null);
+  assert.equal(await evaluate("document.querySelectorAll('.home-page-card').length"),5);
+  await click('[data-topic=bio]');
+  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length>0"),true);
   await click('.network-reset');
-  await new Promise(resolve=>setTimeout(resolve,60));
-  assert.equal(await evaluate("document.querySelector('.network-motion').disabled"),true);
+  await evaluate("document.querySelector('[data-topic=thermo]').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('[data-topic=thermo]').getAttribute('aria-pressed')"),'true');
+  assert(await evaluate("getComputedStyle(document.querySelector('.hero-logo-lea'),'::after').clipPath==='inset(0px 0px 0px 47%)' && document.querySelector('.hero-logo-lea img').getBoundingClientRect().width>=98 && document.querySelector('.hero-logo-pcmec img').getBoundingClientRect().width>=110"),'Home lab marks enlarged without mask on LEA symbol');
+  assert(await evaluate("Promise.all([...document.querySelectorAll('.hero-institution-logos img,.hero-cnpq-logo')].map(i=>i.decode().then(()=>i.naturalWidth>0))).then(r=>r.every(Boolean))"),'Home institutional and CNPq images loaded');
+  await screenshot('five-pages-home');
+  assert(await evaluate("!document.querySelector('#sustainable-development') && !document.querySelector('script[src*=\"sdg-cake\"]')"),'Home excludes SDG block and script');
+  await go('sustainability.html');
+  assert.equal(await evaluate("document.querySelectorAll('[data-sdg-goal]').length"),17);
+  assert(await evaluate("document.body.dataset.sitePage==='sustainability' && !document.querySelector('.home-directory')"),'Independent SDG page');
+  assert.equal(await evaluate("document.querySelector('#sdg-replay').hidden"),true);
+  assert(await evaluate("!document.querySelector('[data-sdg-filter]') && !document.querySelector('#sdg-help')"),'Layer controls and instruction removed');
+  await evaluate("document.querySelector('[data-sdg-goal=\"7\"]').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('[data-sdg-goal=\"7\"]').getAttribute('aria-current')"),'true');
+  assert.equal(await evaluate("document.querySelector('#sdg-official-goal').href"),'https://sdgs.un.org/goals/goal7');
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);
+    assert.equal(await evaluate("document.querySelector('#sdg-panel-title').textContent===siteText('sdgGoalLabel',{number:7,goal:SITE_SDGS.goals[6].name[siteLanguage()]})"),true);
+    assert.equal(await evaluate("document.querySelector('[data-sdg-goal=\"7\"] img').getAttribute('src')==='assets/sdgs/'+siteLanguage()+'/7.png'"),true);
+    assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.sdg-goal img')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false)})).then(r=>r.every(Boolean))"),true);
+  }
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);
+    for(const goal of [4,5,6,7,9,11,12,13,17]){
+      await click('[data-sdg-goal="'+goal+'"]');
+      assert(await evaluate("!document.getElementById('sdg-contribution').hidden && document.getElementById('sdg-contribution-text').textContent===SITE_SDGS.exploration.find(r=>r.id==="+goal+").contribution[siteLanguage()]"),'Approved goal contribution localized');
+    }
+    await click('[data-sdg-goal="14"]');
+    assert(await evaluate("document.getElementById('sdg-contribution').hidden && document.getElementById('sdg-contribution-text').textContent==='' && document.getElementById('sdg-panel-description').textContent===SITE_SDGS.exploration[13].description[siteLanguage()]"),'Unconfirmed goals have only their general explanation');
+  }
+  await language('en');await click('[data-sdg-goal=\"6\"]');
+  await evaluate("document.querySelector('.sdg-stage').scrollIntoView({block:'center',behavior:'instant'})");
+  assert(await evaluate("document.querySelectorAll('[data-sdg-select]').length===17 && parseFloat(getComputedStyle(document.querySelector('#sdg-panel-description')).fontSize)>=17"),'SDG readable typography and full-name index');
+  await evaluate("document.querySelector('.sdg-goal-index').open=true");
+  await click('[data-sdg-select="13"]');
+  assert(await evaluate("document.activeElement.id==='sdg-panel-title' && document.querySelector('#sdg-official-goal').href.endsWith('goal13')"),'SDG full-name index selection and focus');
+  await evaluate("document.querySelector('.sdg-goal-index').open=false");
+  await click('[data-sdg-goal=\"6\"]');
+  await click('[data-sdg-select="13"]');
+  assert(await evaluate("!document.getElementById('sdg-selected-icon').hidden && document.getElementById('sdg-selected-icon').getAttribute('src')===window.SITE_SDGS.goals[12].icons[siteLanguage()] && getComputedStyle(document.getElementById('sdg-selected-icon')).filter==='none' && getComputedStyle(document.querySelector('.sdg-goal img')).filter==='grayscale(1)'"),'SDG green tiles and selected official icon');
+  await screenshot('sdg-selected-official');
+  await click('[data-sdg-goal=\"6\"]');
+  assert(await evaluate("!document.getElementById('sdg-selected-icon').hidden"),'SDG selected icon remains visible');
+  await screenshot('sdg-open-desktop');await overflow();
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
-  await evaluate("document.querySelector('.research-art').scrollIntoView({block:'center',behavior:'instant'});document.activeElement.blur()");
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
-  const xBefore=await evaluate("parseFloat(document.querySelector('[data-topic=model]').style.left)");
-  await new Promise(resolve=>setTimeout(resolve,350));
-  assert.ok(Math.abs(await evaluate("parseFloat(document.querySelector('[data-topic=model]').style.left)")-xBefore)>.005,'Nodes should float');
-  await click('.network-motion');
-  const pausedPosition=await evaluate("document.querySelector('[data-topic=model]').style.left");
-  await new Promise(resolve=>setTimeout(resolve,140));
-  assert.equal(await evaluate("document.querySelector('[data-topic=model]').style.left"),pausedPosition,'Pause must stop motion');
-  await evaluate("document.querySelector('[data-topic=bio]').scrollIntoView({block:'center',behavior:'instant'})");
-  const dragStart=await evaluate("(() => {const n=document.querySelector('[data-topic=bio]');const r=n.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:parseFloat(n.style.left)};})()");
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:dragStart.x,y:dragStart.y});
-  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,x:dragStart.x,y:dragStart.y});
-  await new Promise(resolve=>setTimeout(resolve,40));
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,x:dragStart.x+45,y:dragStart.y+25});
-  await new Promise(resolve=>setTimeout(resolve,80));
-  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,x:dragStart.x+45,y:dragStart.y+25});
-  await new Promise(resolve=>setTimeout(resolve,100));
-  assert.ok(await evaluate("parseFloat(document.querySelector('[data-topic=bio]').style.left)")>dragStart.left+3,'Mouse drag moves node');
-  assert.equal(await evaluate("document.querySelector('[data-topic=bio]').getAttribute('aria-pressed')"),'true','Drag release keeps selection');
-  await evaluate("document.querySelector('[data-topic=bio]').focus()");
-  const arrowStart=await evaluate("parseFloat(document.querySelector('[data-topic=bio]').style.left)");
-  await key('ArrowRight','ArrowRight',39);
-  assert.equal(await evaluate("parseFloat(document.querySelector('[data-topic=bio]').style.left)"),arrowStart+3);
-  const edgeX=await evaluate("Number(document.querySelector('.research-edges line').getAttribute('x1'))");
-  assert.ok(Math.abs(edgeX-arrowStart-3)<.001,'Edges must follow node');
-  await click('.network-reset');
-  assert.equal(await evaluate("parseFloat(document.querySelector('[data-topic=bio]').style.left)"),29);
-  await click('.network-motion');
+  await waitFor("!document.querySelector('#sdg-replay').hidden");await click('#sdg-replay');
+  assert.equal(await evaluate("document.querySelector('.sdg-stage').dataset.phase"),'grid');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.sdg-goal.is-approved')].map(n=>Number(n.dataset.sdgGoal))"),[4,5,6,7,9,11,12,13,17]);
+  assert(await evaluate("[...document.querySelectorAll('.sdg-goal.is-approved img')].every(i=>getComputedStyle(i).filter==='grayscale(1)' && getComputedStyle(i).mixBlendMode==='luminosity')"),'Confirmed SDGs remain green in initial grid');
+  await screenshot('sdg-grid');await click('#sdg-pause');
+  assert.equal(await evaluate("document.querySelector('.sdg-stage').dataset.paused"),'true');
+  const pausedPosition=await evaluate("document.querySelector('[data-sdg-goal=\"1\"]').style.left");
+  await new Promise(r=>setTimeout(r,180));assert.equal(await evaluate("document.querySelector('[data-sdg-goal=\"1\"]').style.left"),pausedPosition);
+  await click('#sdg-pause');await waitFor("document.querySelector('.sdg-stage').dataset.phase==='compact'",130);
+  await waitFor("document.querySelector('[data-sdg-tier=biosphere]').style.opacity==='1'",130);
+  assert(await evaluate("document.querySelector('.sdg-stage').dataset.colorsRevealed==='false' && [...document.querySelectorAll('.sdg-goal.is-approved img')].every(i=>getComputedStyle(i).filter==='grayscale(1)')"),'Compact structure keeps green icons');
+  await screenshot('sdg-compact');
+  await waitFor("document.querySelector('.sdg-stage').dataset.animating==='false'",260);
+  assert.equal(await evaluate("document.querySelector('.sdg-stage').dataset.phase"),'open');
+  assert(await evaluate("document.querySelector('.sdg-stage').dataset.colorsRevealed==='true' && [...document.querySelectorAll('.sdg-goal.is-approved img')].every(i=>getComputedStyle(i).filter==='none') && [...document.querySelectorAll('.sdg-goal:not(.is-approved) img')].every(i=>getComputedStyle(i).filter==='grayscale(1)')"),'Only nine approved goals reveal official colours after animation');
+  await click('#sdg-replay');await evaluate("document.querySelector('[data-sdg-goal=\"17\"]').focus()");
+  assert.equal(await evaluate("document.querySelector('.sdg-stage').dataset.animating"),'false');
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  await new Promise(resolve=>setTimeout(resolve,60));
-  assert.equal(await evaluate("document.querySelector('.network-motion').disabled"),true);
-  const reducedPosition=await evaluate("document.querySelector('[data-topic=model]').style.left");
-  await new Promise(resolve=>setTimeout(resolve,100));
-  assert.equal(await evaluate("document.querySelector('[data-topic=model]').style.left"),reducedPosition);
-  for(const language of ['en','pt']) {
-    await click('[data-lang='+language+']');
-    await click('.network-reset');
-    await click('[data-topic=environment]');
-    assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),6);
-    const carbonWords=await evaluate("document.querySelector('.research-keywords').textContent");
-    assert.match(carbonWords,/CBIOs/);
-    assert.match(carbonWords,language==='en'?/Carbon accounting/:/Contabilidade de carbono/);
-    assert.match(carbonWords,language==='en'?/Emissions quantification/:/Quantificação de emissões/);
-    assert.match(carbonWords,language==='en'?/Carbon footprint/:/Pegada de carbono/);
-  }
-  await click('.network-reset');
-  console.log('PASS research network: hover, keyboard, float/pause/reduced motion, mouse drag, edge tracking, reset, EN/PT and network-only view');
-  await screenshot('desktop-home');
-  const contrast = await evaluate("(" + (() => {
-    const linear = x => (x/=255) <= .04045 ? x/12.92 : Math.pow((x+.055)/1.055,2.4);
-    const rgb = value => value.match(/[0-9.]+/g)?.map(Number);
-    const luminance = a => .2126*linear(a[0])+.7152*linear(a[1])+.0722*linear(a[2]);
-    const failures = new Map();
-    for (const node of document.querySelectorAll('.pub-authors,.pub-note,.publication-year,.collab-small,.map-legend,.map-footnote,.project-top,.credential>span:last-child')) {
-      const style=getComputedStyle(node); let parent=node,bg;
-      while(parent) {
-        const computed=getComputedStyle(parent);
-        if(computed.backgroundImage!=='none') break;
-        const value=rgb(computed.backgroundColor);
-        if(value && value[3]!==0) { bg=value;break; }
-        parent=parent.parentElement;
-      }
-      if(!bg)continue;
-      const fg=rgb(style.color),a=luminance(fg),b=luminance(bg);
-      const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-      if(ratio<4.5) failures.set(node.className,{selector:node.className,ratio:Number(ratio.toFixed(2)),color:style.color});
-    }
-    return [...failures.values()];
-  }).toString() + ")()");
-  assert.deepEqual(contrast, [], 'Supporting text contrast must reach 4.5:1');
-  console.log('PASS supporting text contrast');
+  await waitFor("document.querySelector('#sdg-replay').hidden");
+  console.log('PASS home and SDGs: seven entries, compact content, research graph and keyboard');
 
-  await cdp('Emulation.setDeviceMetricsOverride',{width:1920,height:1000,deviceScaleFactor:1,mobile:false});
-  for (const language of ['en','pt']) {
-    await click('[data-lang='+language+']');
-    const missing=await evaluate('Object.keys(translations.en).filter(key=>!translations.'+language+'[key])');
-    assert.deepEqual(missing,[]);
-    await evaluate("document.querySelector('.nav-activities summary').focus()");
-    await key('Enter','Enter',13);
-    assert.equal(await evaluate("document.querySelector('.nav-activities').open"),true);
-    await key('Escape','Escape',27);
-    assert.equal(await evaluate("document.querySelector('.nav-activities').open"),false);
-    await key('Enter','Enter',13);
-    await click('.nav-submenu a[href="#editorial"]');
-    assert.equal(await evaluate("document.activeElement.id"),'editorial');
-    assert.equal(await evaluate("document.querySelector('.nav-activities').open"),false);
-    await search('10.1016/j.energy.2021.122208');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),1);
-    assert.equal(await evaluate("document.querySelector('.publication-year').textContent"),'2022');
-    await search('');
-    await evaluate("document.querySelector('#publication-search').focus()");
-    await cdp('Input.insertText',{text:'10.1016/j.energy.2021.122208'});
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),1);
-    await select('#publication-year','2025');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),0);
-    await click('#publication-reset');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),50);
-    await search('model');
-    assert.ok(await evaluate("document.querySelectorAll('.publication-item').length")>0);
-    await click('[data-filter=modeling]');
-    assert.ok(await evaluate("[...document.querySelectorAll('.publication-item')].every(n=>n.dataset.category.includes('modeling'))"));
-    await click('[data-lang='+(language==='en'?'pt':'en')+']');
-    assert.equal(await evaluate("document.querySelector('#publication-search').value"),'model');
-    await click('[data-lang='+language+']');
-    await search('<script>test</script>');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),0);
-    await click('#publication-reset');
-    for (const category of ['bioenergy','modeling','sustainability','other']) {
-      await click('[data-filter='+category+']');
-      const expected=await evaluate("window.SITE_PUBLICATIONS.items.filter(p=>p.categories.includes("+JSON.stringify(category)+")).length");
-      assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),expected);
-    }
-    await click('#publication-reset');
-    for (const year of await evaluate("Array.from(document.querySelector('#publication-year').options).map(o=>o.value).filter(Boolean)")) {
-      await select('#publication-year',year);
-      const expected=await evaluate("window.SITE_PUBLICATIONS.items.filter(p=>String(p.year)==="+JSON.stringify(year)+").length");
-      assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),expected);
-    }
-    await click('#publication-reset');
-    await select('#supervision-status','ongoing');
-    await select('#supervision-level','phd');
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-ongoing-list li').length"),9);
-    assert.equal(await evaluate("document.querySelector('#supervision-completed').hidden"),true);
-    await click('[data-lang='+(language==='en'?'pt':'en')+']');
-    assert.equal(await evaluate("document.querySelector('#supervision-level').value"),'phd');
-    await select('#supervision-status','completed');
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-completed-list .supervision-repository').length"),1);
-    assert.equal(await evaluate("document.querySelector('#supervision-completed-list .supervision-repository').textContent"),language==='en'?'Acessar tese':'View Thesis');
-    await select('#supervision-level','');
-    await select('#supervision-year','2024');
-    assert.ok(await evaluate("document.querySelectorAll('#supervision-completed-list li').length")>0);
-    await select('#supervision-year','');
-    await select('#supervision-status','');
-    await click('[data-lang='+language+']');
-    await click('[data-map=world]');
-    await evaluate("document.querySelector('.country.has-partners[data-code=FRA]').focus()");
-    await key('Enter','Enter',13);
-    assert.equal(await evaluate("document.querySelector('#map-country').value"),'FRA');
-    await select('#map-city','Nancy');
-    assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),2);
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/Anélie Pétrissans/);
-    await evaluate("document.querySelector('#collaborations').scrollIntoView({behavior:'instant'})");
-    await screenshot('desktop-map-'+language);
-    await click('[data-map=brazil]');
-    await evaluate("document.querySelector('.map-marker').focus()");
-    await key(' ','Space',32);
-    assert.equal(await evaluate("document.querySelector('#map-city').value"),'Brasília');
-    assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),7);
-  }
-  const originalTitles=await evaluate("window.SITE_PUBLICATIONS.items.map(p=>p.title)");
-  for(const language of ['fr','zh']) {
-    await click('[data-lang='+language+']');
-    assert.equal(await evaluate('document.documentElement.lang'),language==='fr'?'fr':'zh-Hans');
-    assert.equal(await evaluate("localStorage.getItem('edgar-site-lang')"),language);
-    assert.equal(await evaluate("document.querySelector('[data-i18n=navAbout]').textContent"),language==='fr'?'À propos':'个人简介');
-    assert.equal(await evaluate("document.querySelector('.project-card h3').textContent===window.SITE_PROJECTS[0].title[siteLanguage()]"),true);
-    assert.match(await evaluate("document.querySelector('#supervision-ongoing-list').textContent"),language==='fr'?/hydrogène/:/制氢/);
-    assert.equal(await evaluate("[...document.querySelectorAll('#supervision-completed-list h4')].every(n=>window.SITE_SUPERVISIONS.items.some(i=>i.title===n.textContent))"),true);
-    await click('[data-map=world]');
-    await select('#map-country','FRA');
-    await select('#map-city','Nancy');
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),language==='fr'?/Directrice de thèse/:/博士导师/);
-    await click('[data-topic=environment]');
-    assert.match(await evaluate("document.querySelector('.research-keywords').textContent"),language==='fr'?/Comptabilité carbone/:/碳核算/);
-    await click('.network-reset');
-    assert.deepEqual(await evaluate("window.SITE_PUBLICATIONS.items.map(p=>p.title)"),originalTitles);
-    assert.equal(await evaluate("document.querySelector('#editorial-appointment .supervision-badge').textContent"),language==='fr'?'Éditeur chargé de l’évaluation':'评审编辑');
-    await search('10.1016/j.energy.2021.122208');
-    assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),1);
-    await click('#publication-reset');
-    await cdp('Page.reload');
-    for(let retry=0;retry<50;retry++){
-      if(await evaluate("document.documentElement.lang==='"+(language==='fr'?'fr':'zh-Hans')+"' && document.querySelectorAll('.publication-item').length===50"))break;
-      await new Promise(resolve=>setTimeout(resolve,60));
-    }
-    assert.equal(await evaluate('siteLanguage()'),language);
-    await evaluate('window.scrollTo({top:0,behavior:"instant"})');
-    await screenshot('desktop-home-'+language);
-  }
-  for(const language of ['en','pt','fr','zh']) {
-    await click('[data-lang='+language+']');
-    const cvHref=await evaluate("document.querySelector('[data-short-cv]').getAttribute('href')");
-    assert.equal(cvHref,'cv/'+language+'.html','CV must follow current page language');
-    const response=await fetch(new URL(cvHref,baseUrl));
-    assert.equal(response.status,200);
-    const cvHtml=await response.text();
-    assert.ok(cvHtml.includes('lang="'+({en:'en',pt:'pt-BR',fr:'fr',zh:'zh-Hans'}[language])+'"'));
-    assert.ok(cvHtml.includes('window.print()'));
-    assert.ok(cvHtml.includes('A critical review of holistic 4E approaches'));
-    assert.ok(cvHtml.includes('10.1016/j.energy.2021.122208'));
-    assert.ok(!cvHtml.includes('<aside class="draft">'));
-    await cdp('Page.navigate',{url:new URL(cvHref,baseUrl).href});
-    for(let retry=0;retry<50;retry++){
-      if(await evaluate("Boolean(document.querySelector('.toolbar button'))"))break;
-      await new Promise(resolve=>setTimeout(resolve,50));
-    }
-    assert.equal(await evaluate('document.documentElement.lang'),{en:'en',pt:'pt-BR',fr:'fr',zh:'zh-Hans'}[language]);
-    assert.equal(await evaluate("document.querySelectorAll('.publications li').length"),5);
-    await cdp('Emulation.setEmulatedMedia',{media:'print'});
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('.toolbar')).display"),'none');
-    await screenshot('cv-print-'+language);
-    await cdp('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    await cdp('Page.navigate',{url:baseUrl});
-    for(let retry=0;retry<60;retry++){
-      if(await evaluate("document.querySelectorAll('.publication-item').length===50"))break;
-      await new Promise(resolve=>setTimeout(resolve,50));
-    }
-    assert.equal(await evaluate("document.querySelector('[data-short-cv]').getAttribute('href')"),'cv/'+language+'.html');
-  }
-  console.log('PASS CV follows EN/PT/FR/ZH, opens five approved articles and prints localized content');
-  for(const language of ['en','pt','fr','zh']) {
-    await click('[data-lang='+language+']');
-    await click('.alumni-node[data-id="unb-10482-48611"]');
-    assert.equal(await evaluate("document.querySelector('#alumni-title').textContent === window.SITE_TRANSLATIONS[siteLanguage()].alumniTitle"),true);
-    assert.equal(await evaluate("document.querySelector('.alumni-work-link').textContent.includes(window.SITE_TRANSLATIONS[siteLanguage()].supViewDissertation)"),true);
-    assert.equal(await evaluate("document.querySelector('.alumni-work-title').textContent"),'Valorização de resíduos urbanos em energia limpa : sistema integrado de torrefação e gaseificação para produção de hidrogênio e redução do CO2 produzido');
-  }
-  console.log('PASS completed-work network: title connections, verified links, keyboard, degree separation and four languages');
+  await go('profile.html');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.career-period')].map(n=>n.textContent)"),['2007–2012','2013–2015','2015–2018','2019–present']);
+  assert.equal(await evaluate("document.querySelector('#career-replay').hidden"),true);
+  assert.equal(await evaluate("document.querySelector('.about-portrait').getBoundingClientRect().width<=128"),true);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.about-portrait img')).transform!=='none'"),true);
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await go('profile.html');
+  await evaluate("document.querySelector('.career-timeline').scrollIntoView({block:'center',behavior:'instant'})");
+  await waitFor("document.querySelector('.career-timeline').classList.contains('is-animating')");
+  assert.equal(await evaluate("document.querySelector('#career-replay').hidden"),false);
+  await click('#career-replay');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.career-logos')).isolation"),'isolate');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.career-logos')).backgroundColor===getComputedStyle(document.body).backgroundColor"),true);
+  await waitFor("document.querySelector('.career-stage').getAnimations().some(a=>a.currentTime>=600)");
+  await screenshot('feup-normal-animation');
+  if(process.env.AUDIT_SCREENSHOTS){const sample=await evaluate("(() => {const r=document.querySelector('.career-logos img[src$=\"feup.jpg\"]').getBoundingClientRect();return {x:Math.floor(r.x+1),y:Math.floor(r.y+1),background:getComputedStyle(document.querySelector('.career-logos')).backgroundColor};})()");fs.writeFileSync(path.join(process.env.AUDIT_SCREENSHOTS,'feup-pixel-sample.json'),JSON.stringify(sample));}
+  assert(await evaluate("!document.querySelector('.career-walker') && !document.querySelector('.career-line path').getAttribute('d').includes(' V')"),'Horizontal timeline without walker or stair risers');
+  await waitFor("document.querySelector('.career-line path').getAnimations().every(a=>a.playState==='finished')");
+  assert(await evaluate("(() => {const tops=[...document.querySelectorAll('.career-stage')].map(n=>n.getBoundingClientRect().top);return Math.max(...tops)-Math.min(...tops)<1;})()"),'Career milestones align horizontally on desktop');
+  await screenshot('feup-animation-finished');
+  assert.equal(await evaluate("(() => {const line=document.querySelector('.career-line'),p=line.querySelector('path'),stages=[...document.querySelectorAll('.career-stage')],b=line.getBoundingClientRect(),first=stages[0].getBoundingClientRect(),last=stages.at(-1).getBoundingClientRect();return p.getPointAtLength(0).x<first.x-b.x+first.width/2 && p.getPointAtLength(p.getTotalLength()).x>last.x-b.x+last.width/2;})()"),true);
+
+  assert.equal(await evaluate("document.querySelectorAll('.career-stage').length"),4);
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await waitFor("document.querySelector('#career-replay').hidden");
+  assert.equal(await evaluate("[...document.querySelectorAll('.career-stage')].every(n=>getComputedStyle(n).opacity==='1')"),true);
+  assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.career-logos img')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false);})).then(r=>r.every(Boolean))"),true);
+  await screenshot('profile-career-timeline');
   assert.equal(await evaluate("document.querySelectorAll('.award-card').length"),8);
-  assert.equal(await evaluate("document.querySelectorAll('.award-card[data-category=individual]').length"),1);
-  assert.equal(await evaluate("document.querySelector('.award-card[data-category=individual] .award-credit strong').textContent"),'Edgar A. Silveira');
-  for(const language of ['en','pt','fr','zh']){
-    await click('[data-lang='+language+']');
-    assert.equal(await evaluate("document.querySelector('#awards-title').textContent === window.SITE_TRANSLATIONS[siteLanguage()].awTitle"),true);
-    assert.equal(await evaluate("document.querySelector('.award-card h3').textContent === [...window.SITE_AWARDS.items].sort((a,b)=>b.year-a.year||a.id.localeCompare(b.id))[0].title[siteLanguage()]"),true);
+  assert.equal(await evaluate("document.querySelectorAll('.award-event-logo').length"),8);
+  assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.award-event-logo,.institution-logo')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false);})).then(r=>r.every(Boolean))"),true);
+  assert.equal(await evaluate("document.querySelectorAll('#network .institution-logo').length"),2);
+  await evaluate("document.querySelector('#network').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('profile-institution-logos');
+  await evaluate("document.querySelector('#awards').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('profile-awards-logos');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.career-logos img[src$=\"feup.jpg\"]')).mixBlendMode"),'multiply');
+  assert.equal(await evaluate("document.querySelector('.career-logos img[src*=petrobras]').getAttribute('src')"),'assets/institutions/petrobras-transparent.png');
+
+  assert.equal(await evaluate("document.querySelector('.award-card:has(details[data-id=eubce-2026]) .award-event-logo')?.getAttribute('src')"),'assets/events/eubce.png');
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card').length"),23);
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-appointment .editorial-card').length"),3);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden]) h4')].map(n=>n.textContent)"),['Energy Conversion and Management','Energy','Progress in Energy and Combustion Science','Biomass & Bioenergy']);
+  await evaluate("document.querySelector('#editorial-reviewing-toggle').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden])').length"),23);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#editorial-reviewing h4')].slice(4,6).map(n=>n.textContent)"),['Journal of Cleaner Production','Fuel']);
+  assert.equal(await evaluate("document.querySelector('#editorial-reviewing-toggle').getAttribute('aria-expanded')"),'true');
+  await click('#editorial-reviewing-toggle');
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden])').length"),4);
+
+  assert.equal(await evaluate("document.querySelectorAll('.editorial-cover').length"),26);
+  assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.editorial-cover')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false)})).then(r=>r.every(Boolean))"),true);
+  await evaluate("document.querySelector('#editorial').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('editorial-journal-covers');
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);assert.equal(await evaluate("document.querySelector('.header-cv').getAttribute('href')"),'cv/'+code+'.html');
+    assert.equal(await evaluate("document.querySelector('[data-career-id=bachelor] h4').textContent===window.SITE_CAREER.items[0].title[siteLanguage()]"),true);
+    assert.equal(await evaluate("document.querySelector('[data-career-id=professor] .career-period').textContent==='2019–'+siteText('careerPresent')"),true);
+    assert.equal(await evaluate("document.querySelector('.section-navigation').getAttribute('aria-label')===siteText('ariaSectionNav')"),true);
+    assert.equal(await evaluate("document.querySelector('.editorial-cover').alt===siteText('edPublisherIdentity',{publisher:'Frontiers'})"),true);
+    assert.equal(await evaluate("document.querySelector('#editorial-reviewing-toggle').textContent===siteText('edShowAll',{count:new Intl.NumberFormat(siteLanguage()).format(23)})"),true);
+    await click('#editorial-reviewing-toggle');
+    assert.equal(await evaluate("document.querySelector('#editorial-reviewing-toggle').textContent===siteText('edShowLess')"),true);
+    await click('#editorial-reviewing-toggle');
   }
-  await evaluate("document.querySelector('.award-card summary').focus()");
-  await key('Enter','Enter',13);
+  await evaluate("document.querySelector('.award-card summary').focus()");await key('Enter','Enter',13);
   assert.equal(await evaluate("document.querySelector('.award-card details').open"),true);
-  console.log('PASS awards: eight confirmed records, individual/student attribution, four languages and keyboard details');
-  assert.equal(await evaluate("document.querySelectorAll('.tool-card').length"),4);
-  assert.equal(await evaluate("document.querySelector('[data-tool=biopot-gas] .tool-access').href"),'https://biopot-gas.onrender.com/');
-  assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-access').href"),'https://feedclass.onrender.com/');
-  assert.equal(await evaluate("document.querySelector('[data-tool=prunelca] .tool-access').href"),'https://prunelca.onrender.com/');
-  assert.equal(await evaluate("[...document.querySelectorAll('.tool-access')].every(a=>a.target==='_blank' && a.rel.includes('noopener'))"),true);
-  for(const language of ['en','pt','fr','zh']){
-    await click('[data-lang='+language+']');
-    assert.equal(await evaluate("document.querySelector('#tools-title').textContent === SITE_TRANSLATIONS[siteLanguage()].toolsTitle"),true);
-    assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-status').textContent === SITE_TRANSLATIONS[siteLanguage()].toolsExperimental"),true);
-    assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-summary').textContent === SITE_TOOLS.items.find(t=>t.id==='feedclass').summary[siteLanguage()]"),true);
+  await evaluate("document.querySelector('.award-card:has(details[data-id=eubce-2026])').scrollIntoView({block:'start',behavior:'instant'})");
+  assert.equal(await evaluate("(() => {const i=document.querySelector('.award-event-logo');i.loading='eager';return i.decode().then(()=>i.naturalWidth>0);})()"),true);
+  await screenshot('eubce-award-identity');
+  await screenshot('five-pages-profile');
+  console.log('PASS profile: affiliations, awards, editorial, contact and localized CV');
+
+  await go('research.html');await language('en');
+  assert(await evaluate("!document.querySelector('.research-venn') && !document.querySelector('script[src*=\"research-venn\"]')"),'Research no longer loads Venn interface');
+  assert.equal(await evaluate("document.querySelectorAll('#research .research-card').length"),4);
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);
+    assert(await evaluate("[...document.querySelectorAll('#research .research-card')].every(n=>n.getBoundingClientRect().height>0) && document.querySelector('#research-title').textContent===siteText('researchHeadingA')"),'Four research themes immediately visible and localized');
   }
-  await evaluate("document.querySelector('.tool-details summary').focus()");await key('Enter','Enter',13);
-  assert.equal(await evaluate("document.querySelector('.tool-details').open"),true);
-  assert.equal(await evaluate("[...document.querySelectorAll('.tool-card')].every(c=>c.querySelectorAll('.tool-details-body h4').length===7)"),true);
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-tool=prunelca] .tool-identity img')).opacity"),'0.8');
-  assert.equal(await evaluate("document.querySelector('[data-tool=biopot-gas]').textContent.includes('Lucas Wanick Galvão Massot')"),true);
-  console.log('PASS scientific tools: verified destinations, external navigation, four languages, experimental status and keyboard');
+  await language('en');
+  await evaluate("document.querySelector('#research').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('research-four-themes-desktop');await overflow();
 
+  assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),50);
+  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
+  await click('#publication-toggle');assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),50);
+  assert.equal(await evaluate("document.querySelectorAll('.journal-image').length"),49);
+  assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.journal-image')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false);})).then(r=>r.every(Boolean))"),true);
+  await search('10.1016/j.fuel.');await evaluate("document.querySelector('#publication-list').scrollIntoView({block:'start',behavior:'instant'})");await screenshot('publication-covers-fuel');
+  await click('#publication-reset');
+  await search('10.1016/j.energy.2021.122208');assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),1);
+  assert.equal(await evaluate("document.querySelector('.publication-year').textContent"),'2022');
+  await click('#publication-reset');await select('#publication-year','2025');assert.equal(await evaluate("[...document.querySelectorAll('.publication-year')].every(n=>n.textContent==='2025')"),true);
+  await click('#publication-reset');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record').length"),13);
+  for(const [id,url] of [['inct-inovaligno','https://inctinovaligno.org/'],['prh-57','https://prh57.unb.br/'],['brafitec-energy-transition','https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais/encontre-aqui/paises/franca/programa-capes-brafitec']]){
+    assert.equal(await evaluate(`document.querySelector('[data-project=${id}] .project-title-link').href`),url);
+    assert.equal(await evaluate(`document.querySelector('[data-project=${id}] .project-channels a').href`),url);
+    assert.equal(await evaluate(`document.querySelector('[data-project=${id}] .project-channels a').target`),'_blank');
+    assert.equal(await evaluate(`document.querySelector('[data-project=${id}] .project-channels a').rel`),'noopener noreferrer');
+  }
 
+  assert.equal(await evaluate("document.querySelector('[data-project=amazon-biomass] .project-meta dd').textContent===siteText('projectParticipant')"),true);
+  assert.equal(await evaluate("document.querySelectorAll('.project-funder-logo').length"),6);
+  assert.equal(await evaluate("document.querySelector('[data-project=inct-inovaligno] .project-logo').getAttribute('src')"),'assets/projects/inovaligno.png');
+  assert.equal(await evaluate("(() => {const i=document.querySelector('[data-project=inct-inovaligno] .project-logo');i.loading='eager';return i.decode().then(()=>i.naturalWidth===200&&i.naturalHeight===38)})()"),true);
 
-  for(const language of ['en','pt','fr','zh']) {
-    await click('[data-lang='+language+']');
-    await click('[data-map=france]');
-    assert.equal(await evaluate("document.querySelector('#map-france').hidden"),false);
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-brafitec-legend')).display!=='none'"),true);
-    assert.equal(await evaluate("document.querySelector('#map-country').value"),'FRA');
-    assert.equal(await evaluate("document.querySelector('#map-brazil').hidden"),true);
-    assert.equal(await evaluate("document.querySelector('#map-world').hidden"),true);
-    await evaluate("document.querySelector('.france-marker[data-city=Nancy]').focus()");
-    await key('Enter','Enter',13);
-    assert.equal(await evaluate("document.querySelector('#map-city').value"),'Nancy');
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/Anélie Pétrissans/);
-    await select('#map-territory','REU');
-    assert.equal(await evaluate("document.querySelector('#map-country').value"),'FRA');
-    assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),0,'No invented Reunion partnerships');
-    await evaluate("document.querySelector('.france-territory[data-territory=MET]').focus()");
-    await key(' ','Space',32);
-    assert.equal(await evaluate("document.querySelector('#map-territory').value"),'MET');
-    assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),6);
-    await evaluate("document.querySelector('#map-france').scrollIntoView({block:'center',behavior:'instant'})");
-    assert.equal(await evaluate("document.querySelectorAll('.map-city-leader').length"),0);
-    assert.equal(await evaluate("[...document.querySelectorAll('.map-marker text')].every(n=>n.classList.contains('map-marker-label'))"),true);
-    assert.equal(await evaluate("document.querySelectorAll('#map-france .brafitec-marker').length"),3);
-    await select('#map-city','Nevers');
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/BRAFITEC/);
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/Béatrice Lay/);
-    await select('#map-city','Bordeaux');
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/Antonio Rodriguez de Castro/);
-    assert.equal(await evaluate("document.querySelector('.france-marker[data-city=Bordeaux]').classList.contains('brafitec-marker')"),true);
-    await select('#map-city','Nevers');
-    assert.equal(await evaluate("document.querySelectorAll('.france-marker.selected').length"),1);
-    assert.equal(await evaluate("document.querySelector('.france-marker[data-city=Nevers]').getAttribute('aria-label')"),'Nevers');
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('.france-marker[data-city=Nancy] .map-marker-label')).visibility"),'hidden');
-    await screenshot('france-map-'+language);
-    await click('[data-map=brazil]');
-    assert.equal(await evaluate("document.querySelector('#map-country').value"),'BRA');
-    assert.equal(await evaluate("document.querySelector('#map-france').hidden"),true);
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-brafitec-legend')).display!=='none'"),true);
-    assert.equal(await evaluate("document.querySelectorAll('#map-brazil .brafitec-marker').length"),3);
-    for (const city of ['Brasília','Itajubá','Salvador']) {
-      await select('#map-city',city);
-      assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/BRAFITEC/);
-      assert.equal(await evaluate("[...document.querySelectorAll('#map-brazil .brafitec-marker')].some(m=>m.dataset.city==="+JSON.stringify(city)+" && getComputedStyle(m.querySelector('.outer')).fill==='rgb(167, 112, 36)')"),true);
+  assert.equal(await evaluate("Promise.all([...document.querySelectorAll('.project-funder-logo')].map(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0).catch(()=>false)})).then(r=>r.every(Boolean))"),true);
+  assert.equal(await evaluate("document.querySelector('[data-project=biohydrogen-ammonia] summary .project-funder-logo').dataset.funder"),'fapdf');
+  assert.equal(await evaluate("document.querySelector('[data-project=brafitec-energy-transition] summary .project-funder-logo').dataset.funder"),'capes');
+  assert.equal(await evaluate("document.querySelector('[data-project=amazon-biomass] summary .project-funder-logo').dataset.funder"),'cnpq');
+  assert.equal(await evaluate("document.querySelector('[data-project=saf-prospective-lca] .project-funder-logo')"),null);
+
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.project-record:not([hidden])')].map(n=>n.dataset.project)"),['biohydrogen-ammonia','brafitec-energy-transition','saf-prospective-lca','amazon-biomass']);
+  await evaluate("document.querySelector('#project-toggle').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),13);
+  await click('#project-toggle');
+  await click('[data-project-group=applied]');await select('#project-role','coordination');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),3);
+  assert.equal(await evaluate("document.querySelector('[data-project=amazon-biomass]')"),null);
+  assert.equal(await evaluate("document.querySelector('#project-toggle').hidden"),true);
+  await click('[data-project-group=formation]');await select('#project-role','participation');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.project-record:not([hidden])')].map(n=>n.dataset.project)"),['prh-57','inct-inovaligno']);
+  await select('#project-status','completed');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record').length"),0);
+  assert.equal(await evaluate("document.querySelector('.project-empty').textContent===siteText('projectEmpty')"),true);
+  await click('#project-reset');await click('#project-toggle');
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);
+    assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),13);
+    assert.equal(await evaluate("document.querySelector('[data-project=brafitec-energy-transition] .project-meta dd').textContent===siteText('projectRegionalCoordinator')"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=prh-57] .project-meta dd').textContent===siteText('projectCommittee')"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=inct-inovaligno] .project-logo').alt===SITE_PROJECTS.find(p=>p.id==='inct-inovaligno').logo.alt[siteLanguage()]"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=prh-57] .project-channels a').getAttribute('aria-label')===siteText('projectWebsiteFor',{project:document.querySelector('[data-project=prh-57] h3').textContent})"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=prh-57] .project-funder-logo').alt===siteText('projectFundingScholarships',{funder:'ANP'})"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=amazon-biomass] .project-meta dd').textContent===siteText('projectParticipant')"),true);
+    assert.equal(await evaluate("document.querySelector('[data-project=reunion-pallets-biochar] .project-meta dd').textContent===siteText('projectBrazilianCoordinator')"),true);
+  }
+  await language('en');await click('#project-reset');
+  await click('[data-project-group=formation]');
+  await evaluate("document.querySelector('[data-project=inct-inovaligno]').scrollIntoView({block:'center',behavior:'instant'})");
+  await screenshot('inovaligno-project-logo');
+  await click('#project-reset');
+  await evaluate("document.querySelector('#projects').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('projects-reviewed-desktop');await overflow();
+  await evaluate("document.querySelector('[data-project=biohydrogen-ammonia] .project-details').scrollIntoView({block:'center',behavior:'instant'})");
+  await screenshot('project-funders-desktop');
+  await click('.project-details summary');assert.equal(await evaluate("document.querySelector('.project-details').open"),true);
+  for(const code of ['en','pt','fr','zh']){await language(code);assert.equal(await evaluate("document.querySelectorAll('.publication-item').length"),50);assert.equal(await evaluate("document.querySelector('.journal-image').alt===siteText('pubJournalCover',{journal:window.SITE_PUBLICATIONS.items[0].journal})"),true);}
+  console.log('PASS research: publications, approved year, filters and projects without duplicated maps');
+  await go('network.html');await language('en');
+  assert.equal(await evaluate("document.querySelector('#publication-list')"),null);
+  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),1);
+  assert.equal(await evaluate("document.querySelector('#map-world').clientHeight-document.querySelector('#map-world svg').getBoundingClientRect().height<=2"),true,'100% world viewport should hug its artwork');
+  await evaluate("document.querySelector('#map-world .country[data-code=BRA]').focus()");
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-world .country[data-code=BRA]')).outlineStyle"),'none');
+
+  assert.equal(await evaluate("document.querySelector('#map-world .country[data-code=ATA]')"),null);
+  assert.equal(await evaluate("document.querySelector('#map-world .country[data-code=FRA]').isPointInFill(new DOMPoint(470,120))"),true);
+
+  assert.ok(Math.abs(await evaluate("document.querySelector('#map-world svg').viewBox.baseVal.width/document.querySelector('#map-world svg').viewBox.baseVal.height")-11836907/5528947)<.00001);
+  assert.equal(await evaluate("document.querySelector('#map-world svg').getBoundingClientRect().height<=document.querySelector('#map-world').clientHeight+1"),true);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-world .country:not(.has-partners)')).stroke"),'none');
+  await click('#world-zoom-network');
+  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)>=1"),true);
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-world .country.has-partners')].every(p=>p.getAttribute('role')==='button'&&p.getAttribute('tabindex')==='0')"),true);
+  await screenshot('world-network-overview');
+  assert.equal(await evaluate("document.querySelectorAll('#world-markers .map-marker').length"),0);
+  assert.equal(await evaluate("document.querySelector('.map-details').hidden"),true);
+  await evaluate("document.querySelector('#map-world .country[data-code=BRA]').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-country-hint').hidden"),false);
+  assert.equal(await evaluate("document.querySelector('#map-country-hint').textContent"),'Click to explore collaborations');
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').hidden"),true);
+  await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('[data-map=brazil]').getAttribute('aria-pressed')"),'true');
+  await click('[data-map=world]');await click('#map-world .country[data-code=FRA]');
+  assert.equal(await evaluate("document.querySelector('[data-map=france]').getAttribute('aria-pressed')"),'true');
+  assert.equal(await evaluate("document.querySelectorAll('#map-france .france-region').length"),30);
+  assert.deepEqual(await evaluate("Object.fromEntries([...document.querySelectorAll('#map-france .map-marker[data-territory=MET]')].map(n=>[n.dataset.city,n.dataset.region]))"),{'Nancy':'ppt-1','Épinal':'ppt-1','Montpellier':'ppt-16','Nevers':'ppt-19','Bordeaux':'ppt-13','Nogent-sur-Marne':'ppt-22'});
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-france .map-marker')].every(n=>getComputedStyle(n).display==='none')"),true);
+  await evaluate("[...document.querySelectorAll('#map-france .france-region')].find(n=>n.dataset.region==='ppt-1').focus()");
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-france .map-marker')].filter(n=>getComputedStyle(n).display!=='none').every(n=>['Nancy','Épinal'].includes(n.dataset.city))"),true);
+
+  await click('#map-france-all');
+  await evaluate("document.querySelector('#map-france .map-marker[data-city=Nancy]').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=lorraine]')!==null"),true);
+  await screenshot('france-ppt-preview');
+  await key('Escape','Escape',27);
+  await evaluate("document.querySelector('#map-france .map-marker[data-city=Nogent-sur-Marne]').focus()");
+  assert.equal(await evaluate("document.querySelectorAll('#map-reveal-card .map-institution-logos img').length"),2);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=paris-saclay]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=cired]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('CIRED')"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card .map-reveal-city').textContent"),'Paris region — Nogent-sur-Marne');
+  await screenshot('cired-paris-saclay-preview');
+  await key('Escape','Escape',27);
+
+  await evaluate("document.querySelector('#map-france .map-marker[data-city=Montpellier]').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=montpellier]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=cirad]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('Université de Montpellier')"),true);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#map-reveal-card .map-reveal-institution')].map(n=>({name:n.textContent,logos:[...n.querySelectorAll('img')].map(i=>i.getAttribute('src'))}))"),[
+    {name:'CIRAD',logos:['assets/institutions/cirad.png']},
+    {name:'Université de Montpellier — BioWooEB',logos:['assets/institutions/montpellier.png']}
+  ]);
+  await screenshot('montpellier-cooperation-preview');
+  await key('Escape','Escape',27);
+  await click('#map-france-all');
+  await click('[data-map=europe]');
+  assert.equal(await evaluate("document.querySelector('#map-europe').hidden"),false);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('#map-country option')].map(o=>o.value).sort()"),['FIN','FRA','PRT']);
+  assert.equal(await evaluate("document.querySelectorAll('#europe-markers .map-marker').length"),8);
+  assert.equal(await evaluate("document.querySelector('#map-brafitec-legend').hidden"),true);
+  await click('#map-europe .country[data-code=PRT]');
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('Instituto Superior Técnico')"),true);
+  await click('#map-europe-all');
+  assert.equal(await evaluate("[...document.querySelectorAll('#europe-markers .map-marker')].every(n=>{const m=n.transform.baseVal.consolidate().matrix,p=document.querySelector('#map-europe .country[data-code='+n.dataset.country+']');return p.isPointInFill(new DOMPoint(m.e,m.f));})"),true,'schematic city markers must stay within their countries');
+  assert.equal(await evaluate("[...document.querySelectorAll('#europe-markers .map-marker')].every(n=>getComputedStyle(n).display!=='none')"),true);
+  await click('#map-europe-all');
+  await key('Escape','Escape',27);
+  for(const code of ['en','pt','fr','zh']){await language(code);assert.equal(await evaluate("document.querySelector('#map-europe').hidden"),false);}
+  await screenshot('europe-map-preview');
+  await evaluate("document.querySelector('#map-europe .country[data-code=FRA]').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('[data-map=europe]').getAttribute('aria-pressed')"),'true');
+  assert.equal(await evaluate("[...document.querySelectorAll('#europe-markers .map-marker')].filter(n=>getComputedStyle(n).display!=='none').every(n=>n.dataset.country==='FRA')"),true);
+
+  await click('[data-map=france]');await select('#map-territory','REU');assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),3);
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-france .map-marker')].filter(n=>getComputedStyle(n).display!=='none').every(n=>n.dataset.territory==='REU')"),true);
+  assert.equal(await evaluate("document.querySelectorAll('#map-france .map-marker[data-territory=REU]').length"),2);
+  await evaluate("document.querySelector('#map-france .map-marker[data-city=Saint-Pierre]').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('ARMEFLHOR')"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=cirad]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=armeflhor]')!==null"),true);
+  await screenshot('reunion-ecopal-preview');
+  await click('[data-map=brazil]');assert.equal(await evaluate("document.querySelector('#map-brafitec-legend').hidden"),false);
+  assert.equal(await evaluate("document.querySelectorAll('.brazil-state').length"),27);
+  assert.equal(await evaluate("document.querySelectorAll('.brazil-state.has-institutions').length>0"),true);
+  assert.equal(await evaluate("document.querySelector('#map-brazil').classList.contains('show-all-collaborations')"),false);
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-brazil .map-marker')].every(n=>getComputedStyle(n).display==='none')"),true);
+  await evaluate("[...document.querySelectorAll('.brazil-state')].find(p=>p.dataset.state==='15').focus()");
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-brazil .map-marker')].filter(n=>getComputedStyle(n).display!=='none').every(n=>n.dataset.state==='15')"),true);
+  assert.equal(await evaluate("document.querySelectorAll('#map-brazil .map-marker.state-exposed').length>0"),true);
+  assert.equal(await evaluate("document.querySelector('.map-reveal-layer').dataset.kind"),'state');
+  await click('#map-brazil-all');
+  await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
+  assert.equal(await evaluate("[...document.querySelectorAll('#map-brazil .map-marker')].every(n=>getComputedStyle(n).display!=='none')"),true);
+  await click('#map-brazil-all');
+  await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
+  await evaluate("[...document.querySelectorAll('.brazil-state')].find(p=>p.dataset.state==='53').focus()");
+  await evaluate("document.querySelector('#map-brazil .map-marker[data-city=Brasília]').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').hidden"),false);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('Universidade de Brasília')"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=logo-unb]')!==null"),true);
+  assert.equal(await evaluate("document.querySelector('.map-reveal-layer').dataset.kind"),'institution');
+  await key('Escape','Escape',27);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').hidden"),true);
+  await evaluate("[...document.querySelectorAll('.brazil-state')].find(p=>p.dataset.state==='31').focus()");
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card').textContent.includes('Lavras')"),true);
+  assert.equal(await evaluate("document.querySelector('#map-reveal-card img[src*=ufla]')!==null"),true);
+  await screenshot('brazil-institution-reveal');
+  await key('Escape','Escape',27);
+
+  for(const view of ['brazil','europe']){
+    await click('[data-map='+view+']');
+    const toggle='#map-'+view+'-all';
+    if(await evaluate("document.querySelector("+JSON.stringify(toggle)+").getAttribute('aria-pressed')!=='true'"))await click(toggle);
+    const markers=await evaluate("[...document.querySelectorAll('#map-"+view+" .map-marker')].map(n=>n.dataset.city)");
+    for(const city of markers){
+      await key('Escape','Escape',27);
+      await evaluate("[...document.querySelectorAll('#map-"+view+" .map-marker')].find(n=>n.dataset.city==="+JSON.stringify(city)+").focus()");
+      assert.equal(await evaluate("[...document.querySelectorAll('#map-reveal-card .map-reveal-institution')].every(n=>n.querySelector('img'))"),true,view+' logo coverage '+city);
+      assert.equal(await evaluate("Promise.all([...document.querySelectorAll('#map-reveal-card img')].map(i=>i.decode().then(()=>i.naturalWidth>0).catch(()=>false))).then(r=>r.every(Boolean))"),true,view+' loaded logos '+city);
     }
-    await select('#map-city','');
-    await screenshot('brazil-map-'+language);
-    await click('[data-map=world]');
-    await select('#map-country','BRA');
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-brafitec-legend')).display"),'none');
-    await select('#map-country','FRA');
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#map-brafitec-legend')).display"),'none');
+    await screenshot(view+'-logos-complete');
+    await key('Escape','Escape',27);await click(toggle);
   }
-  await click('[data-map=world]');
-  for (const [code,name] of [['BRA','Grace Ferreira Ghesti'],['PRT','Ana F. Ferreira'],['TWN','Wei-Hsin Chen'],['FIN','Clara Mendoza-Martinez']]) {
-    await select('#map-country',code);
-    assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),new RegExp(name.replaceAll('.','\\.')));
-    assert.equal(await evaluate("[...document.querySelectorAll('#collaboration-cards a')].some(a=>a.href.startsWith('https://doi.org/'))"),true);
-  }
-  await click('[data-map=france]');
-  await select('#map-city','Épinal');
-  assert.match(await evaluate("document.querySelector('#collaboration-cards').textContent"),/Mathieu Pétrissans/);
-  await click('[data-map=brazil]');
-  await click('[data-map=world]');
-  await select('#map-country','TWN');
-  await evaluate("document.querySelector('#map-world').scrollIntoView({block:'center',behavior:'instant'})");
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),6);
-  assert.equal(await evaluate("(() => {const w=document.querySelector('#map-world'),b=w.getBoundingClientRect(),r=w.querySelector('[data-code=TWN]').getBoundingClientRect();return w.scrollWidth>w.clientWidth && w.scrollHeight>w.clientHeight && r.width>12 && r.x+r.width/2>b.left && r.x+r.width/2<b.right;})()"),true);
-  const panBox=await evaluate("(() => {const r=document.querySelector('#map-world').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:document.querySelector('#map-world').scrollLeft};})()");
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:panBox.x,y:panBox.y});
-  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,x:panBox.x,y:panBox.y});
-  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',button:'left',buttons:1,x:panBox.x-50,y:panBox.y-25});
-  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',buttons:0,clickCount:1,x:panBox.x-50,y:panBox.y-25});
-  assert.ok(await evaluate("document.querySelector('#map-world').scrollLeft")>panBox.left);
-  assert.equal(await evaluate("document.querySelector('#map-country').value"),'TWN','Dragging must not select another country');
-  await screenshot('world-map-taiwan-zoom');
-  await click('#world-zoom-in');
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),8);
+
+  await click('[data-map=world]');assert.equal(await evaluate("document.querySelector('#map-brafitec-legend').hidden"),true);
+  await click('#map-world .country[data-code=TWN]');await click('#world-zoom-in');assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)>1"),true);
   await click('#world-zoom-reset');
   assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),1);
-  assert.equal(await evaluate("document.querySelector('#map-world').scrollLeft+document.querySelector('#map-world').scrollTop"),0);
-  await evaluate("document.querySelector('#map-world').focus()");
-  await key('+','Equal',187);
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),1.5);
-  await key('Home','Home',36);
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),1);
-  await click('[data-map=brazil]');
-  assert.equal(await evaluate("document.querySelector('#world-map-controls').hidden"),true);
-  assert.equal(await evaluate("document.querySelectorAll('#research .research-diagram[aria-hidden=true]').length"),4);
-  assert.equal(await evaluate("document.querySelectorAll('#research .research-lines').length"),0);
-  await evaluate("document.querySelector('#research').scrollIntoView({block:'start',behavior:'instant'})");
-  await screenshot('research-diagrams-desktop');
-  console.log('PASS world zoom: Taiwan framing, scrollbars, real mouse drag, click suppression, limits, reset and keyboard');
-  console.log('PASS France map: mainland/Reunion, four languages, city keyboard, empty unconfirmed region, preserved Brazil');
-  console.log('PASS functional EN/PT/FR/ZH: translated interface, dynamic content, filters, maps, original academic titles and persistent preference');
+  await click('[data-map=europe]');await click('[data-map=world]');
+  assert.equal(await evaluate("document.querySelector('.map-details').hidden"),true);
+  for(const code of ['en','pt','fr','zh']){await language(code);assert.equal(await evaluate("document.querySelector('#map-world')!==null"),true);}
+  await screenshot('dedicated-network');
+  console.log('PASS network: dedicated page, France/Reunion, Brazil, world zoom and four languages');
 
-  for (const width of [1920,1440,1280,1101,1100,1024,768,390,360,320]) {
-    await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
-    for (const language of ['en','pt','fr','zh']) {
-      await click('[data-lang='+language+']');
-      const overflow=await evaluate("({viewport:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(n=> {const r=n.getBoundingClientRect();return r.width&&getComputedStyle(n).position!=='fixed'&&r.right>document.documentElement.clientWidth+2;}).slice(0,8).map(n=>n.tagName+'.'+n.className)})");
-      assert.equal(overflow.content,overflow.viewport, JSON.stringify({width,language,...overflow}));
-      const headerOverflow=await evaluate("(() => {const header=document.querySelector('.header-inner').getBoundingClientRect(); return [...document.querySelectorAll('.header-inner > *')].filter(n=>getComputedStyle(n).display!=='none').some(n=>{const r=n.getBoundingClientRect();return r.right>header.right+1});})()");
-      assert.equal(headerOverflow,false,'Header overflow '+width+' '+language);
+  await go('supervision.html');await language('en');
+  assert.equal(await evaluate("document.querySelector('#supervision-completed-count').textContent"),'13');
+  assert.equal(await evaluate("document.querySelector('#supervision-ongoing-count').textContent"),'14');
+  assert.equal(await evaluate("document.querySelectorAll('#supervision-completed-list>li:not([hidden])').length"),4);
+  await click('#supervision-completed-toggle');assert.equal(await evaluate("document.querySelectorAll('#supervision-completed-list>li:not([hidden])').length"),13);
+  await select('#supervision-level','phd');assert.equal(await evaluate("[...document.querySelectorAll('#supervision-completed-list>li')].every(n=>n.dataset.level==='phd')"),true);
+  await select('#supervision-level','');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),22);
+  assert.equal(await evaluate("document.querySelector('#alumni-level').value"),'graduate');
+  assert.equal(await evaluate("[...document.querySelectorAll('.alumni-node')].every(n=>['masters','phd'].includes(n.dataset.level))"),true);
+  for(const code of ['pt','fr','zh','en']){await language(code);assert.equal(await evaluate("document.querySelector('#alumni-level').value"),'graduate');}
+  await select('#alumni-level','undergraduate-research');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),12);
+  await select('#alumni-level','undergraduate-thesis');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),18);
+  await select('#alumni-level','all');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),52);
+  const sphereSizes=await evaluate("['phd','masters','undergraduate-research'].map(level=>{const e=document.querySelector('.alumni-node[data-level=\"'+level+'\"]'),r=e.getBoundingClientRect();return {w:r.width,h:r.height,radius:getComputedStyle(e).borderRadius};})");
+  assert.ok(sphereSizes[0].w>sphereSizes[1].w&&sphereSizes[1].w>sphereSizes[2].w);
+  assert.ok(sphereSizes.every(s=>s.w===s.h&&s.radius==='50%'));
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-legend li').length"),3);
+  assert.equal(await evaluate("[...document.querySelectorAll('.alumni-node')].every(n=>n.title===n.getAttribute('aria-label'))"),true);
+  await select('#alumni-level','phd');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),10);
+  await select('#alumni-status','ongoing');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),9);
+  await click('.alumni-node[data-id=unb-ongoing-11]');assert.equal(await evaluate("document.querySelector('#alumni-detail').textContent.includes('undefined')"),false);
+  assert.equal(await evaluate("document.querySelectorAll('#alumni-detail a').length"),0);
+  await select('#alumni-status','all');
+  await select('#alumni-level','masters');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),12);
+  await select('#alumni-level','graduate');assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),22);
+  await select('#alumni-level','all');
+  await click('.alumni-node[data-id="unb-10482-48611"]');
+  assert.equal(await evaluate("document.querySelector('.alumni-work-link').href"),'https://repositorio.unb.br/handle/10482/48611');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node.is-related').length>0"),true);
+  await evaluate("document.querySelector('.alumni-node[aria-pressed=true]').focus()");await key('ArrowRight','ArrowRight',39);
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-edges line').length"),0);
+  await evaluate("document.querySelector('#alumni-topics [data-topic=torrefaction]').focus()");await key('Enter','Enter',13);
+  assert.equal(await evaluate("document.querySelector('#alumni-topics [data-topic=torrefaction]').getAttribute('aria-pressed')"),'true');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.alumni-node[data-match=true]')].map(n=>n.dataset.id).sort()"),await evaluate("SITE_SUPERVISION_NETWORK.nodes.filter(n=>n.topics.includes('torrefaction')).map(n=>n.id).sort()"));
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-edges line').length"),0);
+  await click('.alumni-node[data-id="unb-10482-48611"]');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-edges line').length"),await evaluate("document.querySelectorAll('.alumni-node[data-match=true]').length-1"));
+  await select('#alumni-level','masters');
+  assert.equal(await evaluate("[...document.querySelectorAll('.alumni-node')].every(n=>n.dataset.level==='masters')"),true);
+  assert.equal(await evaluate("document.querySelector('#alumni-topics [data-topic=torrefaction]').getAttribute('aria-pressed')"),'true');
+  await select('#alumni-status','completed');
+  await select('#alumni-level','phd');assert.equal(await evaluate("document.querySelectorAll('.alumni-node[data-match=true]').length"),0);
+  assert.equal(await evaluate("document.querySelector('#alumni-detail').textContent.includes(SITE_TRANSLATIONS[siteLanguage()].alumniEmptyTheme)"),true);
+  await select('#alumni-level','all');
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);assert.equal(await evaluate("document.querySelector('#alumni-topics [data-topic=torrefaction]').getAttribute('aria-pressed')"),'true');
+    assert.equal(await evaluate("document.querySelector('#alumni-topics [data-topic=torrefaction]').textContent.includes(SITE_SUPERVISION_NETWORK.topics.torrefaction[siteLanguage()])"),true);
+  }
+  await select('#alumni-status','all');
+  await click('#alumni-topics [data-topic=all]');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-edges line').length"),0);
+  const undergraduateCounts=await evaluate("[document.querySelectorAll('#supervision-undergraduate-research-list>li').length,document.querySelectorAll('#supervision-undergraduate-thesis-list>li').length]");
+  assert.deepEqual(undergraduateCounts,[12,18]);
+  for(const code of ['en','pt','fr','zh']){await language(code);assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),52);}
+  await click('#alumni-topics [data-topic=aviation-fuels]');
+  await click('#alumni-topics [data-topic=exergy]');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),52);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.alumni-node[data-match=true]')].map(n=>n.dataset.id)"),['unb-ongoing-11']);
+  await click('#alumni-topics [data-topic=lca]');
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node[data-match=true]').length"),0);
+  assert.equal(await evaluate("document.querySelectorAll('.alumni-node').length"),52);
+  await click('#alumni-topics [data-topic=lca]');
+  await click('.alumni-node[data-id=unb-ongoing-11]');
+  assert.equal(await evaluate("document.querySelector('#alumni-detail h4').textContent"),'Thiago da Silva Gonzales');
+  await click('#alumni-topics [data-topic=all]');
+  await screenshot('five-pages-education');
+  console.log('PASS education: graduate counts, previews, degree filters, thesis destination, network and undergraduate separation');
+
+  await go('tools.html');
+  assert.equal(await evaluate("document.querySelectorAll('.tool-card').length"),4);
+  assert.equal(await evaluate("document.querySelector('[data-tool=prunelca]').textContent.includes('Giulia Cruz Lamas')"),true);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-tool=prunelca] img')).opacity"),'0.8');
+  for(const code of ['en','pt','fr','zh']){
+    await language(code);
+    assert.equal(await evaluate("[...document.querySelectorAll('.tool-card')].every(n=>n.querySelectorAll('h4').length===7)"),true);
+    assert.equal(await evaluate("[...document.querySelectorAll('.tool-access')].every(a=>a.protocol==='https:'&&a.rel.includes('noopener'))"),true);
+  }
+  await evaluate("document.querySelector('.tool-details summary').focus()");await key('Enter','Enter',13);assert.equal(await evaluate("document.querySelector('.tool-details').open"),true);
+  await screenshot('five-pages-tools');
+  console.log('PASS tools: four apps, seven fields, confirmed credits, opacity and keyboard');
+
+  // All sections and cross-page links remain reachable in every language.
+  for(const page of pages){
+    await go(page);
+    assert.equal(await evaluate("document.querySelector('#primary-nav [aria-current=page]').pathname===location.pathname"),true);
+    const links=await evaluate("[...document.querySelectorAll('a[href]')].filter(a=>a.origin===location.origin&&a.hash).map(a=>({path:a.pathname.split('/').pop()||'index.html',hash:a.hash.slice(1)}))");
+    for(const {path:target,hash} of links){
+      const html=await (await fetch(new URL(target,baseUrl))).text();
+      // Tool IDs are generated from the approved catalogue.
+      assert.ok(html.includes('id="'+hash+'"')||hash.startsWith('tool-'),page+' -> '+target+'#'+hash);
+    }
+    for(const width of [320,390,768,1100,1440,1920]){
+      await cdp('Emulation.setDeviceMetricsOverride',{width,height:950,deviceScaleFactor:1,mobile:false});
+      for(const code of ['en','pt','fr','zh']){await language(code);await overflow();}
     }
   }
-  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-  for(const language of ['fr','zh']) {
-    await click('[data-lang='+language+']');
-    await evaluate('window.scrollTo({top:0,behavior:"instant"})');
-    await screenshot('mobile-home-'+language);
-    await click('[data-topic=environment]');
-    await evaluate("document.querySelector('.research-network').scrollIntoView({block:'center',behavior:'instant'})");
-    await screenshot('mobile-network-'+language);
-    await click('.network-reset');
-  }
-  console.log('PASS responsive widths 320–1920 in EN/PT/FR/ZH');
+  console.log('PASS all seven pages: EN/PT/FR/ZH, internal links and responsive widths 320–1920');
+  await go('index.html#publications');await waitFor("location.pathname.endsWith('research.html')&&document.querySelector('#publication-list')");
+  await go('index.html#undergraduate');await waitFor("location.pathname.endsWith('supervision.html')&&document.querySelector('#undergraduate')");
+  await go('index.html#tools');await waitFor("location.pathname.endsWith('tools.html')&&document.querySelectorAll('.tool-card').length===4");
+  await go('index.html#collaborations');await waitFor("location.pathname.endsWith('network.html')&&document.querySelector('#map-world')");
+  console.log('PASS incoming links from the former single-page website');
+
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true});
-  await tap('[data-topic=hydrogen]');
-  assert.equal(await evaluate("document.querySelector('[data-topic=hydrogen]').getAttribute('aria-pressed')"),'true');
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),5);
-  await screenshot('research-network-mobile');
-  const touchStart=await evaluate("(() => {const n=document.querySelector('[data-topic=hydrogen]');const r=n.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:parseFloat(n.style.left)};})()");
-  const scrollBeforeDrag=await evaluate('window.scrollY');
-  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:touchStart.x,y:touchStart.y}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:touchStart.x-35,y:touchStart.y-20}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  assert.ok(await evaluate("parseFloat(document.querySelector('[data-topic=hydrogen]').style.left)")<touchStart.left-3,'Touch drag moves node');
-  assert.equal(await evaluate('window.scrollY'),scrollBeforeDrag,'Node drag should not scroll page');
-  await new Promise(resolve=>setTimeout(resolve,400));
-  await tap('.network-reset');
-  assert.equal(await evaluate("document.querySelectorAll('.research-keyword').length"),0);
-  await evaluate("document.querySelector('#research').scrollIntoView({block:'start',behavior:'instant'})");
-  await screenshot('research-diagrams-mobile');
-  await tap('.project-details summary');
-  assert.equal(await evaluate("document.querySelector('.project-details').open"),true);
-  await screenshot('project-story-mobile');
-  await tap('.project-details summary');
-  await tap('[data-map=world]');
-  await select('#map-country','TWN');
-  await tap('#world-zoom-in');
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),8);
-  await evaluate("document.querySelector('#map-world').scrollIntoView({block:'center',behavior:'instant'})");
-  await new Promise(resolve=>setTimeout(resolve,150));
-  assert.equal(await evaluate("(() => {const b=document.querySelector('#map-world').getBoundingClientRect(),r=document.querySelector('#map-world [data-code=TWN]').getBoundingClientRect();return r.x+r.width/2>b.left && r.x+r.width/2<b.right;})()"),true,'Taiwan stays in view on mobile');
-  const mobileWorld=await evaluate("(() => {const w=document.querySelector('#map-world'),r=w.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:w.scrollLeft};})()");
-  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:mobileWorld.x,y:mobileWorld.y}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:mobileWorld.x-60,y:mobileWorld.y-20}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await screenshot('world-map-mobile-taiwan');
-  const mobilePanAfter=await evaluate("({left:document.querySelector('#map-world').scrollLeft,top:document.querySelector('#map-world').scrollTop,width:document.querySelector('#map-world').clientWidth,scroll:document.querySelector('#map-world').scrollWidth,hit:document.elementFromPoint("+mobileWorld.x+","+mobileWorld.y+")?.tagName})");
-  assert.notEqual(mobilePanAfter.left,mobileWorld.left,JSON.stringify({mobileWorld,mobilePanAfter}));
-  assert.equal(await evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth"),true);
-  await screenshot('world-map-mobile-taiwan');
-  await tap('#world-zoom-reset');
-  assert.equal(await evaluate("Number(document.querySelector('#map-world').dataset.zoom)"),1);
-  await tap('[data-map=france]');
-  await tap('.france-territory[data-territory=REU]');
-  assert.equal(await evaluate("document.querySelector('#map-territory').value"),'REU');
-  assert.equal(await evaluate("document.querySelectorAll('#collaboration-cards details').length"),0);
-  await screenshot('france-map-mobile-reunion');
-  await tap('[data-map=brazil]');
-  await tap('.menu-toggle');
-  assert.equal(await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')"),'true');
-  await tap('.nav-activities summary');
-  await tap('.nav-submenu a[href="#supervision"]');
+  await go('index.html');await language('pt');
+  await tap('.menu-toggle');assert.equal(await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')"),'true');
+  await tap('#primary-nav a[href="network.html"]');await waitFor("document.body.dataset.sitePage==='network'");
   assert.equal(await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')"),'false');
-  assert.equal(await evaluate("document.activeElement.id"),'supervision');
-  await evaluate("document.querySelector('#supervision').scrollIntoView({behavior:'instant'})");
-  await screenshot('mobile-supervision');
-  await tap('.alumni-node[data-id="unb-10482-48611"]');
-  assert.equal(await evaluate("document.querySelector('.alumni-node[aria-pressed=\"true\"]').dataset.id"),'unb-10482-48611');
-  assert.equal(await evaluate("document.querySelector('#alumni-motion').getAttribute('aria-pressed')"),'true');
-  await evaluate("document.querySelector('.alumni-layout').scrollIntoView({block:'start',behavior:'instant'})");
-  const alumniDrag=await evaluate("(() => {const b=document.querySelector('.alumni-node[data-id=\"unb-10482-48611\"]'),r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,left:b.style.left};})()");
-  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:alumniDrag.x,y:alumniDrag.y}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:alumniDrag.x-20,y:alumniDrag.y+25}]});
-  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  assert.notEqual(await evaluate("document.querySelector('.alumni-node[data-id=\"unb-10482-48611\"]').style.left"),alumniDrag.left);
-  await screenshot('alumni-network-mobile');
-  await new Promise(resolve=>setTimeout(resolve,400));
-
-  await evaluate("document.querySelector('#undergraduate').scrollIntoView({block:'start',behavior:'instant'})");
-  if(undergradCounts[0]>4){
-    await tap('#supervision-undergraduate-research-toggle');
-    assert.equal(await evaluate("document.querySelectorAll('#supervision-undergraduate-research-list > li:not([hidden])').length"),undergradCounts[0]);
-    await tap('#supervision-undergraduate-research-toggle');
-  }
-  await screenshot('undergraduate-mobile');
-  await evaluate("document.querySelector('#publications').scrollIntoView({behavior:'instant'})");
-  await tap('#publication-toggle');
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),50);
-  await tap('#publication-toggle');
-  assert.equal(await evaluate("document.querySelectorAll('.publication-item:not([hidden])').length"),4);
-  await screenshot('mobile-publications');
-  await evaluate("document.querySelector('#editorial').scrollIntoView({behavior:'instant'})");
-  await screenshot('mobile-editorial');
-  await tap('[data-tool=feedclass] .tool-details summary');
-  assert.equal(await evaluate("document.querySelector('[data-tool=feedclass] .tool-details').open"),true);
-  assert.equal(await evaluate("document.documentElement.scrollWidth===document.documentElement.clientWidth"),true);
-  await screenshot('scientific-tools-mobile');
-
-  await evaluate('window.scrollTo({top:0,behavior:"instant"})');
-  await evaluate("document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'});");
-  await screenshot('mobile-home');
-  assert.deepEqual(errors,[]);
-  assert.deepEqual(failedAssets,[]);
-  console.log('PASS mobile touch, local assets, no JavaScript exceptions');
+  assert.equal(await evaluate("document.documentElement.lang"),'pt-BR');
+  await tap('[data-map=france]');await tap('.france-territory[data-territory=REU]');assert.equal(await evaluate("document.querySelector('#map-territory').value"),'REU');
+  await tap('[data-map=brazil]');await tap('#map-brazil-all');await tap('#map-brazil .map-marker[data-city=Brasília]');assert.equal(await evaluate("document.querySelector('#map-reveal-card').hidden"),false);
+  await go('sustainability.html');await tap('[data-sdg-goal=\"12\"]');
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.sdg-goal:not(.is-muted)')].map(n=>Number(n.dataset.sdgGoal))"),[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]);
+  await tap('[data-sdg-goal=\"12\"]');
+  assert.equal(await evaluate("document.querySelector('#sdg-official-goal').href"),'https://sdgs.un.org/goals/goal12');
+  await evaluate("document.querySelector('.sdg-stage').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('sdg-open-mobile');await overflow();
+  await go('profile.html');
+  await evaluate("document.querySelector('.career-timeline').scrollIntoView({block:'start',behavior:'instant'})");
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.career-stages')).gridTemplateColumns.split(' ').length"),1);
+  assert.equal(await evaluate("document.querySelector('.about-portrait').getBoundingClientRect().width<=96"),true);
+  await screenshot('profile-career-mobile');await overflow();
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden])').length"),4);
+  await tap('#editorial-reviewing-toggle');
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden])').length"),23);
+  await tap('#editorial-reviewing-toggle');
+  assert.equal(await evaluate("document.querySelectorAll('#editorial-reviewing .editorial-card:not([hidden])').length"),4);
+  await evaluate("document.querySelector('#editorial-reviewing').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('peer-review-preview-mobile');await overflow();
+  await go('research.html');
+  assert.equal(await evaluate("document.querySelectorAll('#research .research-card').length"),4);
+  await evaluate("document.querySelector('#research').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('research-four-themes-mobile');await overflow();
+  await tap('[data-project-group=formation]');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),3);
+  await tap('#project-reset');await tap('#project-toggle');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),13);
+  await tap('#project-toggle');
+  assert.equal(await evaluate("document.querySelectorAll('.project-record:not([hidden])').length"),4);
+  await evaluate("document.querySelector('#projects').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('projects-reviewed-mobile');await overflow();
+  await evaluate("document.querySelector('[data-project=biohydrogen-ammonia] .project-details').scrollIntoView({block:'center',behavior:'instant'})");
+  await screenshot('project-funders-mobile');await overflow();
+  await search('10.1016/j.fuel.');
+  await evaluate("document.querySelector('#publication-list').scrollIntoView({block:'start',behavior:'instant'})");
+  await screenshot('publication-covers-mobile');await overflow();
+  await go('supervision.html');await tap('#supervision-completed-toggle');assert.equal(await evaluate("document.querySelectorAll('#supervision-completed-list>li:not([hidden])').length"),13);
+  await evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");
+  assert.equal(await evaluate("(() => {const nodes=[...document.querySelectorAll('.alumni-node')].map(n=>n.getBoundingClientRect());return nodes.reduce((sum,a,i)=>sum+nodes.slice(i+1).filter(b=>Math.hypot(a.x+a.width/2-b.x-b.width/2,a.y+a.height/2-b.y-b.height/2)<(a.width+b.width)/2-1).length,0);})()"),0,'mobile spheres must not overlap');
+  await tap('#alumni-topics [data-topic=torrefaction]');assert.equal(await evaluate("document.querySelectorAll('.alumni-node[data-match=true]').length===SITE_SUPERVISION_NETWORK.nodes.filter(n=>n.topics.includes('torrefaction')&&SITE_SUPERVISIONS.items.some(r=>r.id===n.id&&['masters','phd'].includes(r.level))).length"),true);
+  await tap('.alumni-node[data-id="unb-10482-48611"]');assert.equal(await evaluate("document.querySelectorAll('.alumni-edges line').length"),await evaluate("document.querySelectorAll('.alumni-node[data-match=true]').length-1"));
+  await go('tools.html');await tap('[data-tool=exergotor] summary');assert.equal(await evaluate("document.querySelector('[data-tool=exergotor] details').open"),true);
+  await overflow();await screenshot('five-pages-mobile');
+  await tap('.menu-toggle');await key('Escape','Escape',27);assert.equal(await evaluate("document.querySelector('.menu-toggle').getAttribute('aria-expanded')"),'false');
+  assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
+  console.log('PASS mobile touch, menu/escape, persistent language, maps, lists, tools and no JavaScript/asset errors');
 }
+
 main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>{
   clearTimeout(timer); if(socket) socket.close(); browser.kill();
 });

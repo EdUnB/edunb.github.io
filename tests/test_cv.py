@@ -33,7 +33,7 @@ class ShortCVTests(unittest.TestCase):
             self.assertEqual(document['publication_count'],50)
             self.assertEqual(document['supervisions']['completed'],{'masters':12,'phd':1})
             self.assertEqual(document['supervisions']['ongoing'],{'masters':5,'phd':9})
-            self.assertEqual(len(document['editorial']),2)
+            self.assertEqual(len(document['editorial']),3)
 
     def test_review_is_required_and_draft_stays_out_of_build(self):
         snapshot=self.snapshot()

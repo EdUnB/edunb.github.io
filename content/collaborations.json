@@ -1655,5 +1655,228 @@
     "relation_pt": "Participação institucional documentada na proposta BRAFITEC de 2023 sobre formação em engenharia e hidrogênio verde. Isso não caracteriza, por si só, coautoria individual nem confirma a vigência atual do projeto.",
     "relation_fr": "Participation institutionnelle documentée dans la proposition BRAFITEC de 2023 sur la formation des ingénieurs et l’hydrogène vert. Cela ne démontre pas à lui seul un coautorat individuel ni une activité actuelle du projet.",
     "relation_zh": "2023 年 BRAFITEC 工程人才培养与绿色氢能项目书中记录的机构参与。这本身并不表示个人共同署名或项目目前仍在进行。"
+  },
+  {
+    "id": "fr-cired-paris-saclay",
+    "public": true,
+    "country": "FRA",
+    "city": "Nogent-sur-Marne",
+    "lat": 48.837,
+    "lon": 2.4811,
+    "territory": "MET",
+    "institution": "CIRED — Centre international de recherche sur l’environnement et le développement",
+    "scope": "academic",
+    "status": "documented",
+    "website": "https://www.centre-cired.fr/",
+    "people": [
+      {
+        "name": "Thierry Brunelle",
+        "role_en": "Research host during Marcela Cardoso Rodrigues’s doctoral research stay",
+        "role_pt": "Responsável pelo acolhimento acadêmico de Marcela Cardoso Rodrigues no estágio de doutorado",
+        "role_fr": "Encadrement de Marcela Cardoso Rodrigues pendant son séjour de recherche doctorale",
+        "role_zh": "Marcela Cardoso Rodrigues博士研究访问期间的接待研究人员"
+      },
+      {
+        "name": "Emma Jagu Schippers",
+        "role_en": "Research host during Marcela Cardoso Rodrigues’s doctoral research stay",
+        "role_pt": "Responsável pelo acolhimento acadêmico de Marcela Cardoso Rodrigues no estágio de doutorado",
+        "role_fr": "Encadrement de Marcela Cardoso Rodrigues pendant son séjour de recherche doctorale",
+        "role_zh": "Marcela Cardoso Rodrigues博士研究访问期间的接待研究人员"
+      }
+    ],
+    "institution_en": "CIRED — Centre international de recherche sur l’environnement et le développement",
+    "institution_pt": "CIRED — Centre international de recherche sur l’environnement et le développement",
+    "institution_fr": "CIRED — Centre international de recherche sur l’environnement et le développement",
+    "institution_zh": "CIRED — Centre international de recherche sur l’environnement et le développement",
+    "relation_en": "Scientific exchange and research hosting of doctoral researcher Marcela Cardoso Rodrigues at CIRED, within her Université Paris-Saclay research stay. Thierry Brunelle and Emma Jagu Schippers are CIRAD researchers at CIRED. Themes include life-cycle assessment and carbon intensity of biofuels. This record describes documented academic cooperation, without claiming a formal institutional agreement.",
+    "relation_pt": "Intercâmbio científico e acolhimento da doutoranda Marcela Cardoso Rodrigues no CIRED, no âmbito de seu estágio na Université Paris-Saclay. Thierry Brunelle e Emma Jagu Schippers são pesquisadores do CIRAD no CIRED. As temáticas incluem avaliação de ciclo de vida e intensidade de carbono de biocombustíveis. O registro descreve cooperação acadêmica documentada, sem afirmar a existência de acordo institucional formal.",
+    "relation_fr": "Échanges scientifiques et accueil de la doctorante Marcela Cardoso Rodrigues au CIRED dans le cadre de son séjour de recherche à l’Université Paris-Saclay. Thierry Brunelle et Emma Jagu Schippers sont chercheurs du Cirad au CIRED. Les thèmes comprennent l’analyse du cycle de vie et l’intensité carbone des biocarburants. Ce lien décrit une coopération académique documentée, sans présumer un accord institutionnel formel.",
+    "relation_zh": "在Marcela Cardoso Rodrigues于巴黎萨克雷大学开展研究访问期间，CIRED接待该博士研究者并开展科学交流。Thierry Brunelle和Emma Jagu Schippers为CIRED的CIRAD研究人员。研究主题包括生物燃料的生命周期评价与碳强度。本记录描述有据可查的学术合作，不表示存在正式机构协议。",
+    "links": [
+      {
+        "url": "https://www.centre-cired.fr/en/team/",
+        "label": {
+          "en": "CIRED research team",
+          "pt": "Equipe de pesquisa do CIRED",
+          "fr": "Équipe de recherche du CIRED",
+          "zh": "CIRED研究团队"
+        }
+      },
+      {
+        "url": "https://www.centre-cired.fr/contact-et-infos-pratiques-2/",
+        "label": {
+          "en": "CIRED location",
+          "pt": "Localização do CIRED",
+          "fr": "Localisation du CIRED",
+          "zh": "CIRED地址"
+        }
+      },
+      {
+        "url": "https://www.universite-paris-saclay.fr/",
+        "label": {
+          "en": "Université Paris-Saclay",
+          "pt": "Université Paris-Saclay",
+          "fr": "Université Paris-Saclay",
+          "zh": "巴黎萨克雷大学"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-montpellier-biowooeb",
+    "public": true,
+    "country": "FRA",
+    "city": "Montpellier",
+    "lat": 43.61,
+    "lon": 3.88,
+    "institution": "Université de Montpellier — BioWooEB",
+    "institution_en": "Université de Montpellier — BioWooEB",
+    "institution_fr": "Université de Montpellier — BioWooEB",
+    "institution_zh": "Université de Montpellier — BioWooEB",
+    "scope": "research",
+    "status": "documented",
+    "people": [
+      {
+        "name": "Patrick Rousset",
+        "role_en": "Coauthor · affiliation reported in the cited publication",
+        "role_pt": "Coautor(a) · afiliação informada na publicação citada",
+        "role_fr": "Coauteur·rice · affiliation indiquée dans la publication citée",
+        "role_zh": "共同作者 · 所列论文中的机构归属"
+      },
+      {
+        "name": "Kévin Candelier",
+        "role_en": "Coauthor · affiliation reported in the cited publication",
+        "role_pt": "Coautor(a) · afiliação informada na publicação citada",
+        "role_fr": "Coauteur·rice · affiliation indiquée dans la publication citée",
+        "role_zh": "共同作者 · 所列论文中的机构归属"
+      },
+      {
+        "name": "Jean-Michel Commandré",
+        "role_en": "Coauthor · affiliation reported in the cited publication",
+        "role_pt": "Coautor(a) · afiliação informada na publicação citada",
+        "role_fr": "Coauteur·rice · affiliation indiquée dans la publication citée",
+        "role_zh": "共同作者 · 所列论文中的机构归属"
+      }
+    ],
+    "relation_en": "Scientific coauthorship documented in the publications below. Affiliations refer to the articles; current employment and an active institutional partnership are not implied. Markers indicate the city, not an exact campus address. Joint affiliation in the article: BioWooEB, Université de Montpellier and CIRAD.",
+    "relation_pt": "Coautoria científica documentada nas publicações abaixo. As afiliações correspondem aos artigos; não indicam necessariamente vínculo profissional atual ou parceria institucional ativa. O marcador indica a cidade, não o endereço exato do campus. Afiliação conjunta no artigo: BioWooEB, Université de Montpellier e CIRAD.",
+    "relation_fr": "Coautorat scientifique documenté dans les publications ci-dessous. Les affiliations correspondent aux articles, sans présumer un emploi actuel ni un partenariat institutionnel actif. Le repère indique la ville, non une adresse précise de campus. Affiliation conjointe dans l’article : BioWooEB, Université de Montpellier et CIRAD.",
+    "relation_zh": "下列论文记录了科学共同署名关系。机构归属以论文为准，并不表示目前的任职或正在进行的机构合作。地图标记表示城市，而非校区的精确地址。 论文列出的联合机构归属：BioWooEB、Université de Montpellier 和 CIRAD。",
+    "publications": [
+      {
+        "title": "Assessment of catalytic torrefaction promoted by biomass potassium impregnation through performance indexes",
+        "url": "https://doi.org/10.1016/j.fuel.2021.121353"
+      }
+    ],
+    "territory": "MET",
+    "website": "https://www.umontpellier.fr/",
+    "institution_pt": "Université de Montpellier — BioWooEB"
+  },
+  {
+    "id": "fr-reunion-cirad",
+    "public": true,
+    "country": "FRA",
+    "territory": "REU",
+    "city": "Saint-Pierre",
+    "lat": -21.309,
+    "lon": 55.5044,
+    "institution": "CIRAD — BioWooEB · La Réunion",
+    "scope": "research",
+    "status": "documented",
+    "website": "https://www.cirad.fr/nous-connaitre/unites-de-recherche/biowooeb",
+    "people": [
+      {
+        "name": "Patrick Rousset",
+        "role_en": "Scientific collaboration during the La Réunion research mission",
+        "role_pt": "Colaboração científica durante a missão de pesquisa em La Réunion",
+        "role_fr": "Collaboration scientifique lors de la mission de recherche à La Réunion",
+        "role_zh": "留尼汪科研访问期间的科学合作"
+      }
+    ],
+    "institution_en": "CIRAD — BioWooEB · La Réunion",
+    "relation_en": "Documented cooperation in the EcoPAL project on life-cycle assessment of biochar produced from waste wood pallets and its use in horticultural substrates, involving EcoPAL / Initiatives OI, CIRAD BioWooEB and ARMEFLHOR. The marker is a city reference, not a precise project site. No formal institutional agreement is implied.",
+    "institution_pt": "CIRAD — BioWooEB · La Réunion",
+    "relation_pt": "Cooperação documentada no projeto EcoPAL sobre avaliação do ciclo de vida do biochar produzido a partir de resíduos de pallets de madeira e sua aplicação em substratos hortícolas, envolvendo EcoPAL / Initiatives OI, CIRAD BioWooEB e ARMEFLHOR. O marcador é uma referência da cidade, não o local exato dos ensaios. Não se presume acordo institucional formal.",
+    "institution_fr": "CIRAD — BioWooEB · La Réunion",
+    "relation_fr": "Coopération documentée dans le projet EcoPAL sur l’analyse du cycle de vie du biochar issu de déchets de palettes en bois et son utilisation dans des substrats horticoles, réunissant EcoPAL / Initiatives OI, le CIRAD BioWooEB et l’ARMEFLHOR. Le repère indique la ville et non le lieu exact des essais. Aucun accord institutionnel formel n’est présumé.",
+    "institution_zh": "CIRAD — BioWooEB · La Réunion",
+    "relation_zh": "EcoPAL项目中有据可查的合作，研究废木托盘制生物炭的生命周期评价及其在园艺基质中的应用，参与单位包括EcoPAL / Initiatives OI、CIRAD BioWooEB和ARMEFLHOR。标记仅表示城市，并非试验场地的精确位置，也不表示存在正式机构协议。",
+    "links": [
+      {
+        "url": "https://pluginlabs.univ-reunion.fr/fiche/biowooeb-biomasse-bois-energie-bio-produits/",
+        "label": {
+          "en": "BioWooEB and the EcoPAL project",
+          "pt": "BioWooEB e o projeto EcoPAL",
+          "fr": "BioWooEB et le projet EcoPAL",
+          "zh": "BioWooEB与EcoPAL项目"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-reunion-ecopal",
+    "public": true,
+    "country": "FRA",
+    "territory": "REU",
+    "city": "Le Port",
+    "lat": -20.9459,
+    "lon": 55.3038,
+    "institution": "EcoPAL / Initiatives OI",
+    "scope": "research",
+    "status": "documented",
+    "website": "https://ecopal.re/",
+    "people": [],
+    "institution_en": "EcoPAL / Initiatives OI",
+    "relation_en": "Documented cooperation in the EcoPAL project on life-cycle assessment of biochar produced from waste wood pallets and its use in horticultural substrates, involving EcoPAL / Initiatives OI, CIRAD BioWooEB and ARMEFLHOR. The marker is a city reference, not a precise project site. No formal institutional agreement is implied.",
+    "institution_pt": "EcoPAL / Initiatives OI",
+    "relation_pt": "Cooperação documentada no projeto EcoPAL sobre avaliação do ciclo de vida do biochar produzido a partir de resíduos de pallets de madeira e sua aplicação em substratos hortícolas, envolvendo EcoPAL / Initiatives OI, CIRAD BioWooEB e ARMEFLHOR. O marcador é uma referência da cidade, não o local exato dos ensaios. Não se presume acordo institucional formal.",
+    "institution_fr": "EcoPAL / Initiatives OI",
+    "relation_fr": "Coopération documentée dans le projet EcoPAL sur l’analyse du cycle de vie du biochar issu de déchets de palettes en bois et son utilisation dans des substrats horticoles, réunissant EcoPAL / Initiatives OI, le CIRAD BioWooEB et l’ARMEFLHOR. Le repère indique la ville et non le lieu exact des essais. Aucun accord institutionnel formel n’est présumé.",
+    "institution_zh": "EcoPAL / Initiatives OI",
+    "relation_zh": "EcoPAL项目中有据可查的合作，研究废木托盘制生物炭的生命周期评价及其在园艺基质中的应用，参与单位包括EcoPAL / Initiatives OI、CIRAD BioWooEB和ARMEFLHOR。标记仅表示城市，并非试验场地的精确位置，也不表示存在正式机构协议。",
+    "links": [
+      {
+        "url": "https://pluginlabs.univ-reunion.fr/fiche/biowooeb-biomasse-bois-energie-bio-produits/",
+        "label": {
+          "en": "BioWooEB and the EcoPAL project",
+          "pt": "BioWooEB e o projeto EcoPAL",
+          "fr": "BioWooEB et le projet EcoPAL",
+          "zh": "BioWooEB与EcoPAL项目"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fr-reunion-armeflhor",
+    "public": true,
+    "country": "FRA",
+    "territory": "REU",
+    "city": "Saint-Pierre",
+    "lat": -21.309,
+    "lon": 55.5044,
+    "institution": "ARMEFLHOR",
+    "scope": "research",
+    "status": "documented",
+    "website": "https://www.armeflhor.fr/",
+    "people": [],
+    "institution_en": "ARMEFLHOR",
+    "relation_en": "Documented cooperation in the EcoPAL project on life-cycle assessment of biochar produced from waste wood pallets and its use in horticultural substrates, involving EcoPAL / Initiatives OI, CIRAD BioWooEB and ARMEFLHOR. The marker is a city reference, not a precise project site. No formal institutional agreement is implied.",
+    "institution_pt": "ARMEFLHOR",
+    "relation_pt": "Cooperação documentada no projeto EcoPAL sobre avaliação do ciclo de vida do biochar produzido a partir de resíduos de pallets de madeira e sua aplicação em substratos hortícolas, envolvendo EcoPAL / Initiatives OI, CIRAD BioWooEB e ARMEFLHOR. O marcador é uma referência da cidade, não o local exato dos ensaios. Não se presume acordo institucional formal.",
+    "institution_fr": "ARMEFLHOR",
+    "relation_fr": "Coopération documentée dans le projet EcoPAL sur l’analyse du cycle de vie du biochar issu de déchets de palettes en bois et son utilisation dans des substrats horticoles, réunissant EcoPAL / Initiatives OI, le CIRAD BioWooEB et l’ARMEFLHOR. Le repère indique la ville et non le lieu exact des essais. Aucun accord institutionnel formel n’est présumé.",
+    "institution_zh": "ARMEFLHOR",
+    "relation_zh": "EcoPAL项目中有据可查的合作，研究废木托盘制生物炭的生命周期评价及其在园艺基质中的应用，参与单位包括EcoPAL / Initiatives OI、CIRAD BioWooEB和ARMEFLHOR。标记仅表示城市，并非试验场地的精确位置，也不表示存在正式机构协议。",
+    "links": [
+      {
+        "url": "https://pluginlabs.univ-reunion.fr/fiche/biowooeb-biomasse-bois-energie-bio-produits/",
+        "label": {
+          "en": "BioWooEB and the EcoPAL project",
+          "pt": "BioWooEB e o projeto EcoPAL",
+          "fr": "BioWooEB et le projet EcoPAL",
+          "zh": "BioWooEB与EcoPAL项目"
+        }
+      }
+    ]
   }
 ]
